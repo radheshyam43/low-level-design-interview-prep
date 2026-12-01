@@ -1,9 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-label="Low Level Design Interview Prep">
-<rect width="960" height="220" rx="16" fill="#fbfaf6" stroke="#d9d5c8" stroke-width="2"/>
-<g font-family="Ubuntu,Helvetica,Arial,sans-serif" fill="#22303c">
-<text x="56" y="108" font-size="50" font-weight="700">Low Level Design</text>
-<text x="56" y="164" font-size="34" fill="#d63a3a">interview prep, in Python</text></g>
-<g fill="none" stroke-width="3" stroke="#22303c"><path d="M748 94 696 138M792 94 844 138"/>
-<rect x="690" y="46" width="160" height="48" rx="8" stroke="#d63a3a"/><rect x="620" y="138" width="130" height="44" rx="8" stroke="#1f6fd1"/><rect x="790" y="138" width="130" height="44" rx="8" stroke="#1c8a4c"/></g>
-<g font-family="Ubuntu Mono,Menlo,monospace" font-size="18" text-anchor="middle"><text x="770" y="76" fill="#d63a3a">DeliveryPartner</text><text x="685" y="166" fill="#1f6fd1">BikeRider</text><text x="855" y="166" fill="#1c8a4c">CycleRider</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-label="Low Level Design Interview Prep in Python">
+<rect x="1" y="1" width="958" height="218" rx="16" fill="#fbfaf6" stroke="#d9d5c8" stroke-width="2"/>
+<g font-family="Ubuntu,Helvetica,Arial,sans-serif" text-anchor="middle">
+<text x="480" y="108" font-size="60" font-weight="700" fill="#22303c">Low Level Design</text>
+<text x="480" y="166" font-size="36" fill="#d63a3a">Interview Prep in Python</text></g>
 </svg>

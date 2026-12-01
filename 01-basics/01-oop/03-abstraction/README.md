@@ -8,7 +8,16 @@
 classDiagram
     class PaymentMethod {
         <<abstract>>
-        pay(amount)*
+        +pay(amount)*
+    }
+    class UpiPayment {
+        -_check_id()
+        +pay(amount)
+    }
+    class CardPayment {
+        -_check_number()
+        -_last_four()
+        +pay(amount)
     }
     PaymentMethod <|-- UpiPayment
     PaymentMethod <|-- CardPayment
@@ -16,21 +25,29 @@ classDiagram
 
 ## The problem
 
-In [abstraction_before.py](code/abstraction_before.py), `checkout` knows every payment method. Each new one means editing it, and an unknown one silently returns `None`.
+In [abstraction_before.py](code/abstraction_before.py), `checkout` knows how to check a UPI ID and a card number. Each new method adds more of these details, and an unknown one returns a message that is easy to miss.
 
 ## The idea and code
 
 ```python
 class PaymentMethod(ABC):
     @abstractmethod
-    def pay(self, amount): ...
+    def pay(self, amount: int) -> str: ...
+
+
+class UpiPayment(PaymentMethod):
+    def pay(self, amount: int) -> str:
+        self._check_id()  # hidden step
+        return f"Paid {amount} from {self._upi_id}"
 ```
 
-- `checkout` depends only on `pay`, not on how it works.
+- `checkout` calls only `pay`. The steps inside, such as `_check_id`, stay hidden in each class.
 - `ABC` with `@abstractmethod` stops you creating `PaymentMethod` itself, or a child that forgets `pay`.
 - A new payment method is a new class. `checkout` stays the same.
 
 **Abstraction or encapsulation?** Abstraction hides *how it works*. Encapsulation controls *who can change the data*.
+
+**Abstraction or polymorphism?** Abstraction is the simple `pay` that hides the steps. Polymorphism is the same `pay` call behaving differently for each class. This example uses both.
 
 ## Run it
 
@@ -41,7 +58,7 @@ python code/abstraction.py
 python -m pytest
 ```
 
-Full code: [abstraction.py](code/abstraction.py) · Practice: [interview questions](interview-questions.md)
+Full code: [abstraction.py](code/abstraction.py) · Practice: [interview practice](interview.md)
 
 ## When not to use it
 
@@ -58,6 +75,19 @@ With one implementation and no second one in sight, an abstract class is extra c
 1. Show what it does; hide how.
 2. Callers depend on the common interface.
 3. New behaviour becomes a new class.
+
+## Go deeper
+
+Not in the basic video. Try the [interview practice](interview.md) first, because this file includes answers to some of its tasks.
+
+[abstraction_advanced.py](code/abstraction_advanced.py) covers:
+
+1. template method
+2. abstract properties
+3. small interfaces
+4. `ABC` or `Protocol`
+5. own error types
+6. a retry wrapper that never charges twice
 
 ## References
 

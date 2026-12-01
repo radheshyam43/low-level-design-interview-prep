@@ -1,5 +1,5 @@
 class Wallet:
-    def __init__(self):
+    def __init__(self) -> None:
         self.balance = 0
 
 

@@ -24,7 +24,7 @@ Keep the data inside, and allow changes only through methods that check the rule
 
 ```python
 @property
-def balance(self):
+def balance(self) -> int:
     return self._balance
 ```
 
@@ -41,7 +41,7 @@ python code/encapsulation.py
 python -m pytest
 ```
 
-Full code: [encapsulation.py](code/encapsulation.py) · Practice: [interview questions](interview-questions.md)
+Full code: [encapsulation.py](code/encapsulation.py) · Practice: [interview practice](interview.md)
 
 ## When not to use it
 
@@ -58,6 +58,19 @@ A simple record with no rules does not need properties. A `dataclass` is enough.
 1. Keep data and its rules together.
 2. Change state through methods that check the rules.
 3. Expose only what callers need.
+
+## Go deeper
+
+Not in the basic video. Try the [interview practice](interview.md) first, because this file includes answers to some of its tasks.
+
+[encapsulation_advanced.py](code/encapsulation_advanced.py) covers:
+
+1. access levels and name mangling (`__code`)
+2. properties for checked and calculated values
+3. descriptors, to reuse one rule on many fields, and how `@property` works inside
+4. read-only views of internal data
+5. a thread-safe wallet with a daily limit
+6. a transfer between two wallets without deadlock
 
 ## References
 

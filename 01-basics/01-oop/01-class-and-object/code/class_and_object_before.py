@@ -1,11 +1,11 @@
 order = {"customer": "Asha", "items": []}
 
 
-def add_item(order, name, price):
+def add_item(order: dict, name: str, price: int) -> None:
     order["items"].append((name, price))
 
 
-def total(order):
+def total(order: dict) -> int:
     return sum(price for _, price in order["items"])
 
 

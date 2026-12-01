@@ -1,12 +1,12 @@
 class Order:
-    def __init__(self, customer):
+    def __init__(self, customer: str) -> None:
         self.customer = customer
-        self.items = []
+        self.items: list[tuple[str, int]] = []
 
-    def add_item(self, name, price):
+    def add_item(self, name: str, price: int) -> None:
         self.items.append((name, price))
 
-    def total(self):
+    def total(self) -> int:
         return sum(price for _, price in self.items)
 
 

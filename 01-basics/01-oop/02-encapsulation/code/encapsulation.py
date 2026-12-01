@@ -1,17 +1,17 @@
 class Wallet:
-    def __init__(self):
+    def __init__(self) -> None:
         self._balance = 0
 
     @property
-    def balance(self):
+    def balance(self) -> int:
         return self._balance
 
-    def add_money(self, amount):
+    def add_money(self, amount: int) -> None:
         if amount <= 0:
             raise ValueError("Amount must be positive")
         self._balance += amount
 
-    def pay(self, amount):
+    def pay(self, amount: int) -> None:
         if amount <= 0:
             raise ValueError("Amount must be positive")
         if amount > self._balance:

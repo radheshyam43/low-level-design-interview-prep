@@ -7,12 +7,14 @@
 ```mermaid
 classDiagram
     class Order {
-        customer
-        items
-        add_item(name, price)
-        total()
+        +customer
+        +items
+        +add_item(name, price)
+        +total()
     }
 ```
+
+In diagrams, `+` means public and `-` means internal.
 
 ## The problem
 
@@ -22,13 +24,14 @@ With a dictionary and loose functions, nothing ties the data to its behaviour. A
 
 ```python
 class Order:
-    def __init__(self, customer):
+    def __init__(self, customer: str) -> None:
         self.customer = customer
-        self.items = []
+        self.items: list[tuple[str, int]] = []
 ```
 
 - `__init__` runs when an object is created and sets its starting data.
 - `self` is the object the method was called on.
+- `customer: str` is a type hint. It helps readers and tools; Python does not check it when the code runs.
 - `asha = Order("Asha")` creates one object. Each object has its own `items`.
 
 A class does not catch every typo: Python still allows `asha.item = []`.
@@ -42,7 +45,7 @@ python code/class_and_object.py
 python -m pytest
 ```
 
-Full code: [class_and_object.py](code/class_and_object.py) · Practice: [interview questions](interview-questions.md)
+Full code: [class_and_object.py](code/class_and_object.py) · Practice: [interview practice](interview.md)
 
 ## When not to use it
 
@@ -59,6 +62,20 @@ A single calculation with no data to keep is simpler as a plain function.
 1. A class is the design; an object is one instance of it.
 2. Each object has its own data.
 3. Methods keep behaviour next to the data.
+
+## Go deeper
+
+Not in the basic video. Try the [interview practice](interview.md) first, because this file includes answers to some of its tasks.
+
+[class_and_object_advanced.py](code/class_and_object_advanced.py) covers:
+
+1. object creation with `__new__`
+2. class attributes and the shared-list trap
+3. class and static methods
+4. equality, hash, value objects and entities
+5. `__repr__` and `__str__`
+6. `__slots__`
+7. cohesion and god classes
 
 ## References
 

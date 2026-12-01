@@ -18,8 +18,10 @@ Learn low level design through short videos, everyday stories and Python code yo
 
 Each topic folder:
 ├── README.md                 story, diagram, explanation, how to run
-├── interview-questions.md    questions with answers
-└── code/                     before, after and tests
+├── interview.md              practice questions
+└── code/                     before, after, advanced and tests
+
+Each basics module also gets a qa.md with 10 basic, 10 medium and 10 advanced questions.
 ```
 
 ## Basics
@@ -28,20 +30,23 @@ Each topic folder:
 
 | # | Topic | Video | Notes | Questions |
 |---|---|---|---|---|
-| 1 | Class and object | Soon | [Notes](01-basics/01-oop/01-class-and-object/README.md) | [Practice](01-basics/01-oop/01-class-and-object/interview-questions.md) |
-| 2 | Encapsulation | Soon | [Notes](01-basics/01-oop/02-encapsulation/README.md) | [Practice](01-basics/01-oop/02-encapsulation/interview-questions.md) |
-| 3 | Abstraction | Soon | [Notes](01-basics/01-oop/03-abstraction/README.md) | [Practice](01-basics/01-oop/03-abstraction/interview-questions.md) |
-| 4 | Inheritance | Soon | [Notes](01-basics/01-oop/04-inheritance/README.md) | [Practice](01-basics/01-oop/04-inheritance/interview-questions.md) |
+| 1 | Class and object | Soon | [Notes](01-basics/01-oop/01-class-and-object/README.md) | [Practice](01-basics/01-oop/01-class-and-object/interview.md) |
+| 2 | Encapsulation | Soon | [Notes](01-basics/01-oop/02-encapsulation/README.md) | [Practice](01-basics/01-oop/02-encapsulation/interview.md) |
+| 3 | Abstraction | Soon | [Notes](01-basics/01-oop/03-abstraction/README.md) | [Practice](01-basics/01-oop/03-abstraction/interview.md) |
+| 4 | Inheritance | Soon | [Notes](01-basics/01-oop/04-inheritance/README.md) | [Practice](01-basics/01-oop/04-inheritance/interview.md) |
+| 5 | Polymorphism | Soon | [Notes](01-basics/01-oop/05-polymorphism/README.md) | [Practice](01-basics/01-oop/05-polymorphism/interview.md) |
+| 6 | Composition and UML | Soon | [Notes](01-basics/01-oop/06-composition-and-uml/README.md) | [Practice](01-basics/01-oop/06-composition-and-uml/interview.md) |
+| 7 | Python for LLD | Soon | [Notes](01-basics/01-oop/07-python-for-lld/README.md) | [Practice](01-basics/01-oop/07-python-for-lld/interview.md) |
 
-Planned: polymorphism, composition, class relationships (UML).
+Test yourself on all seven: [questions and answers](01-basics/01-oop/qa.md).
 
 ### Coming next
 
 | Section | Topics |
 |---|---|
-| SOLID | One short video per principle |
-| Design patterns | Creational, structural, behavioral |
-| Concurrency | Race conditions, locks, producer-consumer |
+| [SOLID](01-basics/02-solid/README.md) | One short video per principle |
+| [Design patterns](01-basics/03-design-patterns/README.md) | Creational, structural, behavioral |
+| [Concurrency](01-basics/04-concurrency/README.md) | Race conditions, locks, producer-consumer |
 
 ## Real-world designs
 

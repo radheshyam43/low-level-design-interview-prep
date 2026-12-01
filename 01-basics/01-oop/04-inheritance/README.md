@@ -7,26 +7,29 @@
 ```mermaid
 classDiagram
     class DeliveryPartner {
-        name
-        login()
-        delivery_time(km)
+        +name
+        +login()
+        +delivery_time(km)
+    }
+    class BikeRider {
+        inherits everything
     }
     DeliveryPartner <|-- BikeRider
     DeliveryPartner <|-- CycleRider
     class CycleRider {
-        delivery_time(km)
+        +delivery_time(km)
     }
 ```
 
 ## The problem
 
-In [inheritance_before.py](code/inheritance_before.py), `login` is copied into both classes. A change to login means a change in every rider class.
+In [inheritance_before.py](code/inheritance_before.py), `login` is copied into both classes. Someone changed one copy, so the two riders now show different messages.
 
 ## The idea and code
 
 ```python
 class CycleRider(DeliveryPartner):
-    def delivery_time(self, km):
+    def delivery_time(self, km: int) -> int:
         return super().delivery_time(km) * 2
 ```
 
@@ -45,7 +48,7 @@ python code/inheritance.py
 python -m pytest
 ```
 
-Full code: [inheritance.py](code/inheritance.py) · Practice: [interview questions](interview-questions.md)
+Full code: [inheritance.py](code/inheritance.py) · Practice: [interview practice](interview.md)
 
 ## When not to use it
 
@@ -63,6 +66,19 @@ Do not inherit only to reuse code. If "is a" sounds wrong, use composition.
 2. Children reuse it, and override only what differs.
 3. Use it only for "is a".
 
+## Go deeper
+
+Not in the basic video. Try the [interview practice](interview.md) first, because this file includes answers to some of its tasks.
+
+[inheritance_advanced.py](code/inheritance_advanced.py) covers:
+
+1. extending a parent with `super()`
+2. MRO and the diamond problem
+3. mixins
+4. `__init_subclass__` and metaclasses
+5. Liskov substitution
+6. the fragile base class
+
 ## References
 
 - [Python tutorial: inheritance](https://docs.python.org/3/tutorial/classes.html#inheritance)
@@ -70,4 +86,4 @@ Do not inherit only to reuse code. If "is a" sounds wrong, use composition.
 
 ---
 
-[← Abstraction](../03-abstraction/README.md) · [All OOP topics](../README.md)
+[← Abstraction](../03-abstraction/README.md) · [All OOP topics](../README.md) · [Polymorphism →](../05-polymorphism/README.md)

@@ -3,27 +3,46 @@ from abc import ABC, abstractmethod
 
 class PaymentMethod(ABC):
     @abstractmethod
-    def pay(self, amount):
-        """Pay the amount and return a message."""
+    def pay(self, amount: int) -> str:
+        """Pay the amount and return a message. Raise ValueError if it fails."""
 
 
 class UpiPayment(PaymentMethod):
-    def pay(self, amount):
-        return f"Paid {amount} using UPI"
+    def __init__(self, upi_id: str) -> None:
+        self._upi_id = upi_id
+
+    def pay(self, amount: int) -> str:
+        self._check_id()
+        return f"Paid {amount} from {self._upi_id}"
+
+    def _check_id(self) -> None:
+        if "@" not in self._upi_id:
+            raise ValueError("Invalid UPI ID")
 
 
 class CardPayment(PaymentMethod):
-    def pay(self, amount):
-        return f"Paid {amount} using card"
+    def __init__(self, number: str) -> None:
+        self._number = number
+
+    def pay(self, amount: int) -> str:
+        self._check_number()
+        return f"Paid {amount} from card ending {self._last_four()}"
+
+    def _check_number(self) -> None:
+        if len(self._number) != 16:
+            raise ValueError("Invalid card number")
+
+    def _last_four(self) -> str:
+        return self._number[-4:]
 
 
-def checkout(amount, method):
+def checkout(amount: int, method: PaymentMethod) -> str:
     return method.pay(amount)
 
 
 if __name__ == "__main__":
-    print(checkout(110, UpiPayment()))
-    print(checkout(110, CardPayment()))
+    print(checkout(110, UpiPayment("asha@bank")))
+    print(checkout(110, CardPayment("0000000000001234")))
     try:
         PaymentMethod()
     except TypeError:
