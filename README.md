@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.svg" alt="Low Level Design in 10 Minutes" width="800"></p>
+<p align="center"><img src="images/banner.svg" alt="Low Level Design Interview Prep" width="800"></p>
 
 Learn low level design through short videos, everyday stories and Python code you can run. Each topic has notes, before/after code, tests and interview questions with answers.
 
