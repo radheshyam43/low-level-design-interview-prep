@@ -18,7 +18,7 @@ In diagrams, `+` means public and `-` means internal.
 
 ## The problem
 
-With a dictionary and loose functions, nothing ties the data to its behaviour. A mistyped key creates a new key without any error: see [class_and_object_before.py](code/class_and_object_before.py).
+With a dictionary and loose functions, nothing ties the data to its behaviour. A mistyped key creates a new key without any error: see [before_class_and_object.py](code/before_class_and_object.py).
 
 ## The idea and code
 
@@ -41,11 +41,11 @@ A class does not catch every typo: Python still allows `asha.item = []`.
 From this folder, with Python 3.11 or newer (tests need `pytest`):
 
 ```bash
-python code/class_and_object.py
+python code/after_class_and_object.py
 python -m pytest
 ```
 
-Full code: [class_and_object.py](code/class_and_object.py) · Practice: [interview practice](interview.md)
+Full code: [after_class_and_object.py](code/after_class_and_object.py) · Practice: [interview practice](interview.md)
 
 ## When not to use it
 

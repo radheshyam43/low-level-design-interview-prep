@@ -23,7 +23,7 @@ classDiagram
 
 ## The problem
 
-In [inheritance_before.py](code/inheritance_before.py), `login` is copied into both classes. Someone changed one copy, so the two riders now show different messages.
+In [before_inheritance.py](code/before_inheritance.py), `login` is copied into both classes. Someone changed one copy, so the two riders now show different messages.
 
 ## The idea and code
 
@@ -44,11 +44,11 @@ class CycleRider(DeliveryPartner):
 From this folder, with Python 3.11 or newer (tests need `pytest`):
 
 ```bash
-python code/inheritance.py
+python code/after_inheritance.py
 python -m pytest
 ```
 
-Full code: [inheritance.py](code/inheritance.py) · Practice: [interview practice](interview.md)
+Full code: [after_inheritance.py](code/after_inheritance.py) · Practice: [interview practice](interview.md)
 
 ## When not to use it
 

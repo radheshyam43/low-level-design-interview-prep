@@ -19,7 +19,8 @@ Learn low level design through short videos, everyday stories and Python code yo
 Each topic folder:
 ├── README.md                 story, diagram, explanation, how to run
 ├── interview.md              practice questions
-└── code/                     before, after, advanced and tests
+├── code/                     before_*.py, after_*.py, *_advanced.py
+└── tests/                    tests for the code
 
 Each basics module also gets a qa.md with 10 basic, 10 medium and 10 advanced questions.
 ```

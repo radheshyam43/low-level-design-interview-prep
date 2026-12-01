@@ -16,7 +16,7 @@ classDiagram
 
 ## The problem
 
-In [encapsulation_before.py](code/encapsulation_before.py), any code can write `wallet.balance = -500`.
+In [before_encapsulation.py](code/before_encapsulation.py), any code can write `wallet.balance = -500`.
 
 ## The idea and code
 
@@ -37,11 +37,11 @@ def balance(self) -> int:
 From this folder, with Python 3.11 or newer (tests need `pytest`):
 
 ```bash
-python code/encapsulation.py
+python code/after_encapsulation.py
 python -m pytest
 ```
 
-Full code: [encapsulation.py](code/encapsulation.py) · Practice: [interview practice](interview.md)
+Full code: [after_encapsulation.py](code/after_encapsulation.py) · Practice: [interview practice](interview.md)
 
 ## When not to use it
 

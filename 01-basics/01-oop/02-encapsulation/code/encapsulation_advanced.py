@@ -4,7 +4,7 @@ ENCAPSULATION: GO DEEPER
 Encapsulation = keep data and its rules together, and let the data change
 only through methods that check those rules.
 
-Read encapsulation.py first. This file answers the questions that come next.
+Read after_encapsulation.py first. This file answers the questions that come next.
 
 Key concepts:
 1. Access levels    - public, _internal, and __mangled names

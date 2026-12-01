@@ -3,7 +3,7 @@ ABSTRACTION: GO DEEPER
 ======================
 Abstraction = show what something does, and hide how it does it.
 
-Read abstraction.py first. This file answers the questions that come next.
+Read after_abstraction.py first. This file answers the questions that come next.
 
 Key concepts:
 1. Template method      - fixed steps in the parent, details in the children

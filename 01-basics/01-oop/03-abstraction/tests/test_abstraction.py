@@ -1,5 +1,5 @@
 import pytest
-from abstraction import CardPayment, PaymentMethod, UpiPayment, checkout
+from after_abstraction import CardPayment, PaymentMethod, UpiPayment, checkout
 
 
 def test_checkout_works_with_each_method() -> None:

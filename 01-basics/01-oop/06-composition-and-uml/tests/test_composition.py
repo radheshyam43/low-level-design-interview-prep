@@ -1,4 +1,4 @@
-from composition import DeliveryPartner, Vehicle
+from after_composition import DeliveryPartner, Vehicle
 from relationships import Cook, Customer, Order, ReceiptPrinter, Restaurant
 
 

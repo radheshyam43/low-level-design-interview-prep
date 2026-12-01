@@ -3,7 +3,7 @@ INHERITANCE: GO DEEPER
 ======================
 Inheritance = a child class reuses, extends or changes its parent's behaviour.
 
-Read inheritance.py first. This file answers the questions that come next.
+Read after_inheritance.py first. This file answers the questions that come next.
 
 Key concepts:
 1. Extending a parent   - super() in __init__ and in methods

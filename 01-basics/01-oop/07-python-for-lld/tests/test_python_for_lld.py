@@ -1,7 +1,7 @@
 from dataclasses import FrozenInstanceError
 
 import pytest
-from python_for_lld import Item, Order, OrderStatus
+from after_python_for_lld import Item, Order, OrderStatus
 
 
 class FakeNotifier:

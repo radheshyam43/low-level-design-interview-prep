@@ -24,7 +24,7 @@ classDiagram
 
 ## The problem
 
-In [polymorphism_before.py](code/polymorphism_before.py), two functions check the offer's kind. A new offer must be added in both, and forgetting one shows the customer a wrong message.
+In [before_polymorphism.py](code/before_polymorphism.py), two functions check the offer's kind. A new offer must be added in both, and forgetting one shows the customer a wrong message.
 
 ## The idea and code
 
@@ -43,11 +43,11 @@ def best_offer(offers: list[Offer], total: int) -> Offer:
 From this folder, with Python 3.11 or newer (tests need `pytest`):
 
 ```bash
-python code/polymorphism.py
+python code/after_polymorphism.py
 python -m pytest
 ```
 
-Full code: [polymorphism.py](code/polymorphism.py) · Practice: [interview practice](interview.md)
+Full code: [after_polymorphism.py](code/after_polymorphism.py) · Practice: [interview practice](interview.md)
 
 ## When not to use it
 

@@ -25,7 +25,7 @@ classDiagram
 
 ## The problem
 
-In [abstraction_before.py](code/abstraction_before.py), `checkout` knows how to check a UPI ID and a card number. Each new method adds more of these details, and an unknown one returns a message that is easy to miss.
+In [before_abstraction.py](code/before_abstraction.py), `checkout` knows how to check a UPI ID and a card number. Each new method adds more of these details, and an unknown one returns a message that is easy to miss.
 
 ## The idea and code
 
@@ -54,11 +54,11 @@ class UpiPayment(PaymentMethod):
 From this folder, with Python 3.11 or newer (tests need `pytest`):
 
 ```bash
-python code/abstraction.py
+python code/after_abstraction.py
 python -m pytest
 ```
 
-Full code: [abstraction.py](code/abstraction.py) · Practice: [interview practice](interview.md)
+Full code: [after_abstraction.py](code/after_abstraction.py) · Practice: [interview practice](interview.md)
 
 ## When not to use it
 

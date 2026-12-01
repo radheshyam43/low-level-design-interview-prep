@@ -1,4 +1,4 @@
-from inheritance import BikeRider, CycleRider, DeliveryPartner
+from after_inheritance import BikeRider, CycleRider, DeliveryPartner
 
 
 def test_children_inherit_login() -> None:

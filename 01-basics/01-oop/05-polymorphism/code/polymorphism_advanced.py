@@ -3,7 +3,7 @@ POLYMORPHISM: GO DEEPER
 =======================
 Polymorphism = one call, many behaviours.
 
-Read polymorphism.py first. This file answers the questions that come next.
+Read after_polymorphism.py first. This file answers the questions that come next.
 
 Key concepts:
 1. Duck typing           - no common parent needed

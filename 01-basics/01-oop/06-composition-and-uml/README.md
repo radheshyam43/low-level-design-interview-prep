@@ -21,7 +21,7 @@ classDiagram
 
 ## The problem
 
-In [composition_before.py](code/composition_before.py), the vehicle is part of the class. To switch, we create a new object, and Ravi loses his deliveries.
+In [before_composition.py](code/before_composition.py), the vehicle is part of the class. To switch, we create a new object, and Ravi loses his deliveries.
 
 ## The idea and code
 
@@ -65,11 +65,11 @@ See these four in code: [relationships.py](code/relationships.py). Python does n
 From this folder, with Python 3.11 or newer (tests need `pytest`):
 
 ```bash
-python code/composition.py
+python code/after_composition.py
 python -m pytest
 ```
 
-Full code: [composition.py](code/composition.py) · Practice: [interview practice](interview.md)
+Full code: [after_composition.py](code/after_composition.py) · Practice: [interview practice](interview.md)
 
 ## When not to use it
 

@@ -1,5 +1,5 @@
 import pytest
-from encapsulation import Wallet
+from after_encapsulation import Wallet
 
 
 def test_add_and_pay() -> None:

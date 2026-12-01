@@ -3,7 +3,7 @@ PYTHON FOR LLD: GO DEEPER
 =========================
 dataclass, Enum and Protocol keep a design short and safe.
 
-Read python_for_lld.py first. This file answers the questions that come next.
+Read after_python_for_lld.py first. This file answers the questions that come next.
 
 Key concepts:
 1. Dataclass options     - frozen, order, slots, __post_init__, replace

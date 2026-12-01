@@ -1,4 +1,4 @@
-from class_and_object import Order
+from after_class_and_object import Order
 
 
 def test_new_order_is_empty() -> None:

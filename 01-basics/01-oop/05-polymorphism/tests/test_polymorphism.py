@@ -1,5 +1,5 @@
 import pytest
-from polymorphism import FlatOffer, Offer, PercentOffer, best_offer
+from after_polymorphism import FlatOffer, Offer, PercentOffer, best_offer
 
 
 @pytest.mark.parametrize(

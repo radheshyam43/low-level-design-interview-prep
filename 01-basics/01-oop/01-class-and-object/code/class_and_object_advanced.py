@@ -3,7 +3,7 @@ CLASS AND OBJECT: GO DEEPER
 ===========================
 A class is the design. An object is one instance of it, with its own data.
 
-Read class_and_object.py first. This file answers the questions that come next.
+Read after_class_and_object.py first. This file answers the questions that come next.
 
 Key concepts:
 1. Object creation     - __new__ creates, __init__ sets up

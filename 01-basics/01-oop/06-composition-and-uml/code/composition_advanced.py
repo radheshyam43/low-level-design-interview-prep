@@ -3,7 +3,7 @@ COMPOSITION: GO DEEPER
 ======================
 Composition = build an object from smaller objects ("has a").
 
-Read composition.py and relationships.py first.
+Read after_composition.py and relationships.py first.
 
 Key concepts:
 1. Class explosion       - why inheritance multiplies and composition adds

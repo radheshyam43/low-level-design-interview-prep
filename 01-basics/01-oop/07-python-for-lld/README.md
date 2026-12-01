@@ -30,7 +30,7 @@ classDiagram
 
 ## The problem
 
-In [python_for_lld_before.py](code/python_for_lld_before.py), two equal items do not compare as equal, and the status `"deliverd"` is accepted without any error.
+In [before_python_for_lld.py](code/before_python_for_lld.py), two equal items do not compare as equal, and the status `"deliverd"` is accepted without any error.
 
 ## The idea and code
 
@@ -61,11 +61,11 @@ class Notifier(Protocol):
 From this folder, with Python 3.11 or newer (tests need `pytest`):
 
 ```bash
-python code/python_for_lld.py
+python code/after_python_for_lld.py
 python -m pytest
 ```
 
-Full code: [python_for_lld.py](code/python_for_lld.py) · Practice: [interview practice](interview.md)
+Full code: [after_python_for_lld.py](code/after_python_for_lld.py) · Practice: [interview practice](interview.md)
 
 ## When not to use it
 
