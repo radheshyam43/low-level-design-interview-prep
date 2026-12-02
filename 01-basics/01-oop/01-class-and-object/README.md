@@ -18,7 +18,9 @@ In diagrams, `+` means public and `-` means internal.
 
 ## The problem
 
-With a dictionary and loose functions, nothing ties the data to its behaviour. A mistyped key creates a new key without any error: see [before_class_and_object.py](code/before_class_and_object.py).
+With a dictionary and loose functions, nothing ties the data to its behaviour, and nothing makes sure every order has the same parts. In [before_class_and_object.py](code/before_class_and_object.py), one order is created without its `items` list. Nothing complains until `total()` runs, far from the real mistake.
+
+A class fixes this: `__init__` gives every order a customer and an `items` list.
 
 ## The idea and code
 
