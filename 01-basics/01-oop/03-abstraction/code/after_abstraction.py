@@ -37,6 +37,8 @@ class CardPayment(PaymentMethod):
         return self._number[-4:]
 
 
+# checkout is the entry point, so the shared amount rule lives here once.
+# abstraction_advanced.py moves it into the parent class instead.
 def checkout(amount: int, method: PaymentMethod) -> str:
     if amount <= 0:
         raise ValueError("Amount must be positive")
