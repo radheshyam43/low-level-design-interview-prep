@@ -234,12 +234,17 @@ class Wallet:
     _ids = count(1)  # shared by all wallets: 1, 2, 3, ...
 
     def __init__(self, daily_limit: int = 1000) -> None:
-        self.id = next(Wallet._ids)
+        self._id = next(Wallet._ids)
         self.daily_limit = daily_limit
         self._balance = 0
         self._spent_today = 0  # resetting it each day is left as an exercise
         self._history: list[int] = []
         self._lock = threading.Lock()  # one lock per wallet
+
+    @property
+    def id(self) -> int:
+        """Read-only: the lock order in transfer_to depends on it."""
+        return self._id
 
     @property
     def balance(self) -> int:

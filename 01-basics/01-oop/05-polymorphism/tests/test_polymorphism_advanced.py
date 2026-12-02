@@ -1,3 +1,5 @@
+from dataclasses import FrozenInstanceError
+
 import pytest
 from polymorphism_advanced import (
     AppChannel, DistanceFee, FlatCoupon, Menu, Money, SmsChannel, final_price, notify, to_json,
@@ -24,6 +26,11 @@ def test_money_rejects_plain_numbers() -> None:
         Money(80) + 5
     with pytest.raises(TypeError):
         5 + Money(80)
+
+
+def test_money_cannot_be_changed() -> None:
+    with pytest.raises(FrozenInstanceError):
+        Money(80).units = 90
 
 
 def test_currencies_do_not_mix() -> None:

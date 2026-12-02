@@ -66,10 +66,11 @@ From this folder, with Python 3.11 or newer (tests need `pytest`):
 
 ```bash
 python code/after_composition.py
-python -m pytest
+python code/relationships.py
+python -m pytest tests
 ```
 
-Full code: [after_composition.py](code/after_composition.py) · Practice: [interview practice](interview.md)
+Full code: [after_composition.py](code/after_composition.py) · Practice: [interview practice](interview.md) · [OOP questions and answers](../qa.md)
 
 ## When not to use it
 

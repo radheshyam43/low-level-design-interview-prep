@@ -29,7 +29,8 @@ class CardPayment(PaymentMethod):
         return f"Paid {amount} from card ending {self._last_four()}"
 
     def _check_number(self) -> None:
-        if len(self._number) != 16:
+        number = self._number
+        if not (number.isascii() and number.isdigit() and len(number) == 16):
             raise ValueError("Invalid card number")
 
     def _last_four(self) -> str:
@@ -37,6 +38,8 @@ class CardPayment(PaymentMethod):
 
 
 def checkout(amount: int, method: PaymentMethod) -> str:
+    if amount <= 0:
+        raise ValueError("Amount must be positive")
     return method.pay(amount)
 
 

@@ -109,3 +109,10 @@ def test_handmade_property_reads_and_refuses_writes() -> None:
     assert bill.total == 205
     with pytest.raises(AttributeError):
         bill.total = 1
+
+
+def test_wallet_id_is_unique_and_read_only() -> None:
+    a, b = Wallet(), Wallet()
+    assert a.id != b.id
+    with pytest.raises(AttributeError):
+        a.id = b.id

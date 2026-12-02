@@ -1,3 +1,4 @@
+from copy import copy
 from dataclasses import replace
 
 import pytest
@@ -49,7 +50,8 @@ def test_service_with_memory_repository() -> None:
     service = OrderService(orders)
     service.place(7)
     service.cancel(7)
-    assert orders.get(7).status is OrderStatus.CANCELLED
+    order = orders.get(7)
+    assert order is not None and order.status is OrderStatus.CANCELLED
     with pytest.raises(LookupError):
         service.cancel(8)
     with pytest.raises(ValueError):
@@ -76,3 +78,25 @@ def test_timer_stops_after_error() -> None:
         with timer:
             raise RuntimeError
     assert timer.running is False
+
+
+class CopyRepository(MemoryRepository[Order]):
+    """Returns copies, as a real database would."""
+
+    def get(self, item_id: int) -> Order | None:
+        order = super().get(item_id)
+        return None if order is None else copy(order)
+
+
+def test_cancel_is_saved() -> None:
+    orders = CopyRepository()
+    service = OrderService(orders)
+    service.place(7)
+    service.cancel(7)
+    order = orders.get(7)
+    assert order is not None and order.status is OrderStatus.CANCELLED
+
+
+def test_save_needs_an_existing_item() -> None:
+    with pytest.raises(LookupError):
+        MemoryRepository[Order]().save(Order(1))

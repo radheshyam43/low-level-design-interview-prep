@@ -146,6 +146,8 @@ def demo_kinds_of_methods() -> None:
 Sets and dictionary keys need a hash. Two rules:
 - Equal objects must have the same hash.
 - The hash must not change, so build it from data that does not change.
+  Here _name and _id are internal by convention only. Topic 7 shows frozen
+  dataclasses, which really block changes.
 
 If you define __eq__ alone, Python sets __hash__ to None.
 """

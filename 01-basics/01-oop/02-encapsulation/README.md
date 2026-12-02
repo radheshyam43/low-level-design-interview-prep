@@ -38,10 +38,10 @@ From this folder, with Python 3.11 or newer (tests need `pytest`):
 
 ```bash
 python code/after_encapsulation.py
-python -m pytest
+python -m pytest tests
 ```
 
-Full code: [after_encapsulation.py](code/after_encapsulation.py) · Practice: [interview practice](interview.md)
+Full code: [after_encapsulation.py](code/after_encapsulation.py) · Practice: [interview practice](interview.md) · [OOP questions and answers](../qa.md)
 
 ## When not to use it
 

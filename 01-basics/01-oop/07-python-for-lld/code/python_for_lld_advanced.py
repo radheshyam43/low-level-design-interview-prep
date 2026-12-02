@@ -163,7 +163,7 @@ OrderService depends on the Repository protocol, not on a real database.
 Tests use memory, and the live app can use PostgreSQL. The service is the same.
 This is the dependency inversion principle.
 
-REPOSITORY PATTERN: a repository looks like a simple collection (add, get) and
+REPOSITORY PATTERN: a repository looks like a simple collection (add, get, save) and
 hides how data is stored. Business rules stay in Order and OrderService, and
 storage code such as SQL stays in the repository. For a small script with one
 table, calling the database directly is simpler.
@@ -182,6 +182,7 @@ T = TypeVar("T", bound=HasId)
 class Repository(Protocol[T]):
     def add(self, item: T) -> None: ...
     def get(self, item_id: int) -> T | None: ...
+    def save(self, item: T) -> None: ...
 
 
 class MemoryRepository(Generic[T]):
@@ -196,6 +197,11 @@ class MemoryRepository(Generic[T]):
     def get(self, item_id: int) -> T | None:
         return self._items.get(item_id)
 
+    def save(self, item: T) -> None:
+        if item.id not in self._items:
+            raise LookupError(f"No item {item.id}")
+        self._items[item.id] = item
+
 
 class OrderService:
     def __init__(self, orders: Repository[Order]) -> None:
@@ -209,6 +215,7 @@ class OrderService:
         if order is None:
             raise LookupError(f"No order {order_id}")
         order.move_to(OrderStatus.CANCELLED)
+        self._orders.save(order)  # a real database would not notice the change
 
 
 def demo_generics_and_protocol() -> None:
@@ -216,7 +223,9 @@ def demo_generics_and_protocol() -> None:
     service = OrderService(orders)
     service.place(7)
     service.cancel(7)
-    print(orders.get(7).status)
+    order = orders.get(7)
+    if order is not None:  # get() may return None, so check first
+        print(order.status)
     try:
         service.cancel(8)
     except LookupError as error:

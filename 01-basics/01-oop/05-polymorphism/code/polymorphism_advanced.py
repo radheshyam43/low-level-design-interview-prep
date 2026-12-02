@@ -18,6 +18,7 @@ How to run:
 """
 
 from collections.abc import Callable, Iterator
+from dataclasses import dataclass
 from functools import singledispatch, total_ordering
 
 
@@ -75,22 +76,22 @@ Overload only when the meaning is obvious. Nobody can guess order + customer.
 
 
 @total_ordering
+@dataclass(frozen=True, eq=False)  # frozen: the hash must not change. eq=False: we write __eq__
 class Money:
     """Whole paise or cents, to avoid floating-point errors."""
 
-    def __init__(self, units: int, currency: str = "INR") -> None:
-        self._units = units
-        self._currency = currency
+    units: int
+    currency: str = "INR"
 
     def _check_currency(self, other: "Money") -> None:
-        if self._currency != other._currency:
-            raise ValueError(f"Cannot mix {self._currency} and {other._currency}")
+        if self.currency != other.currency:
+            raise ValueError(f"Cannot mix {self.currency} and {other.currency}")
 
     def __add__(self, other: object) -> "Money":
         if not isinstance(other, Money):
             return NotImplemented
         self._check_currency(other)
-        return Money(self._units + other._units, self._currency)
+        return Money(self.units + other.units, self.currency)
 
     def __radd__(self, other: object) -> "Money":
         if other == 0:  # the starting value used by sum()
@@ -100,19 +101,19 @@ class Money:
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Money):
             return NotImplemented
-        return (self._units, self._currency) == (other._units, other._currency)
+        return (self.units, self.currency) == (other.units, other.currency)
 
     def __lt__(self, other: object) -> bool:
         if not isinstance(other, Money):
             return NotImplemented
         self._check_currency(other)
-        return self._units < other._units
+        return self.units < other.units
 
     def __hash__(self) -> int:
-        return hash((self._units, self._currency))
+        return hash((self.units, self.currency))
 
     def __repr__(self) -> str:
-        return f"Money({self._units}, {self._currency!r})"
+        return f"Money({self.units}, {self.currency!r})"
 
 
 def demo_operators() -> None:
