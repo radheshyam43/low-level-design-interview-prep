@@ -11,7 +11,7 @@ Key concepts:
 3. Small interfaces     - do not promise what a class cannot do
 4. ABC or Protocol      - two ways to describe a contract
 5. Own error types      - stop hidden details from leaking out
-6. Wrapper              - add retries without changing any payment class
+6. Wrapper              - add retries without changing the payment class
 
 How to run:
     python abstraction_advanced.py
@@ -33,63 +33,65 @@ A property can be abstract too. Put @property above @abstractmethod.
 """
 
 
-class PaymentMethod(ABC):
-    """Every payment follows the same steps: check, then charge."""
+class Engine(ABC):
+    """Every engine starts with the same steps: safety rule, check, ignite."""
 
     @property
     @abstractmethod
     def label(self) -> str:
-        """Name shown to the customer."""
+        """Name shown on the dashboard."""
 
-    def pay(self, amount: int) -> str:
+    def start(self, brake_pressed: bool) -> str:
         """Template method: children should not override this."""
-        if amount <= 0:
-            raise ValueError("Amount must be positive")  # one shared rule
+        if not brake_pressed:
+            raise ValueError("Press the brake to start")  # one shared rule
         self._check()
-        reference = self._charge(amount)
-        return f"Paid {amount} by {self.label} ({reference})"
+        note = self._ignite()
+        return f"{self.label} started ({note})"
 
     def _check(self) -> None:
         """Optional step (a hook). By default there is nothing to check."""
 
     @abstractmethod
-    def _charge(self, amount: int) -> str:
-        """Required step: take the money and return a reference."""
+    def _ignite(self) -> str:
+        """Required step: get the engine running and return a short note."""
 
 
-class CashPayment(PaymentMethod):
-    label = "Cash"  # a plain class attribute also satisfies an abstract property
+class DieselEngine(Engine):
+    label = "Diesel"  # a plain class attribute also satisfies an abstract property
 
-    def _charge(self, amount: int) -> str:
-        return "collect at door"
+    def _ignite(self) -> str:
+        return "glow plugs warmed"
 
 
-class UpiPayment(PaymentMethod):
-    def __init__(self, upi_id: str) -> None:
-        self._upi_id = upi_id
+class ElectricMotor(Engine):
+    def __init__(self, battery_percent: int) -> None:
+        self._battery_percent = battery_percent
 
     @property
     def label(self) -> str:
-        return f"UPI {self._upi_id}"
+        return f"Electric {self._battery_percent}%"
 
     def _check(self) -> None:
-        if "@" not in self._upi_id:
-            raise ValueError("Invalid UPI ID")
+        if not 0 <= self._battery_percent <= 100:
+            raise ValueError("Invalid battery level")
+        if self._battery_percent < 5:
+            raise ValueError("Battery too low")
 
-    def _charge(self, amount: int) -> str:
-        return "UPI-1"
+    def _ignite(self) -> str:
+        return "silent"
 
 
-class NoLabel(PaymentMethod):
+class NoLabel(Engine):
     """Incomplete: label is missing, so it cannot be created."""
 
-    def _charge(self, amount: int) -> str:
+    def _ignite(self) -> str:
         return "X"
 
 
 def demo_template_method() -> None:
-    print(CashPayment().pay(110))
-    print(UpiPayment("asha@bank").pay(110))
+    print(DieselEngine().start(brake_pressed=True))
+    print(ElectricMotor(80).start(brake_pressed=True))
     try:
         NoLabel()
     except TypeError:
@@ -100,47 +102,47 @@ def demo_template_method() -> None:
 # 3. SMALL INTERFACES
 # =============================================================================
 """
-Cash cannot be refunded online. If refund() was in PaymentMethod, CashPayment
+A diesel engine cannot be plugged in. If charge() was in Engine, DieselEngine
 would have to raise an error, and callers would find out too late.
 
-Put refund() in its own small interface. A class picks what it supports.
+Put charge() in its own small interface. A class picks what it supports.
 This is the interface segregation principle.
 """
 
 
-class Refundable(ABC):
+class Chargeable(ABC):
     @abstractmethod
-    def refund(self, amount: int) -> str: ...
+    def charge(self, hours: int) -> str: ...
 
 
-class CardPayment(PaymentMethod, Refundable):
+class PlugInHybrid(Engine, Chargeable):
     """Supports both contracts."""
 
-    label = "Card"
+    label = "Plug-in hybrid"
 
-    def _charge(self, amount: int) -> str:
-        return "CARD-1"
+    def _ignite(self) -> str:
+        return "battery first"
 
-    def refund(self, amount: int) -> str:
-        return f"Refunded {amount} to card"
+    def charge(self, hours: int) -> str:
+        return f"Charged for {hours} hours"
 
 
-def cancel_order(amount: int, method: PaymentMethod) -> str:
-    if isinstance(method, Refundable):  # asks "can you do this?", not "which type?"
-        return method.refund(amount)
-    return f"Add {amount} to wallet"
+def park_overnight(engine: Engine) -> str:
+    if isinstance(engine, Chargeable):  # asks "can you do this?", not "which type?"
+        return engine.charge(8)
+    return "Parked, no charging"
 
 
 def demo_small_interfaces() -> None:
-    print(cancel_order(110, CardPayment()))
-    print(cancel_order(110, CashPayment()))
+    print(park_overnight(PlugInHybrid()))
+    print(park_overnight(DieselEngine()))
 
 
 # =============================================================================
 # 4. ABC OR PROTOCOL
 # =============================================================================
 """
-    ABC        the class says "I am a PaymentMethod" by inheriting
+    ABC        the class says "I am an Engine" by inheriting
                missing methods fail when an object is created
 
     Protocol   any class with the right methods fits, with no inheritance
@@ -155,14 +157,14 @@ exists. It does not check its parameters or return type.
 
 @runtime_checkable
 class CanTrack(Protocol):
-    def track(self, order_id: int) -> str: ...
+    def track(self, car_id: int) -> str: ...
 
 
 class LibraryTracker:
-    """Pretend this comes from a library. It inherits from nothing of ours."""
+    """Pretend this GPS tracker comes from a library. It inherits from nothing of ours."""
 
-    def track(self, order_id: int) -> str:
-        return f"Order {order_id} is 2 km away"
+    def track(self, car_id: int) -> str:
+        return f"Car {car_id} is 2 km away"
 
 
 class BadTracker:
@@ -182,8 +184,11 @@ def demo_protocol() -> None:
 # 5. OWN ERROR TYPES
 # =============================================================================
 """
-If checkout must catch a bank library's TimeoutError, it knows which library
-is inside. That is a leaky abstraction: change the library, and checkout breaks.
+The rental app takes a payment for every booking.
+
+If the booking code must catch a bank library's TimeoutError, it knows which
+library is inside. That is a leaky abstraction: change the library, and the
+booking code breaks.
 
 Convert the inside error to your own. "raise ... from error" keeps the
 original for debugging.
@@ -235,7 +240,7 @@ class NetBanking:
 
 def demo_own_errors() -> None:
     try:
-        NetBanking(Bank(failures=1)).pay("order-1", 110)
+        NetBanking(Bank(failures=1)).pay("booking-1", 4500)
     except PaymentError as error:
         print(f"{type(error).__name__}: {error}")
         print(f"caused by: {error.__cause__!r}")
@@ -245,7 +250,7 @@ def demo_own_errors() -> None:
 # 6. WRAPPER: RETRIES WITHOUT CHANGING ANYTHING
 # =============================================================================
 """
-RetryPayment has the same pay() method, so callers cannot tell the difference.
+RetryPayment has the same pay() method, so the booking code cannot tell the difference.
 It holds another payment and tries again on temporary errors.
 This is the Decorator pattern.
 
@@ -275,8 +280,8 @@ class RetryPayment:
 def demo_wrapper() -> None:
     bank = Bank(failures=2)
     payment = RetryPayment(NetBanking(bank))
-    print(payment.pay("order-1", 110))  # works on the third try
-    print(bank.total_charged)  # 110: three tries, charged once
+    print(payment.pay("booking-1", 4500))  # works on the third try
+    print(bank.total_charged)  # 4500: three tries, charged once
 
 
 # =============================================================================

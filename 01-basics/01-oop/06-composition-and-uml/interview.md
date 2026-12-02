@@ -2,59 +2,59 @@
 
 Try each task in `code/` before opening the answer.
 
-## 1. Some partners carry an insulated bag, which allows ice cream. Add it.
+## 1. Some rental cars come with a child seat, which allows infants. Add it.
 
 <details><summary>Expected approach</summary>
 
-Do not create `BikeRiderWithBag`. Give the partner an optional part:
+Do not create `CarWithChildSeat`. Give the car an optional part:
 
 ```python
-def __init__(self, name: str, vehicle: Vehicle, bag: Bag | None = None) -> None:
-    self.name = name
-    self.vehicle = vehicle
-    self.bag = bag
+def __init__(self, model: str, engine: Engine, child_seat: ChildSeat | None = None) -> None:
+    self.model = model
+    self.engine = engine
+    self.child_seat = child_seat
 
-def can_carry_ice_cream(self) -> bool:
-    return self.bag is not None and self.bag.insulated
+def can_take_infant(self) -> bool:
+    return self.child_seat is not None and self.child_seat.for_infants
 ```
 
 </details>
 <details><summary>Follow-up questions</summary>
 
-- **How many subclasses would inheritance need?** With 3 vehicles and 2 bag choices, up to 6, and it multiplies with every new option.
-- **How can you avoid the `None` check?** Use a `NoBag` object. This is the Null Object pattern.
+- **How many subclasses would inheritance need?** With 3 engines and 2 seat choices, up to 6, and it multiplies with every new option.
+- **How can you avoid the `None` check?** Use a `NoChildSeat` object. This is the Null Object pattern.
 
 </details>
 
-## 2. Draw the relationship: an order and its delivery address.
+## 2. Draw the relationship: a booking and the car's daily rate.
 
 <details><summary>Expected approach</summary>
 
-If the order stores its own copy of the address, it is composition (`Order *-- Address`). If it points to the customer's saved address, it is association.
+If the booking stores its own copy of the rate, it is composition (`Booking *-- Rate`). If it points to the car's current rate, it is association.
 
-A copy is safer here: if the customer moves later, old orders must keep the old address.
+A copy is safer here: if the rate goes up next month, old bookings must keep the old price.
 
 </details>
 <details><summary>Follow-up questions</summary>
 
 - **What is this copy called?** A snapshot.
-- **Should `Address` be frozen?** Yes. It is a value, so replace it instead of changing it.
+- **Should `Rate` be frozen?** Yes. It is a value, so replace it instead of changing it.
 
 </details>
 
-## 3. This line is in three places: `order.partner.vehicle.minutes_per_km`. Improve it.
+## 3. This line is in three places: `rental.car.engine.km_per_percent`. Improve it.
 
 <details><summary>Expected approach</summary>
 
 Ask the nearest object to do the work:
 
 ```python
-class Order:
-    def delivery_time(self, km: int) -> int:
-        return self.partner.delivery_time(km)
+class Rental:
+    def range_km(self, percent_full: int) -> int:
+        return self.car.range_km(percent_full)
 ```
 
-Callers no longer know that partners have vehicles.
+Callers no longer know that cars have engines.
 
 </details>
 <details><summary>Follow-up questions</summary>
@@ -64,25 +64,25 @@ Callers no longer know that partners have vehicles.
 
 </details>
 
-## 4. Draw a class diagram: restaurant, menu, dish, order.
+## 4. Draw a class diagram: rental company, branch, car, customer, booking.
 
 <details><summary>Expected approach</summary>
 
 ```mermaid
 classDiagram
-    Restaurant *-- Menu
-    Menu *-- "many" Dish
-    Order --> Restaurant
-    Order *-- "1..*" OrderLine
-    OrderLine --> Dish
+    Company *-- "1..*" Branch
+    Branch o-- "many" Car
+    Booking --> Customer
+    Booking --> Car
+    Booking *-- PriceQuote
 ```
 
-`OrderLine` stores the quantity and the price at order time, so later menu changes do not alter old bills.
+`PriceQuote` stores the daily rate and the number of days at booking time, so later rate changes do not alter old bookings. A car can move between branches, so a branch does not own it.
 
 </details>
 <details><summary>Follow-up questions</summary>
 
-- **Why not link `Order` directly to `Dish`?** Quantity and price belong to this order, not to the dish.
+- **Why not put the price on `Car`?** The car's rate changes over time; the booking's price must not.
 - **What does `1..*` mean?** One or more.
 
 </details>

@@ -1,30 +1,34 @@
-class Wallet:
-    def __init__(self) -> None:
-        self._balance = 0
+class Car:
+    def __init__(self, model: str) -> None:
+        self.model = model
+        self._km = 0  # odometer: only ever goes up
+        self._trip_km = 0  # trip meter: the driver may reset it
 
     @property
-    def balance(self) -> int:
-        return self._balance
+    def km(self) -> int:
+        return self._km
 
-    def add_money(self, amount: int) -> None:
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
-        self._balance += amount
+    @property
+    def trip_km(self) -> int:
+        return self._trip_km
 
-    def pay(self, amount: int) -> None:
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
-        if amount > self._balance:
-            raise ValueError("Not enough balance")
-        self._balance -= amount
+    def drive(self, km: int) -> None:
+        if km <= 0:
+            raise ValueError("km must be positive")
+        self._km += km
+        self._trip_km += km
+
+    def reset_trip(self) -> None:
+        self._trip_km = 0
 
 
 if __name__ == "__main__":
-    wallet = Wallet()
-    wallet.add_money(500)
-    wallet.pay(110)
-    print(wallet.balance)
+    car = Car("Corolla")
+    car.drive(120)
+    car.reset_trip()
+    car.drive(30)
+    print(car.km, car.trip_km)
     try:
-        wallet.pay(1000)
+        car.drive(-500)
     except ValueError as error:
         print(error)

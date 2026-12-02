@@ -38,8 +38,8 @@ from typing import Generic, Protocol, TypeVar
 
 
 @dataclass(frozen=True, order=True, slots=True)
-class Delivery:
-    """Sorted by priority (lower first), then by distance."""
+class PickupRequest:
+    """Car pickups from customers, sorted by priority (lower first), then by distance."""
 
     priority: int
     km: int
@@ -51,9 +51,9 @@ class Delivery:
 
 
 def demo_dataclass_options() -> None:
-    far, near = Delivery(1, 8), Delivery(1, 2, note="ring bell")
-    print(sorted([Delivery(2, 1), far, near])[0])
-    print(near == Delivery(1, 2))  # True: note is not compared
+    far, near = PickupRequest(1, 8), PickupRequest(1, 2, note="call on arrival")
+    print(sorted([PickupRequest(2, 1), far, near])[0])
+    print(near == PickupRequest(1, 2))  # True: note is not compared
     print(replace(far, km=5))
     try:
         replace(far, km=0)
@@ -106,46 +106,46 @@ If each status also has its own actions, use the State pattern instead.
 """
 
 
-class OrderStatus(Enum):
-    PLACED = "placed"
-    PREPARING = "preparing"
-    DELIVERED = "delivered"
+class BookingStatus(Enum):
+    BOOKED = "booked"
+    PICKED_UP = "picked up"
+    RETURNED = "returned"
     CANCELLED = "cancelled"
 
-    def can_become(self, other: "OrderStatus") -> bool:
+    def can_become(self, other: "BookingStatus") -> bool:
         return other in _NEXT[self]
 
 
-_NEXT: dict[OrderStatus, set[OrderStatus]] = {
-    OrderStatus.PLACED: {OrderStatus.PREPARING, OrderStatus.CANCELLED},
-    OrderStatus.PREPARING: {OrderStatus.DELIVERED},
-    OrderStatus.DELIVERED: set(),  # final
-    OrderStatus.CANCELLED: set(),  # final
+_NEXT: dict[BookingStatus, set[BookingStatus]] = {
+    BookingStatus.BOOKED: {BookingStatus.PICKED_UP, BookingStatus.CANCELLED},
+    BookingStatus.PICKED_UP: {BookingStatus.RETURNED},
+    BookingStatus.RETURNED: set(),  # final
+    BookingStatus.CANCELLED: set(),  # final
 }
 
 
-class Order:
-    def __init__(self, order_id: int) -> None:
-        self.id = order_id
-        self._status = OrderStatus.PLACED
+class Booking:
+    def __init__(self, booking_id: int) -> None:
+        self.id = booking_id
+        self._status = BookingStatus.BOOKED
 
     @property
-    def status(self) -> OrderStatus:
+    def status(self) -> BookingStatus:
         return self._status  # no setter: move_to is the only way to change it
 
-    def move_to(self, status: OrderStatus) -> None:
+    def move_to(self, status: BookingStatus) -> None:
         if not self._status.can_become(status):
             raise ValueError(f"Cannot go from {self._status.value} to {status.value}")
         self._status = status
 
 
 def demo_enum() -> None:
-    order = Order(1)
-    order.move_to(OrderStatus.PREPARING)
-    print(order.status)
-    print(OrderStatus("placed") is OrderStatus.PLACED)  # from stored text
+    booking = Booking(1)
+    booking.move_to(BookingStatus.PICKED_UP)
+    print(booking.status)
+    print(BookingStatus("booked") is BookingStatus.BOOKED)  # from stored text
     try:
-        order.move_to(OrderStatus.CANCELLED)
+        booking.move_to(BookingStatus.CANCELLED)
     except ValueError as error:
         print(f"ValueError: {error}")
 
@@ -154,17 +154,17 @@ def demo_enum() -> None:
 # 4 and 5. GENERICS AND PROTOCOL IN A DESIGN
 # =============================================================================
 """
-Without generics, we would write OrderRepository, CustomerRepository and more,
+Without generics, we would write BookingRepository, CustomerRepository and more,
 all with the same code. T stands for "some type that has an id".
 
-    MemoryRepository[Order]    a type checker now knows get() returns an Order
+    MemoryRepository[Booking]    a type checker now knows get() returns a Booking
 
-OrderService depends on the Repository protocol, not on a real database.
+BookingService depends on the Repository protocol, not on a real database.
 Tests use memory, and the live app can use PostgreSQL. The service is the same.
 This is the dependency inversion principle.
 
 REPOSITORY PATTERN: a repository looks like a simple collection (add, get, save) and
-hides how data is stored. Business rules stay in Order and OrderService, and
+hides how data is stored. Business rules stay in Booking and BookingService, and
 storage code such as SQL stays in the repository. For a small script with one
 table, calling the database directly is simpler.
 
@@ -203,29 +203,29 @@ class MemoryRepository(Generic[T]):
         self._items[item.id] = item
 
 
-class OrderService:
-    def __init__(self, orders: Repository[Order]) -> None:
-        self._orders = orders
+class BookingService:
+    def __init__(self, bookings: Repository[Booking]) -> None:
+        self._bookings = bookings
 
-    def place(self, order_id: int) -> None:
-        self._orders.add(Order(order_id))
+    def book(self, booking_id: int) -> None:
+        self._bookings.add(Booking(booking_id))
 
-    def cancel(self, order_id: int) -> None:
-        order = self._orders.get(order_id)
-        if order is None:
-            raise LookupError(f"No order {order_id}")
-        order.move_to(OrderStatus.CANCELLED)
-        self._orders.save(order)  # a real database would not notice the change
+    def cancel(self, booking_id: int) -> None:
+        booking = self._bookings.get(booking_id)
+        if booking is None:
+            raise LookupError(f"No booking {booking_id}")
+        booking.move_to(BookingStatus.CANCELLED)
+        self._bookings.save(booking)  # a real database would not notice the change
 
 
 def demo_generics_and_protocol() -> None:
-    orders: MemoryRepository[Order] = MemoryRepository()
-    service = OrderService(orders)
-    service.place(7)
+    bookings: MemoryRepository[Booking] = MemoryRepository()
+    service = BookingService(bookings)
+    service.book(7)
     service.cancel(7)
-    order = orders.get(7)
-    if order is not None:  # get() may return None, so check first
-        print(order.status)
+    booking = bookings.get(7)
+    if booking is not None:  # get() may return None, so check first
+        print(booking.status)
     try:
         service.cancel(8)
     except LookupError as error:
@@ -241,18 +241,18 @@ def demo_generics_and_protocol() -> None:
     a class with __enter__ and __exit__
     a function with @contextmanager and try/finally
 
-Here a stock item is held, and released if the payment fails.
+Here a car is held for the customer, and released if the payment fails.
 """
 
 
-class Stock:
+class Availability:
     def __init__(self, count: int) -> None:
-        self.count = count
+        self.count = count  # free cars of one model at a branch
 
     @contextmanager
     def reserve(self) -> Iterator[None]:
         if self.count == 0:
-            raise ValueError("Out of stock")
+            raise ValueError("No cars available")
         self.count -= 1
         try:
             yield  # the code inside the with block runs here
@@ -276,16 +276,16 @@ class Timer:
 
 
 def demo_context_managers() -> None:
-    stock = Stock(2)
-    with stock.reserve():
-        pass  # payment worked: the item stays sold
-    print(stock.count)
+    cars = Availability(2)
+    with cars.reserve():
+        pass  # payment worked: the car stays booked
+    print(cars.count)
     try:
-        with stock.reserve():
+        with cars.reserve():
             raise ValueError("Payment failed")
     except ValueError as error:
         print(f"ValueError: {error}")
-    print(stock.count)  # still 1: the item was given back
+    print(cars.count)  # still 1: the car was given back
     with Timer() as timer:
         print(timer.running)
     print(timer.running)

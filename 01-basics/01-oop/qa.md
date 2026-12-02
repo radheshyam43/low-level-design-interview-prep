@@ -18,7 +18,7 @@ A class is the design. An object is one instance of it, with its own data.
 
 <details><summary>Answer</summary>
 
-The object the method was called on. `asha.total()` is the same as `Order.total(asha)`.
+The object the method was called on. `asha_car.drive(120)` is the same as `Car.drive(asha_car, 120)`.
 
 </details>
 
@@ -50,7 +50,7 @@ An instance attribute belongs to one object. A class attribute is shared by all 
 
 <details><summary>Answer</summary>
 
-Not strictly. `_balance` is a convention. `__balance` is renamed to `_Wallet__balance`, which can still be reached.
+Not strictly. `_km` is a convention. `__km` is renamed to `_Car__km`, which can still be reached.
 
 </details>
 
@@ -82,7 +82,7 @@ Not by argument types, as Java does. A second definition replaces the first. Use
 
 <details><summary>Answer</summary>
 
-"Is a" suggests inheritance: a cycle rider is a delivery partner. "Has a" suggests composition: a partner has a vehicle.
+"Is a" suggests inheritance: an electric car is a car. "Has a" suggests composition: a car has an engine.
 
 </details>
 
@@ -108,7 +108,7 @@ Python sets `__hash__` to `None`, so objects cannot be dictionary keys or set me
 
 <details><summary>Answer</summary>
 
-A class method receives the class, and is useful for alternative constructors such as `Order.from_json`. A static method receives neither the object nor the class.
+A class method receives the class, and is useful for alternative constructors such as `Car.from_json`. A static method receives neither the object nor the class.
 
 </details>
 
@@ -202,7 +202,7 @@ When "is a" holds for life, children satisfy the parent's full contract, and sha
 
 </details>
 
-**25. How do you protect a rule that spans two fields, such as balance and daily spend?**
+**25. How do you protect a rule that spans two fields, such as fuel and km driven?**
 
 <details><summary>Answer</summary>
 
@@ -210,7 +210,7 @@ Change both in one method, check everything before changing anything, and expose
 
 </details>
 
-**26. Two threads call `pay(100)` with a balance of 100. Does the GIL prevent a problem?**
+**26. Two drivers' apps call `pay(100)` on a fuel card with a balance of 100, at the same time. Does the GIL prevent a problem?**
 
 <details><summary>Answer</summary>
 
@@ -222,7 +222,7 @@ No. A thread can be switched out between the check and the update, so both may p
 
 <details><summary>Answer</summary>
 
-One whose hidden details reach the caller, such as `checkout` having to catch a UPI library's own error. Convert it into your own error type inside the payment class.
+One whose hidden details reach the caller, such as the booking code having to catch a bank library's own `TimeoutError`. Convert it into your own error type inside the payment class.
 
 </details>
 
@@ -242,11 +242,11 @@ With very many small objects, they save memory by avoiding a `__dict__` per obje
 
 </details>
 
-**30. Food delivery adds scheduled orders, gift orders and group orders, in any mix. How do you design it?**
+**30. Car rental adds door delivery, full insurance and a hired driver, in any mix. How do you design it?**
 
 <details><summary>Answer</summary>
 
-Do not create a subclass per mix, because they multiply. Keep one `Order` and compose its varying parts: a schedule, a recipient, and a way to split the payment. Choose the parts when the order is created.
+Do not create a subclass per mix, because they multiply. Keep one `Rental` and compose its varying parts: a handover choice, an insurance choice and a driver choice. Choose the parts when the rental is booked.
 
 </details>
 

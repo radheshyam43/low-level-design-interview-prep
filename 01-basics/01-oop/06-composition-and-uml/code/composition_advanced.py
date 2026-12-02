@@ -26,50 +26,54 @@ from datetime import datetime
 # 1. CLASS EXPLOSION
 # =============================================================================
 """
-An order can be delivered or picked up, now or later, for yourself or as a gift.
+A rental car can be delivered to your door or picked up at a branch, with or
+without full insurance, with or without a driver.
 
-    Inheritance:  2 x 2 x 2 = 8 classes (GiftScheduledDeliveryOrder, ...)
+    Inheritance:  2 x 2 x 2 = 8 classes (InsuredDoorDeliveryDriverRental, ...)
     Composition:  2 + 2 + 2 = 6 small choices, combined freely
 
 Each new option doubles the first number and adds little to the second.
+Two of the three choices are shown below.
 """
 
 
-class Delivery:
+class DoorDelivery:
     def fee(self) -> int:
-        return 40
+        return 500
 
 
-class Pickup:
-    def fee(self) -> int:
-        return 0
-
-
-class GiftWrap:
-    def fee(self) -> int:
-        return 25
-
-
-class NoWrap:
+class BranchPickup:
     def fee(self) -> int:
         return 0
 
 
-class Order:
+class FullInsurance:
+    def fee(self) -> int:
+        return 300
+
+
+class NoInsurance:
+    def fee(self) -> int:
+        return 0
+
+
+class Rental:
     """One class. Its parts decide the behaviour."""
 
-    def __init__(self, subtotal: int, mode: Delivery | Pickup, wrap: GiftWrap | NoWrap) -> None:
-        self._subtotal = subtotal
-        self._mode = mode
-        self._wrap = wrap
+    def __init__(
+        self, rent: int, handover: DoorDelivery | BranchPickup, insurance: FullInsurance | NoInsurance
+    ) -> None:
+        self._rent = rent
+        self._handover = handover
+        self._insurance = insurance
 
     def total(self) -> int:
-        return self._subtotal + self._mode.fee() + self._wrap.fee()
+        return self._rent + self._handover.fee() + self._insurance.fee()
 
 
 def demo_class_explosion() -> None:
-    print(Order(200, Delivery(), GiftWrap()).total())
-    print(Order(200, Pickup(), NoWrap()).total())
+    print(Rental(4000, DoorDelivery(), FullInsurance()).total())
+    print(Rental(4000, BranchPickup(), NoInsurance()).total())
 
 
 # =============================================================================
@@ -79,48 +83,48 @@ def demo_class_explosion() -> None:
 Delegation = an object passes the work to its part.
 
 Compare:
-    app.partner.vehicle.minutes_per_km * km    the caller knows three classes
-    app.arrival_time(km)                       the caller knows one
+    trip.car.engine.km_per_percent * percent_full - distance    the caller knows three classes
+    trip.km_left(percent_full)                                  the caller knows one
 
 This is the Law of Demeter: talk to your direct parts, not to their parts.
 """
 
 
 @dataclass(frozen=True)
-class Vehicle:
-    name: str
-    minutes_per_km: int
+class Engine:
+    kind: str
+    km_per_percent: int
 
-    def time_for(self, km: int) -> int:
-        return km * self.minutes_per_km
-
-
-class Partner:
-    def __init__(self, vehicle: Vehicle) -> None:
-        self._vehicle = vehicle
-
-    def delivery_time(self, km: int) -> int:
-        return self._vehicle.time_for(km)
+    def range_for(self, percent_full: int) -> int:
+        return percent_full * self.km_per_percent
 
 
-class Trip:
-    def __init__(self, partner: Partner, cooking_minutes: int) -> None:
-        self._partner = partner
-        self._cooking_minutes = cooking_minutes
+class Car:
+    def __init__(self, engine: Engine) -> None:
+        self._engine = engine
 
-    def arrival_time(self, km: int) -> int:
-        return self._cooking_minutes + self._partner.delivery_time(km)
+    def range_km(self, percent_full: int) -> int:
+        return self._engine.range_for(percent_full)
+
+
+class RoadTrip:
+    def __init__(self, car: Car, distance_km: int) -> None:
+        self._car = car
+        self._distance_km = distance_km
+
+    def km_left(self, percent_full: int) -> int:
+        return self._car.range_km(percent_full) - self._distance_km
 
 
 def demo_delegation() -> None:
-    print(Trip(Partner(Vehicle("cycle", 6)), cooking_minutes=15).arrival_time(4))
+    print(RoadTrip(Car(Engine("petrol", 6)), distance_km=150).km_left(40))  # 240 - 150
 
 
 # =============================================================================
 # 3. DEPENDENCY INJECTION
 # =============================================================================
 """
-If Shop called datetime.now() inside is_open(), a test would pass in the day
+If Branch called datetime.now() inside is_open(), a test would pass in the day
 and fail at night. Instead, we give the clock to the object. This is
 dependency injection: receive what you need, do not create it inside.
 
@@ -128,7 +132,7 @@ A default keeps normal use simple.
 """
 
 
-class Shop:
+class Branch:
     def __init__(self, opens: int, closes: int, now: Callable[[], datetime] = datetime.now) -> None:
         self._opens = opens
         self._closes = closes
@@ -140,8 +144,8 @@ class Shop:
 
 def demo_injection() -> None:
     noon, midnight = datetime(2026, 1, 1, 12), datetime(2026, 1, 1, 0)
-    print(Shop(9, 22, now=lambda: noon).is_open())
-    print(Shop(9, 22, now=lambda: midnight).is_open())
+    print(Branch(9, 22, now=lambda: noon).is_open())
+    print(Branch(9, 22, now=lambda: midnight).is_open())
 
 
 # =============================================================================
@@ -151,91 +155,92 @@ def demo_injection() -> None:
     Composition    the whole creates and owns the part
     Aggregation    the part comes from outside and is shared
 
+A workshop shares mechanics with other workshops, but owns its job list.
 Python will not enforce this. You show ownership by creating parts inside
 and never giving out the real collection.
 """
 
 
-class Cook:
+class Mechanic:
     def __init__(self, name: str) -> None:
         self.name = name
 
 
-class Kitchen:
-    def __init__(self, cooks: list[Cook]) -> None:
-        self._cooks = list(cooks)  # aggregation: our own list, shared cooks
-        self._tickets: list[str] = []  # composition: created and owned here
+class Workshop:
+    def __init__(self, mechanics: list[Mechanic]) -> None:
+        self._mechanics = list(mechanics)  # aggregation: our own list, shared mechanics
+        self._jobs: list[str] = []  # composition: created and owned here
 
-    def add_ticket(self, dish: str) -> None:
-        self._tickets.append(dish)
-
-    @property
-    def tickets(self) -> tuple[str, ...]:
-        return tuple(self._tickets)
+    def add_job(self, car: str) -> None:
+        self._jobs.append(car)
 
     @property
-    def cooks(self) -> tuple[Cook, ...]:
-        return tuple(self._cooks)
+    def jobs(self) -> tuple[str, ...]:
+        return tuple(self._jobs)
+
+    @property
+    def mechanics(self) -> tuple[Mechanic, ...]:
+        return tuple(self._mechanics)
 
 
 def demo_ownership() -> None:
-    team = [Cook("Meera")]
-    first, second = Kitchen(team), Kitchen(team)
+    team = [Mechanic("Meera")]
+    first, second = Workshop(team), Workshop(team)
     team.clear()  # changes the caller's list only
-    print(len(first.cooks), first.cooks[0] is second.cooks[0])  # the cook is shared
-    first.add_ticket("Dosa")
-    print(first.tickets, second.tickets)  # tickets are not
+    print(len(first.mechanics), first.mechanics[0] is second.mechanics[0])  # the mechanic is shared
+    first.add_job("Corolla")
+    print(first.jobs, second.jobs)  # jobs are not
 
 
 # =============================================================================
 # 5. SNAPSHOT
 # =============================================================================
 """
-If a bill points to the menu's dish, raising the price next month changes
-old bills. A bill must copy the values at the time of the order.
+If a booking points to the car's current rate, raising the rate next month
+changes old bookings. A booking must copy the values at the time it is made.
 
 Frozen dataclasses make good snapshots, because they cannot change later.
 """
 
 
-class MenuDish:
-    def __init__(self, name: str, price: int) -> None:
-        self.name = name
-        self.price = price
+class CarRate:
+    def __init__(self, model: str, daily_rate: int) -> None:
+        self.model = model
+        self.daily_rate = daily_rate
 
 
 @dataclass(frozen=True)
-class BillLine:
-    name: str
-    unit_price: int
-    quantity: int
+class BookingLine:
+    model: str
+    daily_rate: int
+    days: int
 
     @classmethod
-    def from_dish(cls, dish: MenuDish, quantity: int) -> "BillLine":
-        return cls(dish.name, dish.price, quantity)
+    def from_rate(cls, rate: CarRate, days: int) -> "BookingLine":
+        return cls(rate.model, rate.daily_rate, days)
 
     def total(self) -> int:
-        return self.unit_price * self.quantity
+        return self.daily_rate * self.days
 
 
 def demo_snapshot() -> None:
-    dosa = MenuDish("Dosa", 80)
-    line = BillLine.from_dish(dosa, 2)
-    dosa.price = 100
-    print(line.total())  # still 160
+    corolla = CarRate("Corolla", 1000)
+    line = BookingLine.from_rate(corolla, 2)
+    corolla.daily_rate = 1200
+    print(line.total())  # still 2000
 
 
 # =============================================================================
 # 6. TREE OF PARTS
 # =============================================================================
 """
-A combo holds dishes, and even other combos. If a dish and a combo have the
+A service kit holds parts, and even other kits. If a part and a kit have the
 same price() method, callers need not know which one they have.
 This is the Composite pattern.
 """
 
 
-class Dish:
+class Part:
     def __init__(self, price: int) -> None:
         self._price = price
 
@@ -243,8 +248,8 @@ class Dish:
         return self._price
 
 
-class Combo:
-    def __init__(self, parts: list["Dish | Combo"], discount: int = 0) -> None:
+class Kit:
+    def __init__(self, parts: list["Part | Kit"], discount: int = 0) -> None:
         self._parts = list(parts)
         self._discount = discount
 
@@ -253,9 +258,9 @@ class Combo:
 
 
 def demo_tree() -> None:
-    breakfast = Combo([Dish(80), Dish(30)], discount=10)
-    family = Combo([breakfast, breakfast, Dish(50)])
-    print(breakfast.price(), family.price())
+    oil_change = Kit([Part(800), Part(300)], discount=100)  # oil and filter
+    full_service = Kit([oil_change, oil_change, Part(500)])
+    print(oil_change.price(), full_service.price())
 
 
 # =============================================================================

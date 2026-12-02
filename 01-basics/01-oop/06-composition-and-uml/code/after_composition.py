@@ -2,27 +2,27 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
-class Vehicle:
-    name: str
-    minutes_per_km: int
+class Engine:
+    kind: str
+    km_per_percent: int  # km for each percent of a full tank or battery
 
 
-class DeliveryPartner:
-    def __init__(self, name: str, vehicle: Vehicle) -> None:
-        self.name = name
-        self.vehicle = vehicle
-        self.deliveries = 0
+class Car:
+    def __init__(self, model: str, engine: Engine) -> None:
+        self.model = model
+        self.engine = engine
+        self.km = 0
 
-    def switch_to(self, vehicle: Vehicle) -> None:
-        self.vehicle = vehicle
+    def swap_engine(self, engine: Engine) -> None:
+        self.engine = engine
 
-    def delivery_time(self, km: int) -> int:
-        return km * self.vehicle.minutes_per_km
+    def range_km(self, percent_full: int) -> int:
+        return percent_full * self.engine.km_per_percent
 
 
 if __name__ == "__main__":
-    ravi = DeliveryPartner("Ravi", Vehicle("cycle", 6))
-    ravi.deliveries = 5
-    print(ravi.delivery_time(4))
-    ravi.switch_to(Vehicle("bike", 3))
-    print(ravi.delivery_time(4), ravi.deliveries)
+    corolla = Car("Corolla", Engine("petrol", 6))
+    corolla.km = 45_000
+    print(corolla.range_km(40))
+    corolla.swap_engine(Engine("electric", 4))
+    print(corolla.range_km(40), corolla.km)

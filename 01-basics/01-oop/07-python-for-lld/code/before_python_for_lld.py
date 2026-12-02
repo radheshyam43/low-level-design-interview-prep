@@ -1,17 +1,16 @@
-class Item:
-    def __init__(self, name: str, price: int) -> None:
-        self.name = name
-        self.price = price
+class Plate:
+    def __init__(self, number: str) -> None:
+        self.number = number
 
 
-class Order:
-    def __init__(self, customer: str) -> None:
-        self.customer = customer
-        self.status = "placed"
+class RentalCar:
+    def __init__(self, model: str) -> None:
+        self.model = model
+        self.status = "available"
 
 
 if __name__ == "__main__":
-    print(Item("Dosa", 80) == Item("Dosa", 80))  # same values, still not equal
-    order = Order("Asha")
-    order.status = "deliverd"  # typo: nobody notices
-    print(order.status == "delivered")
+    print(Plate("KA01AB1234") == Plate("KA01AB1234"))  # same values, still not equal
+    car = RentalCar("Corolla")
+    car.status = "rentd"  # typo: nobody notices
+    print(car.status == "rented")

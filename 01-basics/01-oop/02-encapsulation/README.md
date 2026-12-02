@@ -2,21 +2,24 @@
 
 **Video:** coming soon
 
-**Story:** you cannot open the bank's vault and change your balance. You ask the cashier, and the cashier checks the rules first.
+**Story:** a car has two meters. The trip meter can be reset by the driver at any time. The odometer must never go back, because rolling it back before selling a car is fraud. You cannot open the dashboard and type in a new number: the only way to change the odometer is to drive.
 
 ```mermaid
 classDiagram
-    class Wallet {
-        -_balance
-        +balance
-        +add_money(amount)
-        +pay(amount)
+    class Car {
+        +model
+        -_km
+        -_trip_km
+        +km
+        +trip_km
+        +drive(km)
+        +reset_trip()
     }
 ```
 
 ## The problem
 
-In [before_encapsulation.py](code/before_encapsulation.py), any code can write `wallet.balance = -500`.
+In [before_encapsulation.py](code/before_encapsulation.py), any code can write `car.km = 5_000` and roll back 45,000 km.
 
 ## The idea and code
 
@@ -24,13 +27,19 @@ Keep the data inside, and allow changes only through methods that check the rule
 
 ```python
 @property
-def balance(self) -> int:
-    return self._balance
+def km(self) -> int:
+    return self._km
+
+def drive(self, km: int) -> None:
+    if km <= 0:
+        raise ValueError("km must be positive")
+    self._km += km
+    self._trip_km += km
 ```
 
-- `_balance` tells other programmers "internal, do not touch". Python does not enforce it.
-- `@property` without a setter makes `balance` read-only from outside.
-- `add_money` and `pay` are the only intended ways to change it, so the rules live in one class.
+- `_km` tells other programmers "internal, do not touch". Python does not enforce it.
+- `@property` without a setter makes `km` read-only from outside.
+- `drive` and `reset_trip` are the only intended ways to change the meters, so the rules live in one class: the odometer only goes up, the trip meter may restart.
 
 ## Run it
 
@@ -50,7 +59,7 @@ A simple record with no rules does not need properties. A `dataclass` is enough.
 ## Common mistakes
 
 - Adding a setter with no checks for every field.
-- Thinking `_balance` is locked. It is only a convention.
+- Thinking `_km` is locked. It is only a convention.
 - Returning an internal list that callers can then change.
 
 ## Summary
@@ -69,8 +78,8 @@ Not in the basic video. Try the [interview practice](interview.md) first, becaus
 2. properties for checked and calculated values
 3. descriptors, to reuse one rule on many fields, and how `@property` works inside
 4. read-only views of internal data
-5. a thread-safe wallet with a daily limit
-6. a transfer between two wallets without deadlock
+5. a thread-safe fuel card with a daily limit
+6. a transfer between two fuel cards without deadlock
 
 ## References
 

@@ -1,39 +1,38 @@
 import pytest
-from after_abstraction import CardPayment, PaymentMethod, UpiPayment, checkout
+from after_abstraction import ElectricMotor, Engine, PetrolEngine, press_start
 
 
-def test_checkout_works_with_each_method() -> None:
-    assert checkout(110, UpiPayment("asha@bank")) == "Paid 110 from asha@bank"
-    assert checkout(110, CardPayment("0000000000001234")) == "Paid 110 from card ending 1234"
+def test_press_start_works_with_each_engine() -> None:
+    assert press_start(PetrolEngine(30), True) == "Petrol engine running, 30 litres left"
+    assert press_start(ElectricMotor(80), True) == "Electric motor ready, 320 km range"
 
 
-@pytest.mark.parametrize("method", [UpiPayment("asha"), CardPayment("1234"), CardPayment("a" * 16)])
-def test_each_method_checks_its_own_details(method: PaymentMethod) -> None:
+@pytest.mark.parametrize("engine", [PetrolEngine(0), ElectricMotor(2), ElectricMotor(150)])
+def test_each_engine_checks_its_own_details(engine: Engine) -> None:
     with pytest.raises(ValueError):
-        checkout(110, method)
+        press_start(engine, True)
 
 
-@pytest.mark.parametrize("amount", [0, -1])
-def test_amount_must_be_positive(amount: int) -> None:
-    with pytest.raises(ValueError):
-        checkout(amount, UpiPayment("asha@bank"))
+def test_brake_must_be_pressed() -> None:
+    with pytest.raises(ValueError, match="brake"):
+        press_start(PetrolEngine(30), False)
 
 
-def test_new_method_needs_no_change_in_checkout() -> None:
-    class CashPayment(PaymentMethod):
-        def pay(self, amount: int) -> str:
-            return f"Collect {amount} in cash"
+def test_new_engine_needs_no_change_in_press_start() -> None:
+    class CngEngine(Engine):
+        def start(self) -> str:
+            return "CNG engine running"
 
-    assert checkout(110, CashPayment()) == "Collect 110 in cash"
+    assert press_start(CngEngine(), True) == "CNG engine running"
 
 
 def test_abstract_class_cannot_be_created() -> None:
     with pytest.raises(TypeError):
-        PaymentMethod()
+        Engine()
 
 
-def test_child_must_implement_pay() -> None:
-    class Incomplete(PaymentMethod):
+def test_child_must_implement_start() -> None:
+    class Incomplete(Engine):
         pass
 
     with pytest.raises(TypeError):

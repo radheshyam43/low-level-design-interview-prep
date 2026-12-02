@@ -23,7 +23,7 @@ How to run:
 # 1. OBJECT CREATION: __new__ AND __init__
 # =============================================================================
 """
-Order("Asha") happens in two steps:
+Car("Toyota", "Corolla") happens in two steps:
 
     __new__    creates the empty object and returns it
     __init__   receives that object as self and sets its data
@@ -33,23 +33,23 @@ example to reuse an object that already exists.
 """
 
 
-class City:
-    """Reuses one object per city name."""
+class Brand:
+    """Reuses one object per brand name."""
 
-    _cities: dict[str, "City"] = {}
+    _brands: dict[str, "Brand"] = {}
 
-    def __new__(cls, name: str) -> "City":
-        if name not in cls._cities:
-            cls._cities[name] = super().__new__(cls)
-        return cls._cities[name]
+    def __new__(cls, name: str) -> "Brand":
+        if name not in cls._brands:
+            cls._brands[name] = super().__new__(cls)
+        return cls._brands[name]
 
     def __init__(self, name: str) -> None:
         self.name = name  # runs every time, even for a reused object
 
 
 def demo_object_creation() -> None:
-    print(City("Pune") is City("Pune"))  # True: the same object
-    print(City("Pune") is City("Delhi"))  # False
+    print(Brand("Toyota") is Brand("Toyota"))  # True: the same object
+    print(Brand("Toyota") is Brand("Land Rover"))  # False
 
 
 # =============================================================================
@@ -58,7 +58,7 @@ def demo_object_creation() -> None:
 """
 An attribute written directly under the class is shared by all its objects.
 
-    Good use:  a value that is the same for everyone (a tax rate)
+    Good use:  a value that is the same for every car (number of seats)
     Trap:      a list or dict, because all objects change the same one
 
 Reading looks at the object first, then the class. Assigning through an object
@@ -66,30 +66,30 @@ creates a new attribute on that object only.
 """
 
 
-class SharedCart:
-    """Wrong: every cart uses one list."""
+class SharedTripLog:
+    """Wrong: every car uses one list."""
 
-    items: list[str] = []
+    trips: list[int] = []
 
 
-class Cart:
-    """Right: shared tax, separate items."""
+class TripLog:
+    """Right: shared seat count, separate trips."""
 
-    tax_percent = 5
+    seats = 5
 
     def __init__(self) -> None:
-        self.items: list[str] = []
+        self.trips: list[int] = []
 
 
 def demo_class_attributes() -> None:
-    first, second = SharedCart(), SharedCart()
-    first.items.append("Dosa")
-    print(second.items)  # ['Dosa']: the trap
-    SharedCart.items.clear()
+    first, second = SharedTripLog(), SharedTripLog()
+    first.trips.append(120)
+    print(second.trips)  # [120]: the trap
+    SharedTripLog.trips.clear()
 
-    asha, ravi = Cart(), Cart()
-    asha.tax_percent = 0  # only on this object
-    print(asha.tax_percent, ravi.tax_percent)  # 0 5
+    asha, ravi = TripLog(), TripLog()
+    ravi.seats = 7  # only on this object
+    print(asha.seats, ravi.seats)  # 5 7
 
 
 # =============================================================================
@@ -104,33 +104,33 @@ A class method uses cls, so it also works for child classes.
 """
 
 
-class Order:
-    def __init__(self, customer: str, total: int) -> None:
-        self.customer = customer
-        self.total = total
+class UsedCar:
+    def __init__(self, model: str, km: int) -> None:
+        self.model = model
+        self.km = km
 
-    def is_large(self) -> bool:
-        return self.total >= 1000
+    def needs_service(self) -> bool:
+        return self.km >= 10_000
 
     @classmethod
-    def from_text(cls, text: str) -> "Order":
-        """Create an order from text such as 'Asha:110'."""
-        customer, total = text.split(":")
-        return cls(customer, int(total))  # cls, not Order, so children work too
+    def from_text(cls, text: str) -> "UsedCar":
+        """Create a car from text such as 'Corolla:12000'."""
+        model, km = text.split(":")
+        return cls(model, int(km))  # cls, not UsedCar, so children work too
 
     @staticmethod
-    def is_valid_total(total: int) -> bool:
-        return total > 0
+    def is_valid_km(km: int) -> bool:
+        return km >= 0
 
 
-class GiftOrder(Order):
+class UsedElectricCar(UsedCar):
     pass
 
 
 def demo_kinds_of_methods() -> None:
-    print(Order.from_text("Asha:110").total)
-    print(type(GiftOrder.from_text("Ravi:1500")).__name__)  # GiftOrder
-    print(Order.is_valid_total(0))
+    print(UsedCar.from_text("Corolla:12000").km)
+    print(type(UsedElectricCar.from_text("Nexon:15000")).__name__)  # UsedElectricCar
+    print(UsedCar.is_valid_km(-5))
 
 
 # =============================================================================
@@ -140,13 +140,16 @@ def demo_kinds_of_methods() -> None:
     is    same object?
     ==    equal? By default this is the same as is. __eq__ changes it.
 
-    Value object   equal when its values are equal     money, address, dish
-    Entity         equal when its ID is equal          order, customer
+    Value object   equal when its values are equal     colour, car model, money
+    Entity         equal when its ID is equal          a real car, a customer
+
+A real car keeps its VIN (the number stamped on it) for life, even when it gets
+a new number plate. So a car is an entity, compared by VIN.
 
 Sets and dictionary keys need a hash. Two rules:
 - Equal objects must have the same hash.
 - The hash must not change, so build it from data that does not change.
-  Here _name, _price and _id are internal by convention only: changing one
+  Here _brand, _name and _vin are internal by convention only: changing one
   after the object is in a set or dict breaks lookups. Topic 7 shows frozen
   dataclasses, which really block changes.
 
@@ -154,43 +157,43 @@ If you define __eq__ alone, Python sets __hash__ to None.
 """
 
 
-class Dish:
+class CarModel:
     """Value object: compared by value."""
 
-    def __init__(self, name: str, price: int) -> None:
+    def __init__(self, brand: str, name: str) -> None:
+        self._brand = brand
         self._name = name
-        self._price = price
 
     def __eq__(self, other: object) -> bool:
-        if not isinstance(other, Dish):
+        if not isinstance(other, CarModel):
             return NotImplemented  # lets Python try the other object's __eq__
-        return (self._name, self._price) == (other._name, other._price)
+        return (self._brand, self._name) == (other._brand, other._name)
 
     def __hash__(self) -> int:
-        return hash((self._name, self._price))
+        return hash((self._brand, self._name))
 
 
-class Customer:
-    """Entity: the same customer even after a name change."""
+class RegisteredCar:
+    """Entity: the same car even after a new number plate."""
 
-    def __init__(self, customer_id: int, name: str) -> None:
-        self._id = customer_id
-        self.name = name
+    def __init__(self, vin: str, plate: str) -> None:
+        self._vin = vin
+        self.plate = plate
 
     def __eq__(self, other: object) -> bool:
-        if not isinstance(other, Customer):
+        if not isinstance(other, RegisteredCar):
             return NotImplemented
-        return self._id == other._id
+        return self._vin == other._vin
 
     def __hash__(self) -> int:
-        return hash(self._id)  # never the name, because it can change
+        return hash(self._vin)  # never the plate, because it can change
 
 
 def demo_equality() -> None:
-    print(Dish("Dosa", 80) == Dish("Dosa", 80))  # True
-    print(len({Dish("Dosa", 80), Dish("Dosa", 80)}))  # 1
-    print(Customer(1, "Asha") == Customer(1, "Asha Rao"))  # True
-    print(Dish("Dosa", 80) == "Dosa")  # False, not an error
+    print(CarModel("Toyota", "Corolla") == CarModel("Toyota", "Corolla"))  # True
+    print(len({CarModel("Toyota", "Corolla"), CarModel("Toyota", "Corolla")}))  # 1
+    print(RegisteredCar("VIN1", "KA01") == RegisteredCar("VIN1", "MH02"))  # True
+    print(CarModel("Toyota", "Corolla") == "Corolla")  # False, not an error
 
 
 # =============================================================================
@@ -204,20 +207,20 @@ Without __str__, print uses __repr__. If you write only one, write __repr__.
 """
 
 
-class Receipt:
+class RentalReceipt:
     def __init__(self, customer: str, total: int) -> None:
         self.customer = customer
         self.total = total
 
     def __repr__(self) -> str:
-        return f"Receipt(customer={self.customer!r}, total={self.total})"
+        return f"RentalReceipt(customer={self.customer!r}, total={self.total})"
 
     def __str__(self) -> str:
         return f"{self.customer} paid Rs {self.total}"
 
 
 def demo_text_form() -> None:
-    receipt = Receipt("Asha", 110)
+    receipt = RentalReceipt("Asha", 4500)
     print(receipt)  # __str__
     print([receipt])  # a list uses __repr__ for its items
 
@@ -229,12 +232,12 @@ def demo_text_form() -> None:
 Normally each object keeps its attributes in its own dictionary (__dict__).
 __slots__ replaces it with a fixed set of attributes:
 
-    Gain:   less memory, useful with very many objects
+    Gain:   less memory, useful with very many objects (GPS points from every car)
     Cost:   no new attributes, and limits with multiple inheritance
 """
 
 
-class Location:
+class GpsPoint:
     __slots__ = ("lat", "lng")
 
     def __init__(self, lat: float, lng: float) -> None:
@@ -243,10 +246,10 @@ class Location:
 
 
 def demo_slots() -> None:
-    place = Location(18.5, 73.8)
-    print(hasattr(place, "__dict__"))  # False
+    point = GpsPoint(18.5, 73.8)
+    print(hasattr(point, "__dict__"))  # False
     try:
-        place.city = "Pune"
+        point.city = "Pune"
     except AttributeError:
         print("AttributeError: cannot add a new attribute")
 
@@ -266,11 +269,11 @@ Split it by job, and let one small class run the steps.
 """
 
 
-class GodOrder:
+class GodRental:
     """Wrong: prices, payment and messages in one class."""
 
-    def __init__(self, total: int, phone: str) -> None:
-        self.total = total
+    def __init__(self, rent: int, phone: str) -> None:
+        self.rent = rent
         self.phone = phone
         self.paid = False
 
@@ -278,20 +281,20 @@ class GodOrder:
         self.paid = True
 
     def final_price(self) -> int:
-        return self.total + 40  # uses only total
+        return self.rent + 200  # uses only rent
 
     def sms(self) -> str:
-        return f"To {self.phone}: order placed"  # uses only phone
+        return f"To {self.phone}: booking confirmed"  # uses only phone
 
 
-class Bill:
-    """One job: the price."""
+class RentalBill:
+    """One job: the price (rent plus a cleaning fee)."""
 
-    def __init__(self, total: int) -> None:
-        self._total = total
+    def __init__(self, rent: int) -> None:
+        self._rent = rent
 
     def final_price(self) -> int:
-        return self._total + 40
+        return self._rent + 200
 
 
 class SmsSender:
@@ -301,19 +304,19 @@ class SmsSender:
         return f"To {phone}: {text}"
 
 
-class Checkout:
+class BookingDesk:
     """One job: run the steps in order. The rules stay in the other classes."""
 
     def __init__(self, sender: SmsSender) -> None:
         self._sender = sender
 
-    def place(self, bill: Bill, phone: str) -> str:
-        return self._sender.send(phone, f"order placed for Rs {bill.final_price()}")
+    def book(self, bill: RentalBill, phone: str) -> str:
+        return self._sender.send(phone, f"booking confirmed for Rs {bill.final_price()}")
 
 
 def demo_cohesion() -> None:
-    print(GodOrder(110, "9000000001").sms())
-    print(Checkout(SmsSender()).place(Bill(110), "9000000001"))
+    print(GodRental(4500, "9000000001").sms())
+    print(BookingDesk(SmsSender()).book(RentalBill(4500), "9000000001"))
 
 
 # =============================================================================
@@ -334,7 +337,7 @@ SYNTAX TO REMEMBER
     def from_text(cls, text): return cls(...)
 
     def __eq__(self, other):
-        if not isinstance(other, Dish): return NotImplemented
+        if not isinstance(other, CarModel): return NotImplemented
 """
 
 

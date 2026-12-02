@@ -1,16 +1,22 @@
 import pytest
 from abstraction_advanced import (
-    BadTracker, Bank, CanTrack, CardPayment, CashPayment, LibraryTracker, NetBanking, NoLabel,
-    RetryPayment, TemporaryPaymentError, UpiPayment, cancel_order,
+    BadTracker, Bank, CanTrack, DieselEngine, ElectricMotor, LibraryTracker, NetBanking, NoLabel,
+    PlugInHybrid, RetryPayment, TemporaryPaymentError, park_overnight,
 )
 
 
 def test_template_method_runs_shared_and_own_checks() -> None:
-    assert CashPayment().pay(110) == "Paid 110 by Cash (collect at door)"
-    with pytest.raises(ValueError, match="positive"):
-        CashPayment().pay(0)
-    with pytest.raises(ValueError, match="UPI"):
-        UpiPayment("asha").pay(110)
+    assert DieselEngine().start(True) == "Diesel started (glow plugs warmed)"
+    with pytest.raises(ValueError, match="brake"):
+        DieselEngine().start(False)
+    with pytest.raises(ValueError, match="Battery"):
+        ElectricMotor(2).start(True)
+
+
+@pytest.mark.parametrize("percent", [-1, 101, 150])
+def test_impossible_battery_level_is_rejected(percent: int) -> None:
+    with pytest.raises(ValueError, match="Invalid battery"):
+        ElectricMotor(percent).start(True)
 
 
 def test_missing_abstract_property_fails() -> None:
@@ -18,9 +24,9 @@ def test_missing_abstract_property_fails() -> None:
         NoLabel()
 
 
-def test_cancel_uses_refund_only_when_supported() -> None:
-    assert cancel_order(110, CardPayment()) == "Refunded 110 to card"
-    assert cancel_order(110, CashPayment()) == "Add 110 to wallet"
+def test_charging_is_used_only_when_supported() -> None:
+    assert park_overnight(PlugInHybrid()) == "Charged for 8 hours"
+    assert park_overnight(DieselEngine()) == "Parked, no charging"
 
 
 def test_runtime_protocol_checks_only_the_name() -> None:
@@ -31,21 +37,21 @@ def test_runtime_protocol_checks_only_the_name() -> None:
 
 def test_bank_error_is_converted_and_kept_as_cause() -> None:
     with pytest.raises(TemporaryPaymentError) as caught:
-        NetBanking(Bank(failures=1)).pay("k", 110)
+        NetBanking(Bank(failures=1)).pay("k", 4500)
     assert isinstance(caught.value.__cause__, TimeoutError)
 
 
 def test_retry_succeeds_and_charges_once() -> None:
     bank = Bank(failures=2)
     payment = RetryPayment(NetBanking(bank))
-    assert payment.pay("k", 110) == "Paid 110"
-    assert bank.total_charged == 110
+    assert payment.pay("k", 4500) == "Paid 4500"
+    assert bank.total_charged == 4500
 
 
 def test_retry_gives_up() -> None:
     bank = Bank(failures=5)
     with pytest.raises(TemporaryPaymentError):
-        RetryPayment(NetBanking(bank), tries=3).pay("k", 110)
+        RetryPayment(NetBanking(bank), tries=3).pay("k", 4500)
     assert bank.failures == 2  # exactly three tries
 
 

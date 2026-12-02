@@ -3,19 +3,19 @@ from dataclasses import replace
 
 import pytest
 from python_for_lld_advanced import (
-    Delivery, MemoryRepository, Order, OrderService, OrderStatus, Phone, Stock, Timer,
+    Availability, Booking, BookingService, BookingStatus, MemoryRepository, Phone, PickupRequest, Timer,
 )
 
 
-def test_deliveries_sort_by_priority_then_distance() -> None:
-    first, second, third = Delivery(1, 2), Delivery(1, 8), Delivery(2, 1)
+def test_pickups_sort_by_priority_then_distance() -> None:
+    first, second, third = PickupRequest(1, 2), PickupRequest(1, 8), PickupRequest(2, 1)
     assert sorted([third, second, first]) == [first, second, third]
 
 
 def test_note_is_not_compared_and_checks_run_on_replace() -> None:
-    assert Delivery(1, 2, "ring bell") == Delivery(1, 2)
+    assert PickupRequest(1, 2, "call on arrival") == PickupRequest(1, 2)
     with pytest.raises(ValueError):
-        replace(Delivery(1, 2), km=0)
+        replace(PickupRequest(1, 2), km=0)
 
 
 @pytest.mark.parametrize("number", ["12345", "90000000012", "90000abcde", "९०००००००००"])
@@ -29,46 +29,46 @@ def test_phone_is_masked() -> None:
 
 
 def test_every_status_has_rules_and_final_ones_stay_final() -> None:
-    for status in OrderStatus:
-        assert not OrderStatus.DELIVERED.can_become(status)
-        assert not OrderStatus.CANCELLED.can_become(status)
+    for status in BookingStatus:
+        assert not BookingStatus.RETURNED.can_become(status)
+        assert not BookingStatus.CANCELLED.can_become(status)
         assert not status.can_become(status)
 
 
 def test_status_moves_only_through_move_to() -> None:
-    order = Order(1)
-    order.move_to(OrderStatus.PREPARING)
+    booking = Booking(1)
+    booking.move_to(BookingStatus.PICKED_UP)
     with pytest.raises(ValueError):
-        order.move_to(OrderStatus.PLACED)
+        booking.move_to(BookingStatus.BOOKED)
     with pytest.raises(AttributeError):
-        order.status = OrderStatus.DELIVERED
-    assert order.status is OrderStatus.PREPARING
+        booking.status = BookingStatus.RETURNED
+    assert booking.status is BookingStatus.PICKED_UP
 
 
 def test_service_with_memory_repository() -> None:
-    orders: MemoryRepository[Order] = MemoryRepository()
-    service = OrderService(orders)
-    service.place(7)
+    bookings: MemoryRepository[Booking] = MemoryRepository()
+    service = BookingService(bookings)
+    service.book(7)
     service.cancel(7)
-    order = orders.get(7)
-    assert order is not None and order.status is OrderStatus.CANCELLED
+    booking = bookings.get(7)
+    assert booking is not None and booking.status is BookingStatus.CANCELLED
     with pytest.raises(LookupError):
         service.cancel(8)
     with pytest.raises(ValueError):
-        service.place(7)
+        service.book(7)
 
 
-def test_stock_is_returned_only_after_failure() -> None:
-    stock = Stock(1)
+def test_car_is_returned_only_after_failure() -> None:
+    cars = Availability(1)
     with pytest.raises(RuntimeError):
-        with stock.reserve():
+        with cars.reserve():
             raise RuntimeError("payment failed")
-    assert stock.count == 1
-    with stock.reserve():
+    assert cars.count == 1
+    with cars.reserve():
         pass
-    assert stock.count == 0
-    with pytest.raises(ValueError, match="Out of stock"):
-        with stock.reserve():
+    assert cars.count == 0
+    with pytest.raises(ValueError, match="No cars available"):
+        with cars.reserve():
             pass
 
 
@@ -80,23 +80,23 @@ def test_timer_stops_after_error() -> None:
     assert timer.running is False
 
 
-class CopyRepository(MemoryRepository[Order]):
+class CopyRepository(MemoryRepository[Booking]):
     """Returns copies, as a real database would."""
 
-    def get(self, item_id: int) -> Order | None:
-        order = super().get(item_id)
-        return None if order is None else copy(order)
+    def get(self, item_id: int) -> Booking | None:
+        booking = super().get(item_id)
+        return None if booking is None else copy(booking)
 
 
 def test_cancel_is_saved() -> None:
-    orders = CopyRepository()
-    service = OrderService(orders)
-    service.place(7)
+    bookings = CopyRepository()
+    service = BookingService(bookings)
+    service.book(7)
     service.cancel(7)
-    order = orders.get(7)
-    assert order is not None and order.status is OrderStatus.CANCELLED
+    booking = bookings.get(7)
+    assert booking is not None and booking.status is BookingStatus.CANCELLED
 
 
 def test_save_needs_an_existing_item() -> None:
     with pytest.raises(LookupError):
-        MemoryRepository[Order]().save(Order(1))
+        MemoryRepository[Booking]().save(Booking(1))

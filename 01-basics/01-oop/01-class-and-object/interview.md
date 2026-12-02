@@ -2,30 +2,36 @@
 
 Try each task in `code/` before opening the answer.
 
-## 1. Add `remove_item(name)` to `Order`. What if the item is missing?
+## 1. Keep a trip log: `drive()` records each trip, and `longest_trip()` returns the longest. What if the car was never driven?
 
 <details><summary>Expected approach</summary>
 
-Remove the first match, and raise an error if there is none. Failing silently would hide the caller's mistake.
+Create the list in `__init__`, append in `drive`, and decide what an empty log means. Here it returns 0, because "no trips yet" is a normal state, not a mistake.
 
 ```python
-def remove_item(self, name: str) -> None:
-    for index, (item, _) in enumerate(self.items):
-        if item == name:
-            del self.items[index]
-            return
-    raise ValueError(f"{name} is not in the order")
+def __init__(self, brand: str, model: str) -> None:
+    self.brand = brand
+    self.model = model
+    self.km = 0
+    self.trips: list[int] = []
+
+def drive(self, km: int) -> None:
+    self.km += km
+    self.trips.append(km)
+
+def longest_trip(self) -> int:
+    return max(self.trips, default=0)
 ```
 
 </details>
 <details><summary>Follow-up questions</summary>
 
-- **Why return right after `del`?** It stops the loop, so the list is not walked after being changed.
-- **What if the same dish was added twice?** Only the first goes. Store a quantity per dish if the customer must remove all of them.
+- **Do you need both `km` and `trips`?** No. `km` could be `sum(self.trips)`. One source of truth means the two can never disagree.
+- **When would you raise an error instead of returning 0?** When an empty result is really a caller's mistake, for example asking for the average trip of a car with no trips.
 
 </details>
 
-## 2. Replace the `(name, price)` tuple with a small class.
+## 2. Replace the `brand` and `model` strings with a small class.
 
 <details><summary>Expected approach</summary>
 
@@ -35,42 +41,43 @@ A frozen dataclass names the fields and stops accidental changes.
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
-class Item:
+class CarModel:
+    brand: str
     name: str
-    price: int
 ```
 
-`Order.items` becomes `list[Item]`, and `total` uses `item.price`.
+`Car.__init__` takes a `CarModel`, so `Car(CarModel("Toyota", "Corolla"))`. Many cars can share one `CarModel`.
 
 </details>
 <details><summary>Follow-up questions</summary>
 
 - **What does `@dataclass` generate here?** `__init__`, `__repr__`, `__eq__`, and because it is frozen, `__hash__`.
-- **Why store the price as `int`?** Whole rupees or paise avoid floating-point rounding. `Decimal` also works.
+- **Is `CarModel` a class or an object?** It is a class. `CarModel("Toyota", "Corolla")` is an object of it, and many `Car` objects can point to that one object.
 
 </details>
 
-## 3. This code has a bug. Find it: `class Order: items = []`
+## 3. This code has a bug. Find it: `class Car: trips = []`
 
 <details><summary>Expected approach</summary>
 
-`items` belongs to the class, so every order shares one list. Create it per object, inside `__init__`:
+`trips` belongs to the class, so every car shares one list: Asha's trip appears in Ravi's car. Create it per object, inside `__init__`:
 
 ```python
-def __init__(self, customer: str) -> None:
-    self.customer = customer
-    self.items = []
+def __init__(self, brand: str, model: str) -> None:
+    self.brand = brand
+    self.model = model
+    self.trips = []
 ```
 
 </details>
 <details><summary>Follow-up questions</summary>
 
-- **When is a class attribute correct?** For a value that all objects share, such as `TAX_PERCENT = 5`.
-- **Is `def __init__(self, items=[])` safe?** No. The default list is created once and shared between calls. Use `None` and create a new list inside.
+- **When is a class attribute correct?** For a value that all objects share, such as `WHEELS = 4`.
+- **Is `def __init__(self, trips=[])` safe?** No. The default list is created once and shared between calls. Use `None` and create a new list inside.
 
 </details>
 
-## 4. Print an order as `Order(Asha, 110)`.
+## 4. Print a car as `Car(Toyota Corolla, 150 km)`.
 
 <details><summary>Expected approach</summary>
 
@@ -78,14 +85,14 @@ Define `__repr__`:
 
 ```python
 def __repr__(self) -> str:
-    return f"Order({self.customer}, {self.total()})"
+    return f"Car({self.brand} {self.model}, {self.km} km)"
 ```
 
 </details>
 <details><summary>Follow-up questions</summary>
 
 - **`__repr__` or `__str__`?** `__repr__` is for developers, `__str__` for users. `print` uses `__str__`, and falls back to `__repr__`.
-- **Should two orders with the same items be equal?** Usually not. An order has its own identity, so compare by order ID.
+- **Should two Toyota Corollas with the same km be equal?** No. Each is a different real car, so compare by something unique, such as the VIN (the number stamped on every car).
 
 </details>
 

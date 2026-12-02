@@ -1,25 +1,27 @@
-class BikeRider:
-    def __init__(self, name: str) -> None:
-        self.name = name
+class PetrolCar:
+    def __init__(self, brand: str, model: str) -> None:
+        self.brand = brand
+        self.model = model
 
-    def login(self) -> str:
-        return f"{self.name} is online"
+    def describe(self) -> str:
+        return f"{self.brand} {self.model} is ready to rent"
 
-    def delivery_time(self, km: int) -> int:
-        return km * 3
+    def range_km(self, percent_full: int) -> int:
+        return percent_full * 6  # a full tank goes 600 km
 
 
-class CycleRider:
-    def __init__(self, name: str) -> None:
-        self.name = name
+class ElectricCar:
+    def __init__(self, brand: str, model: str) -> None:
+        self.brand = brand
+        self.model = model
 
-    def login(self) -> str:
-        return f"{self.name} is available"  # copied, then changed in one place only
+    def describe(self) -> str:
+        return f"{self.brand} {self.model} is available"  # copied, then changed in one place only
 
-    def delivery_time(self, km: int) -> int:
-        return km * 6
+    def range_km(self, percent_full: int) -> int:
+        return percent_full * 4  # a full battery goes 400 km
 
 
 if __name__ == "__main__":
-    print(BikeRider("Asha").login())
-    print(CycleRider("Ravi").login())
+    print(PetrolCar("Toyota", "Corolla").describe())
+    print(ElectricCar("Tata", "Nexon EV").describe())

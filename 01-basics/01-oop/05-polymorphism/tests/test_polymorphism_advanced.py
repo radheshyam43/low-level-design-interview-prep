@@ -2,7 +2,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 from polymorphism_advanced import (
-    AppChannel, DistanceFee, FlatCoupon, Menu, Money, SmsChannel, final_price, notify, to_json,
+    AppChannel, DistanceFee, FlatCoupon, Fleet, Money, SmsChannel, final_price, notify, to_json,
     total_fee,
 )
 
@@ -43,13 +43,13 @@ def test_currencies_do_not_mix() -> None:
         rupees < dollars
 
 
-def test_menu_works_with_builtins() -> None:
-    prices = {"Dosa": 80}
-    menu = Menu(prices)
-    prices["Idli"] = 50
-    assert len(menu) == 1
-    assert "Dosa" in menu and "Idli" not in menu
-    assert list(menu) == ["Dosa"] and menu["Dosa"] == 80
+def test_fleet_works_with_builtins() -> None:
+    rates = {"Swift": 1000}
+    fleet = Fleet(rates)
+    rates["Defender"] = 1800
+    assert len(fleet) == 1
+    assert "Swift" in fleet and "Defender" not in fleet
+    assert list(fleet) == ["Swift"] and fleet["Swift"] == 1000
 
 
 def test_any_callable_can_be_a_fee() -> None:

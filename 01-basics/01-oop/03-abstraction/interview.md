@@ -2,60 +2,65 @@
 
 Try each task in `code/` before opening the answer.
 
-## 1. Add `CashPayment`. Which existing code changes?
+## 1. Add `CngEngine` (a car that runs on gas). Which existing code changes?
 
 <details><summary>Expected approach</summary>
 
 ```python
-class CashPayment(PaymentMethod):
-    def pay(self, amount: int) -> str:
-        return f"Collect {amount} in cash"
+class CngEngine(Engine):
+    def __init__(self, gas_kg: int) -> None:
+        self._gas_kg = gas_kg
+
+    def start(self) -> str:
+        if self._gas_kg < 1:
+            raise ValueError("Gas cylinder is empty")
+        return f"CNG engine running, {self._gas_kg} kg left"
 ```
 
-`checkout` and the other classes stay the same. Only the code that picks the payment method changes.
+`press_start` and the other classes stay the same. Only the code that picks the engine for a car changes.
 
 </details>
 <details><summary>Follow-up questions</summary>
 
-- **Is cash really "paid" at checkout?** No, it is collected later. The contract may need a status such as paid or pending.
-- **Where should the choice of method live?** In one place, such as a factory. Not inside `checkout`.
+- **Many CNG cars can also run on petrol. How would you model that?** A car that holds two engines and switches between them. That is composition, in topic 6.
+- **Where should the choice of engine live?** In one place, such as a factory. Not inside `press_start`.
 
 </details>
 
-## 2. Add refunds. Cash orders cannot be refunded online.
+## 2. Add charging. A petrol engine cannot be plugged in.
 
 <details><summary>Expected approach</summary>
 
-Do not add `refund` to `PaymentMethod`, because `CashPayment` could not support it. Use a second, smaller abstraction:
+Do not add `charge` to `Engine`, because `PetrolEngine` could not support it. Use a second, smaller abstraction:
 
 ```python
-class Refundable(ABC):
+class Chargeable(ABC):
     @abstractmethod
-    def refund(self, amount: int) -> str: ...
+    def charge(self, hours: int) -> str: ...
 ```
 
-`UpiPayment` implements both. `CashPayment` implements only `PaymentMethod`.
+`ElectricMotor` implements both. `PetrolEngine` implements only `Engine`.
 
 </details>
 <details><summary>Follow-up questions</summary>
 
 - **Which principle is this?** Interface segregation: do not force a class to have methods it cannot support.
-- **Why not raise `NotImplementedError` in `CashPayment.refund`?** Callers would find out only when it fails. The type should say what is possible.
+- **Why not raise `NotImplementedError` in `PetrolEngine.charge`?** Callers would find out only when it fails. The type should say what is possible.
 
 </details>
 
-## 3. Rewrite `PaymentMethod` as a `Protocol`. What changes?
+## 3. Rewrite `Engine` as a `Protocol`. What changes?
 
 <details><summary>Expected approach</summary>
 
 ```python
 from typing import Protocol
 
-class PaymentMethod(Protocol):
-    def pay(self, amount: int) -> str: ...
+class Engine(Protocol):
+    def start(self) -> str: ...
 ```
 
-Payment classes no longer need to inherit from it. A type checker verifies that they match.
+Engine classes no longer need to inherit from it. A type checker verifies that they match.
 
 </details>
 <details><summary>Follow-up questions</summary>
@@ -65,19 +70,19 @@ Payment classes no longer need to inherit from it. A type checker verifies that 
 
 </details>
 
-## 4. The bank can time out. Where do you handle retries?
+## 4. Paying for a rental booking can time out at the bank. Where do you handle retries?
 
 <details><summary>Expected approach</summary>
 
-Outside the payment classes, in a wrapper that is also a `PaymentMethod`. It holds another method and retries `pay`. `checkout` does not change.
+Outside the payment classes, in a wrapper that has the same `pay` method. It holds another payment and retries `pay`. The booking code does not change.
 
-Retry only if the request carries an idempotency key, so the customer is not charged twice.
+Retry only if the request carries an idempotency key, so the customer is not charged twice. The full answer is in [abstraction_advanced.py](code/abstraction_advanced.py).
 
 </details>
 <details><summary>Follow-up questions</summary>
 
 - **Which pattern is this wrapper?** Decorator.
-- **Which errors should not be retried?** Permanent ones, such as an invalid UPI ID.
+- **Which errors should not be retried?** Permanent ones, such as an invalid card number.
 
 </details>
 

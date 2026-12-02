@@ -48,9 +48,9 @@ def notify(channels: list, text: str) -> list[str]:
 
 
 def demo_duck_typing() -> None:
-    print(notify([SmsChannel(), AppChannel()], "Order placed"))
+    print(notify([SmsChannel(), AppChannel()], "Booking confirmed"))
     try:
-        notify(["email"], "Order placed")  # a string has no send()
+        notify(["email"], "Booking confirmed")  # a string has no send()
     except AttributeError as error:
         print(f"AttributeError: {error}")
 
@@ -71,7 +71,7 @@ a + b calls a.__add__(b). Your class decides what it means.
 
     @total_ordering writes >, >= and <= from __eq__ and __lt__.
 
-Overload only when the meaning is obvious. Nobody can guess order + customer.
+Overload only when the meaning is obvious. Nobody can guess car + customer.
 """
 
 
@@ -137,33 +137,35 @@ def demo_operators() -> None:
 """
 Built-in functions are polymorphic too. They call special methods:
 
-    len(menu)         __len__
-    "Dosa" in menu    __contains__
-    for dish in menu  __iter__
-    menu["Dosa"]      __getitem__
+    len(fleet)          __len__
+    "Swift" in fleet    __contains__
+    for model in fleet  __iter__
+    fleet["Swift"]      __getitem__
 """
 
 
-class Menu:
-    def __init__(self, prices: dict[str, int]) -> None:
-        self._prices = dict(prices)  # a copy, so the caller cannot change ours
+class Fleet:
+    """Car models and their daily rates."""
+
+    def __init__(self, rates: dict[str, int]) -> None:
+        self._rates = dict(rates)  # a copy, so the caller cannot change ours
 
     def __len__(self) -> int:
-        return len(self._prices)
+        return len(self._rates)
 
-    def __contains__(self, dish: object) -> bool:
-        return dish in self._prices
+    def __contains__(self, model: object) -> bool:
+        return model in self._rates
 
     def __iter__(self) -> Iterator[str]:
-        return iter(self._prices)
+        return iter(self._rates)
 
-    def __getitem__(self, dish: str) -> int:
-        return self._prices[dish]
+    def __getitem__(self, model: str) -> int:
+        return self._rates[model]
 
 
 def demo_containers() -> None:
-    menu = Menu({"Dosa": 80, "Idli": 50})
-    print(len(menu), "Dosa" in menu, menu["Idli"], list(menu))
+    fleet = Fleet({"Swift": 1000, "Defender": 1800})
+    print(len(fleet), "Swift" in fleet, fleet["Defender"], list(fleet))
 
 
 # =============================================================================
@@ -171,7 +173,8 @@ def demo_containers() -> None:
 # =============================================================================
 """
 An object with __call__ can be called like a function. Use it when the
-"function" needs to keep settings or state.
+"function" needs to keep settings or state. Here: the charge for each trip,
+by distance, with a minimum.
 
 total_fee accepts any callable: an object, a function or a lambda.
 """
@@ -265,7 +268,7 @@ def final_price(total: int, coupon: FlatCoupon | NoCoupon | None = None) -> int:
 
 
 def demo_null_object() -> None:
-    print(final_price(400, FlatCoupon(50)), final_price(400))
+    print(final_price(4000, FlatCoupon(500)), final_price(4000))
 
 
 # =============================================================================

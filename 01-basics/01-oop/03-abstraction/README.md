@@ -2,52 +2,52 @@
 
 **Video:** coming soon
 
-**Story:** you press the **Pay** button. You do not need to know how UPI or the card network works inside. You only need to know that it can pay.
+**Story:** you press the **Start** button. You do not need to know if a petrol engine or an electric motor is inside, or how it checks fuel or battery. You only need to know that it can start.
 
 ```mermaid
 classDiagram
-    class PaymentMethod {
+    class Engine {
         <<abstract>>
-        +pay(amount)*
+        +start()*
     }
-    class UpiPayment {
-        -_check_id()
-        +pay(amount)
+    class PetrolEngine {
+        -_check_fuel()
+        +start()
     }
-    class CardPayment {
-        -_check_number()
-        -_last_four()
-        +pay(amount)
+    class ElectricMotor {
+        -_check_battery()
+        -_range_km()
+        +start()
     }
-    PaymentMethod <|-- UpiPayment
-    PaymentMethod <|-- CardPayment
+    Engine <|-- PetrolEngine
+    Engine <|-- ElectricMotor
 ```
 
 ## The problem
 
-In [before_abstraction.py](code/before_abstraction.py), `checkout` knows how to check a UPI ID and a card number. Each new method adds more of these details, and an unknown one returns a message that is easy to miss.
+In [before_abstraction.py](code/before_abstraction.py), `start` knows how to check fuel and battery. Each new engine adds more of these details, and an unknown one returns a message that is easy to miss.
 
 ## The idea and code
 
 ```python
-class PaymentMethod(ABC):
+class Engine(ABC):
     @abstractmethod
-    def pay(self, amount: int) -> str: ...
+    def start(self) -> str: ...
 
 
-class UpiPayment(PaymentMethod):
-    def pay(self, amount: int) -> str:
-        self._check_id()  # hidden step
-        return f"Paid {amount} from {self._upi_id}"
+class PetrolEngine(Engine):
+    def start(self) -> str:
+        self._check_fuel()  # hidden step
+        return f"Petrol engine running, {self._fuel_litres} litres left"
 ```
 
-- `checkout` calls only `pay`. The steps inside, such as `_check_id`, stay hidden in each class.
-- `ABC` with `@abstractmethod` stops you creating `PaymentMethod` itself, or a child that forgets `pay`.
-- A new payment method is a new class. `checkout` stays the same.
+- `press_start` calls only `start`. The steps inside, such as `_check_fuel`, stay hidden in each class.
+- `ABC` with `@abstractmethod` stops you creating `Engine` itself, or a child that forgets `start`.
+- A new engine is a new class. `press_start` stays the same.
 
 **Abstraction or encapsulation?** Abstraction hides *how it works*. Encapsulation controls *who can change the data*.
 
-**Abstraction or polymorphism?** Abstraction is the simple `pay` that hides the steps. Polymorphism is the same `pay` call behaving differently for each class. This example uses both.
+**Abstraction or polymorphism?** Abstraction is the simple `start` that hides the steps. Polymorphism is the same `start` call behaving differently for each class. This example uses both.
 
 ## Run it
 
@@ -67,8 +67,8 @@ With one implementation and no second one in sight, an abstract class is extra c
 ## Common mistakes
 
 - Adding `@abstractmethod` without inheriting from `ABC`, so nothing is enforced.
-- Putting details such as `upi_id` in the common interface.
-- Checking the type inside `checkout`, which brings the `if` chain back.
+- Putting details such as `battery_percent` in the common interface.
+- Checking the type inside `press_start`, which brings the `if` chain back.
 
 ## Summary
 
@@ -87,7 +87,7 @@ Not in the basic video. Try the [interview practice](interview.md) first, becaus
 3. small interfaces
 4. `ABC` or `Protocol`
 5. own error types
-6. a retry wrapper that never charges twice
+6. a retry wrapper that never charges a booking twice
 
 ## References
 

@@ -1,18 +1,18 @@
-def add_item(order: dict, name: str, price: int) -> None:
-    order["items"].append((name, price))
+def drive(car: dict, km: int) -> None:
+    car["km"] += km
 
 
-def total(order: dict) -> int:
-    return sum(price for _, price in order["items"])
+def describe(car: dict) -> str:
+    return f"{car['brand']} {car['model']}, {car['km']} km"
 
 
 if __name__ == "__main__":
-    asha = {"customer": "Asha", "items": []}
-    add_item(asha, "Dosa", 80)
-    print(asha["customer"], total(asha))
+    asha_car = {"brand": "Toyota", "model": "Corolla", "km": 0}
+    drive(asha_car, 120)
+    print(describe(asha_car))
 
-    ravi = {"customer": "Ravi"}  # someone forgot "items" here...
+    ravi_car = {"brand": "Land Rover", "model": "Defender"}  # someone forgot "km" here...
     try:
-        print(ravi["customer"], total(ravi))  # ...and it fails only now
+        drive(ravi_car, 40)  # ...and it fails only now
     except KeyError as error:
         print(f"KeyError: {error}")

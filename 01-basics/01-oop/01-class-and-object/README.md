@@ -2,15 +2,16 @@
 
 **Video:** coming soon
 
-**Story:** every customer fills in the same order form, but each filled form is different. The blank form is the **class**. Each filled form is an **object**.
+**Story:** a car rental company has many cars. Every car follows the same design: a brand, a model and a km reading. But each real car is different: Asha's Toyota Corolla has driven 150 km, Ravi's Land Rover Defender only 40. The design is the **class**. Each real car is an **object**.
 
 ```mermaid
 classDiagram
-    class Order {
-        +customer
-        +items
-        +add_item(name, price)
-        +total()
+    class Car {
+        +brand
+        +model
+        +km
+        +drive(km)
+        +describe()
     }
 ```
 
@@ -18,25 +19,26 @@ In diagrams, `+` means public and `-` means internal.
 
 ## The problem
 
-With a dictionary and loose functions, nothing ties the data to its behaviour, and nothing makes sure every order has the same parts. In [before_class_and_object.py](code/before_class_and_object.py), one order is created without its `items` list. Nothing complains until `total()` runs, far from the real mistake.
+With a dictionary and loose functions, nothing ties the data to its behaviour, and nothing makes sure every car has the same parts. In [before_class_and_object.py](code/before_class_and_object.py), Ravi's car is created without its `km` reading. Nothing complains until `drive()` runs, far from the real mistake.
 
-A class fixes this: `__init__` gives every order a customer and an `items` list.
+A class fixes this: `__init__` gives every car a brand, a model and a km reading that starts at 0.
 
 ## The idea and code
 
 ```python
-class Order:
-    def __init__(self, customer: str) -> None:
-        self.customer = customer
-        self.items: list[tuple[str, int]] = []
+class Car:
+    def __init__(self, brand: str, model: str) -> None:
+        self.brand = brand
+        self.model = model
+        self.km = 0
 ```
 
 - `__init__` runs when an object is created and sets its starting data.
 - `self` is the object the method was called on.
-- `customer: str` is a type hint. It helps readers and tools; Python does not check it when the code runs.
-- `asha = Order("Asha")` creates one object. Each object has its own `items`.
+- `brand: str` is a type hint. It helps readers and tools; Python does not check it when the code runs.
+- `asha_car = Car("Toyota", "Corolla")` creates one object. Each object has its own `km`.
 
-A class does not catch every typo: Python still allows `asha.item = []`.
+A class does not catch every typo: Python still allows `asha_car.kms = 10`.
 
 ## Run it
 
@@ -55,13 +57,14 @@ A single calculation with no data to keep is simpler as a plain function.
 
 ## Common mistakes
 
-- Writing `items = []` under the class, so all objects share one list.
-- Forgetting `self`, as in `items.append(...)` instead of `self.items.append(...)`.
+- Calling "Toyota" an object. Toyota is a brand: a value of the `brand` attribute (or, later, a child class). An object is one real car, such as Asha's Corolla.
+- Writing a list such as `trips = []` under the class, so all cars share one list.
+- Forgetting `self`, as in `km += 10` instead of `self.km += 10`.
 - Putting everything in one huge class.
 
 ## Summary
 
-1. A class is the design; an object is one instance of it.
+1. A class is the design; an object is one real thing made from it.
 2. Each object has its own data.
 3. Methods keep behaviour next to the data.
 

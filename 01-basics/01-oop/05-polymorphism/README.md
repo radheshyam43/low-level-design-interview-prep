@@ -2,40 +2,43 @@
 
 **Video:** coming soon
 
-**Story:** at checkout, the app asks every offer the same question: "how much do you take off?" Each offer works out its own answer.
+**Story:** a customer wants the cheapest car for their trip. The app asks every car the same question: "how much for this many days?" Each kind of car works out its own answer.
 
 ```mermaid
 classDiagram
-    class Offer {
-        +discount(total)
-        +message()
+    class Car {
+        +model
+        +rent_cost(days)
+        +label()
     }
-    class FlatOffer {
-        +discount(total)
-        +message()
+    class Suv {
+        +rent_cost(days)
+        +label()
     }
-    class PercentOffer {
-        +discount(total)
-        +message()
+    class ElectricCar {
+        +rent_cost(days)
+        +label()
     }
-    Offer <|-- FlatOffer
-    Offer <|-- PercentOffer
+    Car <|-- Suv
+    Car <|-- ElectricCar
 ```
 
 ## The problem
 
-In [before_polymorphism.py](code/before_polymorphism.py), two functions check the offer's kind. A new offer must be added in both, and forgetting one shows the customer a wrong message.
+In [before_polymorphism.py](code/before_polymorphism.py), two functions check the car's kind. A new kind must be added in both. Forget one, and an electric car costs 0 and is shown as an SUV.
 
 ## The idea and code
 
 ```python
-def best_offer(offers: list[Offer], total: int) -> Offer:
-    return max(offers, key=lambda offer: offer.discount(total), default=Offer())
+def cheapest(cars: list[Car], days: int) -> Car:
+    if not cars:
+        raise ValueError("No cars available")
+    return min(cars, key=lambda car: car.rent_cost(days))
 ```
 
-- Polymorphism means **one call, many behaviours**: `offer.discount(total)` runs the method of the actual object.
-- `best_offer` never asks which kind of offer it has.
-- A new offer is a new class. `best_offer` stays the same.
+- Polymorphism means **one call, many behaviours**: `car.rent_cost(days)` runs the method of the actual object.
+- `cheapest` never asks which kind of car it has. For 2 days the Swift wins; for 10 days the electric car does, because its charging fee is paid once.
+- A new kind of car is a new class. `cheapest` stays the same.
 - Python does not need a common parent for this. Any object with the right method works, which is called **duck typing**.
 
 ## Run it

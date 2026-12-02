@@ -1,9 +1,11 @@
-class Wallet:
-    def __init__(self) -> None:
-        self.balance = 0
+class Car:
+    def __init__(self, model: str) -> None:
+        self.model = model
+        self.km = 0
 
 
 if __name__ == "__main__":
-    wallet = Wallet()
-    wallet.balance = -500  # nobody stops this
-    print(wallet.balance)
+    car = Car("Corolla")
+    car.km += 45_000  # a year of driving
+    car.km = 5_000  # rolled back before selling the car: nobody stops this
+    print(car.km)

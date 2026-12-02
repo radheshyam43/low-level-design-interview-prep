@@ -1,21 +1,21 @@
-class DeliveryPartner:
-    def __init__(self, name: str) -> None:
-        self.name = name
-        self.deliveries = 0
+class Car:
+    def __init__(self, model: str) -> None:
+        self.model = model
+        self.km = 0
 
 
-class CycleRider(DeliveryPartner):
-    def delivery_time(self, km: int) -> int:
-        return km * 6
+class PetrolCar(Car):
+    def range_km(self, percent_full: int) -> int:
+        return percent_full * 6
 
 
-class BikeRider(DeliveryPartner):
-    def delivery_time(self, km: int) -> int:
-        return km * 3
+class ElectricCar(Car):
+    def range_km(self, percent_full: int) -> int:
+        return percent_full * 4
 
 
 if __name__ == "__main__":
-    ravi = CycleRider("Ravi")
-    ravi.deliveries = 5
-    ravi = BikeRider("Ravi")  # switching vehicle means a new object
-    print(ravi.deliveries)  # his 5 deliveries are lost
+    corolla = PetrolCar("Corolla")
+    corolla.km = 45_000
+    corolla = ElectricCar("Corolla")  # converting to electric means a new object
+    print(corolla.km)  # its 45,000 km are lost

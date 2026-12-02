@@ -1,19 +1,20 @@
-from after_inheritance import BikeRider, CycleRider, DeliveryPartner
+from after_inheritance import Car, ElectricCar, PetrolCar
 
 
-def test_children_inherit_login() -> None:
-    assert BikeRider("Asha").login() == "Asha is online"
-    assert CycleRider("Ravi").login() == "Ravi is online"
+def test_petrol_car_inherits_everything() -> None:
+    car = PetrolCar("Toyota", "Corolla")
+    assert car.describe() == "Toyota Corolla is ready to rent"
+    assert car.range_km(40) == 240
 
 
-def test_bike_uses_parent_time() -> None:
-    assert BikeRider("Asha").delivery_time(4) == 12
+def test_electric_car_extends_describe_with_super() -> None:
+    assert ElectricCar("Tata", "Nexon EV").describe() == "Tata Nexon EV is ready to rent (electric)"
 
 
-def test_cycle_overrides_parent_time() -> None:
-    assert CycleRider("Ravi").delivery_time(4) == 24
+def test_electric_car_overrides_range() -> None:
+    assert ElectricCar("Tata", "Nexon EV").range_km(40) == 160
 
 
-def test_riders_are_delivery_partners() -> None:
-    assert isinstance(BikeRider("Asha"), DeliveryPartner)
-    assert isinstance(CycleRider("Ravi"), DeliveryPartner)
+def test_both_are_cars() -> None:
+    assert isinstance(PetrolCar("Toyota", "Corolla"), Car)
+    assert isinstance(ElectricCar("Tata", "Nexon EV"), Car)

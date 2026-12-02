@@ -1,54 +1,55 @@
 from abc import ABC, abstractmethod
 
 
-class PaymentMethod(ABC):
+class Engine(ABC):
     @abstractmethod
-    def pay(self, amount: int) -> str:
-        """Pay the amount and return a message. Raise ValueError if it fails."""
+    def start(self) -> str:
+        """Start and return a message. Raise ValueError if it cannot start."""
 
 
-class UpiPayment(PaymentMethod):
-    def __init__(self, upi_id: str) -> None:
-        self._upi_id = upi_id
+class PetrolEngine(Engine):
+    def __init__(self, fuel_litres: int) -> None:
+        self._fuel_litres = fuel_litres
 
-    def pay(self, amount: int) -> str:
-        self._check_id()
-        return f"Paid {amount} from {self._upi_id}"
+    def start(self) -> str:
+        self._check_fuel()
+        return f"Petrol engine running, {self._fuel_litres} litres left"
 
-    def _check_id(self) -> None:
-        if "@" not in self._upi_id:
-            raise ValueError("Invalid UPI ID")
-
-
-class CardPayment(PaymentMethod):
-    def __init__(self, number: str) -> None:
-        self._number = number
-
-    def pay(self, amount: int) -> str:
-        self._check_number()
-        return f"Paid {amount} from card ending {self._last_four()}"
-
-    def _check_number(self) -> None:
-        number = self._number
-        if not (number.isascii() and number.isdigit() and len(number) == 16):
-            raise ValueError("Invalid card number")
-
-    def _last_four(self) -> str:
-        return self._number[-4:]
+    def _check_fuel(self) -> None:
+        if self._fuel_litres < 1:
+            raise ValueError("Tank is empty")
 
 
-# checkout is the entry point, so the shared amount rule lives here once.
+class ElectricMotor(Engine):
+    def __init__(self, battery_percent: int) -> None:
+        self._battery_percent = battery_percent
+
+    def start(self) -> str:
+        self._check_battery()
+        return f"Electric motor ready, {self._range_km()} km range"
+
+    def _check_battery(self) -> None:
+        if not 0 <= self._battery_percent <= 100:
+            raise ValueError("Invalid battery level")
+        if self._battery_percent < 5:
+            raise ValueError("Battery too low")
+
+    def _range_km(self) -> int:
+        return self._battery_percent * 4
+
+
+# press_start is the entry point, so the shared safety rule lives here once.
 # abstraction_advanced.py moves it into the parent class instead.
-def checkout(amount: int, method: PaymentMethod) -> str:
-    if amount <= 0:
-        raise ValueError("Amount must be positive")
-    return method.pay(amount)
+def press_start(engine: Engine, brake_pressed: bool) -> str:
+    if not brake_pressed:
+        raise ValueError("Press the brake to start")
+    return engine.start()
 
 
 if __name__ == "__main__":
-    print(checkout(110, UpiPayment("asha@bank")))
-    print(checkout(110, CardPayment("0000000000001234")))
+    print(press_start(PetrolEngine(30), brake_pressed=True))
+    print(press_start(ElectricMotor(80), brake_pressed=True))
     try:
-        PaymentMethod()
+        Engine()
     except TypeError:
-        print("Cannot create PaymentMethod directly")
+        print("Cannot create Engine directly")

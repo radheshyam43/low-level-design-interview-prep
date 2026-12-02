@@ -2,42 +2,47 @@
 
 **Video:** coming soon
 
-**Story:** bike and cycle riders both log in to the delivery app in the same way. Only their delivery time differs.
+**Story:** the rental company has petrol cars and electric cars. Both have a brand and a model, and both describe themselves the same way. Only their range differs.
 
 ```mermaid
 classDiagram
-    class DeliveryPartner {
-        +name
-        +login()
-        +delivery_time(km)
+    class Car {
+        +brand
+        +model
+        +describe()
+        +range_km(percent_full)
     }
-    class BikeRider {
+    class PetrolCar {
         inherits everything
     }
-    DeliveryPartner <|-- BikeRider
-    DeliveryPartner <|-- CycleRider
-    class CycleRider {
-        +delivery_time(km)
+    Car <|-- PetrolCar
+    Car <|-- ElectricCar
+    class ElectricCar {
+        +describe()
+        +range_km(percent_full)
     }
 ```
 
 ## The problem
 
-In [before_inheritance.py](code/before_inheritance.py), `login` is copied into both classes. Someone changed one copy, so the two riders now show different messages.
+In [before_inheritance.py](code/before_inheritance.py), `__init__` and `describe` are copied into both classes. Someone changed one copy, so the two cars now show different messages.
 
 ## The idea and code
 
 ```python
-class CycleRider(DeliveryPartner):
-    def delivery_time(self, km: int) -> int:
-        return super().delivery_time(km) * 2
+class ElectricCar(Car):
+    def describe(self) -> str:
+        return super().describe() + " (electric)"
+
+    def range_km(self, percent_full: int) -> int:
+        return percent_full * 4
 ```
 
-- The common code moves to the parent, `DeliveryPartner`.
-- `BikeRider` changes nothing and inherits everything.
-- `CycleRider` **overrides** `delivery_time`. `super()` calls the parent's version first.
+- The common code moves to the parent, `Car`.
+- `PetrolCar` changes nothing and inherits everything.
+- `ElectricCar` **overrides** two methods. In `describe`, `super()` calls the parent's version first and adds to it. In `range_km`, it replaces the parent's version completely. The input means the same for every car (how full, in percent), so callers never need to know the car type.
 
-**Use it only for "is a".** A rider *is a* delivery partner. A rider *has a* bike, so that is composition.
+**Use it only for "is a".** An electric car *is a* car. A car *has an* engine, so that is composition.
 
 ## Run it
 
@@ -56,7 +61,8 @@ Do not inherit only to reuse code. If "is a" sounds wrong, use composition.
 
 ## Common mistakes
 
-- Saying a rider *is a* bike.
+- Making a child class per brand, such as `Toyota(Car)` and `LandRover(Car)`, when only the data differs. Brand is an attribute. Add a child class only when the behaviour differs.
+- Saying a car *is an* engine.
 - Overriding `__init__` without calling `super().__init__()`.
 - Building deep family trees that are hard to follow.
 

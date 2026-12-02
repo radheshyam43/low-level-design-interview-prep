@@ -1,24 +1,29 @@
-class DeliveryPartner:
-    def __init__(self, name: str) -> None:
-        self.name = name
+class Car:
+    def __init__(self, brand: str, model: str) -> None:
+        self.brand = brand
+        self.model = model
 
-    def login(self) -> str:
-        return f"{self.name} is online"
+    def describe(self) -> str:
+        return f"{self.brand} {self.model} is ready to rent"
 
-    def delivery_time(self, km: int) -> int:
-        return km * 3
+    def range_km(self, percent_full: int) -> int:
+        """percent_full: how full the tank or battery is, 0 to 100, for every car."""
+        return percent_full * 6  # a full tank goes 600 km
 
 
-class BikeRider(DeliveryPartner):
+class PetrolCar(Car):
     pass
 
 
-class CycleRider(DeliveryPartner):
-    def delivery_time(self, km: int) -> int:
-        return super().delivery_time(km) * 2
+class ElectricCar(Car):
+    def describe(self) -> str:
+        return super().describe() + " (electric)"
+
+    def range_km(self, percent_full: int) -> int:
+        return percent_full * 4  # a full battery goes 400 km
 
 
 if __name__ == "__main__":
-    for rider in [BikeRider("Asha"), CycleRider("Ravi")]:
-        print(rider.login())
-        print(rider.delivery_time(4), "minutes")
+    for car in [PetrolCar("Toyota", "Corolla"), ElectricCar("Tata", "Nexon EV")]:
+        print(car.describe())
+        print(car.range_km(40), "km")

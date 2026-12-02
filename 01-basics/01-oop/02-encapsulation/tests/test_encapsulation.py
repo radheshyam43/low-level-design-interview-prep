@@ -1,31 +1,29 @@
 import pytest
-from after_encapsulation import Wallet
+from after_encapsulation import Car
 
 
-def test_add_and_pay() -> None:
-    wallet = Wallet()
-    wallet.add_money(500)
-    wallet.pay(110)
-    assert wallet.balance == 390
+def test_drive_updates_both_meters() -> None:
+    car = Car("Corolla")
+    car.drive(120)
+    assert (car.km, car.trip_km) == (120, 120)
 
 
-def test_failed_payment_leaves_balance_unchanged() -> None:
-    wallet = Wallet()
-    wallet.add_money(100)
+def test_reset_trip_keeps_the_odometer() -> None:
+    car = Car("Corolla")
+    car.drive(120)
+    car.reset_trip()
+    car.drive(30)
+    assert (car.km, car.trip_km) == (150, 30)
+
+
+@pytest.mark.parametrize("km", [0, -500])
+def test_km_must_be_positive(km: int) -> None:
+    car = Car("Corolla")
     with pytest.raises(ValueError):
-        wallet.pay(101)
-    assert wallet.balance == 100
+        car.drive(km)
+    assert car.km == 0
 
 
-@pytest.mark.parametrize("amount", [0, -1])
-def test_amount_must_be_positive(amount: int) -> None:
-    wallet = Wallet()
-    with pytest.raises(ValueError):
-        wallet.add_money(amount)
-    with pytest.raises(ValueError):
-        wallet.pay(amount)
-
-
-def test_balance_cannot_be_assigned() -> None:
+def test_odometer_cannot_be_assigned() -> None:
     with pytest.raises(AttributeError):
-        Wallet().balance = -500
+        Car("Corolla").km = 5_000

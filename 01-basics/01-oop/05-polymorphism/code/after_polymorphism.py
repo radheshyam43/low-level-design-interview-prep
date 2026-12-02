@@ -1,39 +1,38 @@
-class Offer:
-    def discount(self, total: int) -> int:
-        return 0
+class Car:
+    def __init__(self, model: str) -> None:
+        self.model = model
 
-    def message(self) -> str:
-        return "No offer"
+    def rent_cost(self, days: int) -> int:
+        return days * 1000
 
-
-class FlatOffer(Offer):
-    def __init__(self, amount: int) -> None:
-        self.amount = amount
-
-    def discount(self, total: int) -> int:
-        return min(self.amount, total)
-
-    def message(self) -> str:
-        return f"Flat {self.amount} off"
+    def label(self) -> str:
+        return f"{self.model}: 1000 a day"
 
 
-class PercentOffer(Offer):
-    def __init__(self, percent: int) -> None:
-        self.percent = percent
+class Suv(Car):
+    def rent_cost(self, days: int) -> int:
+        return days * 1800
 
-    def discount(self, total: int) -> int:
-        return total * self.percent // 100
-
-    def message(self) -> str:
-        return f"{self.percent}% off"
+    def label(self) -> str:
+        return f"{self.model}: 1800 a day"
 
 
-def best_offer(offers: list[Offer], total: int) -> Offer:
-    return max(offers, key=lambda offer: offer.discount(total), default=Offer())
+class ElectricCar(Car):
+    def rent_cost(self, days: int) -> int:
+        return days * 600 + 2000  # cheaper per day, plus a one-time charging fee
+
+    def label(self) -> str:
+        return f"{self.model}: 600 a day + 2000 charging"
+
+
+def cheapest(cars: list[Car], days: int) -> Car:
+    if not cars:
+        raise ValueError("No cars available")
+    return min(cars, key=lambda car: car.rent_cost(days))
 
 
 if __name__ == "__main__":
-    offers: list[Offer] = [FlatOffer(50), PercentOffer(20)]
-    for total in [100, 400]:
-        offer = best_offer(offers, total)
-        print(total, offer.message(), offer.discount(total))
+    cars = [Car("Swift"), Suv("Defender"), ElectricCar("Nexon EV")]
+    for days in [2, 10]:
+        car = cheapest(cars, days)
+        print(days, "days:", car.label(), "->", car.rent_cost(days))

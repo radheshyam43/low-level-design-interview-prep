@@ -31,32 +31,32 @@ This chain has three levels. More than two or three is hard to follow.
 """
 
 
-class DeliveryPartner:
-    def __init__(self, name: str) -> None:
-        self.name = name
+class Car:
+    def __init__(self, model: str) -> None:
+        self.model = model
 
-    def pay(self, trips: int) -> int:
-        return trips * 40
-
-
-class BikeRider(DeliveryPartner):
-    def __init__(self, name: str, licence: str) -> None:
-        super().__init__(name)  # without this, self.name would not exist
-        self.licence = licence
-
-    def pay(self, trips: int) -> int:
-        return super().pay(trips) + trips * 10  # fuel money
+    def rent(self, days: int) -> int:
+        return days * 1000
 
 
-class NightBikeRider(BikeRider):
-    def pay(self, trips: int) -> int:
-        return super().pay(trips) * 2
+class Suv(Car):
+    def __init__(self, model: str, seats: int) -> None:
+        super().__init__(model)  # without this, self.model would not exist
+        self.seats = seats
+
+    def rent(self, days: int) -> int:
+        return super().rent(days) + days * 500  # bigger car, extra per day
+
+
+class LuxurySuv(Suv):
+    def rent(self, days: int) -> int:
+        return super().rent(days) * 2
 
 
 def demo_extending() -> None:
-    rider = NightBikeRider("Asha", "MH12")
-    print(rider.name, rider.pay(10))  # (400 + 100) * 2
-    print(isinstance(rider, DeliveryPartner), issubclass(NightBikeRider, BikeRider))
+    car = LuxurySuv("Defender", 7)
+    print(car.model, car.rent(10))  # (10000 + 5000) * 2
+    print(isinstance(car, Car), issubclass(LuxurySuv, Suv))
 
 
 # =============================================================================
@@ -137,14 +137,14 @@ class RatingMixin:
         self.ratings.append(stars)
 
 
-class RatedPartner(JsonMixin, RatingMixin, DeliveryPartner):
+class RatedCar(JsonMixin, RatingMixin, Car):
     pass
 
 
 def demo_mixins() -> None:
-    partner = RatedPartner("Ravi")
-    partner.rate(5)
-    print(partner.to_dict())
+    car = RatedCar("Corolla")
+    car.rate(5)
+    print(car.to_dict())
 
 
 # =============================================================================
@@ -152,7 +152,7 @@ def demo_mixins() -> None:
 # =============================================================================
 """
 Python calls __init_subclass__ on the parent each time a child class is
-defined. Here every vehicle registers itself, so create() needs no if chain.
+defined. Here every body type registers itself, so create() needs no if chain.
 
 The child's module must be imported, or Python never runs its definition.
 
@@ -163,28 +163,28 @@ unrelated metaclasses cannot be combined.
 """
 
 
-class Vehicle:
-    _kinds: dict[str, type["Vehicle"]] = {}
+class BodyType:
+    _kinds: dict[str, type["BodyType"]] = {}
 
     def __init_subclass__(cls, *, kind: str, **kwargs: object) -> None:
         super().__init_subclass__(**kwargs)
-        if kind in Vehicle._kinds:
+        if kind in BodyType._kinds:
             raise ValueError(f"{kind} is already registered")
-        Vehicle._kinds[kind] = cls
+        BodyType._kinds[kind] = cls
 
     @classmethod
-    def create(cls, kind: str) -> "Vehicle":
+    def create(cls, kind: str) -> "BodyType":
         try:
             return cls._kinds[kind]()
         except KeyError:
-            raise ValueError(f"Unknown vehicle: {kind}") from None
+            raise ValueError(f"Unknown body type: {kind}") from None
 
 
-class Cycle(Vehicle, kind="cycle"):
+class Hatchback(BodyType, kind="hatchback"):
     pass
 
 
-class Bike(Vehicle, kind="bike"):
+class Sedan(BodyType, kind="sedan"):
     pass
 
 
@@ -199,19 +199,19 @@ class RegistryMeta(type):
             RegistryMeta.names.append(name)
 
 
-class Payment(metaclass=RegistryMeta):
+class Report(metaclass=RegistryMeta):
     pass
 
 
-class UpiPayment(Payment):
+class FuelReport(Report):
     pass
 
 
 def demo_init_subclass() -> None:
-    print(type(Payment).__name__, RegistryMeta.names)
-    print(type(Vehicle.create("cycle")).__name__)
+    print(type(Report).__name__, RegistryMeta.names)
+    print(type(BodyType.create("hatchback")).__name__)
     try:
-        Vehicle.create("rocket")
+        BodyType.create("rocket")
     except ValueError as error:
         print(f"ValueError: {error}")
 
@@ -226,49 +226,49 @@ Code written for the parent must also work with any child. A child must not:
 - return something the parent never would
 - raise errors that callers do not expect
 
-BadDrone breaks this. The fix is a parent that promises only what every
-partner can do, and a smaller class for those who can call.
+BadElectricCar breaks this. The fix is a parent that promises only what every
+car can do, and a smaller class for the cars that take fuel.
 """
 
 
-class Contactable:
-    def call(self) -> str:
-        return "Calling..."
+class Refuelable:
+    def refuel(self) -> str:
+        return "Refuelled"
 
 
-class BadDrone(Contactable):
-    def call(self) -> str:
-        raise RuntimeError("drones have no phone")  # breaks the promise
+class BadElectricCar(Refuelable):
+    def refuel(self) -> str:
+        raise RuntimeError("electric cars have no fuel tank")  # breaks the promise
 
 
-class Deliverer:
-    """Promises only delivery."""
+class Drivable:
+    """Promises only driving."""
 
-    def deliver(self) -> str:
-        return "Delivered"
-
-
-class Human(Deliverer):
-    """Adds calling, for those who can."""
-
-    def call(self) -> str:
-        return "Calling..."
+    def drive(self) -> str:
+        return "Driving"
 
 
-class Drone(Deliverer):
+class FuelCar(Drivable):
+    """Adds refuelling, for the cars that can."""
+
+    def refuel(self) -> str:
+        return "Refuelled"
+
+
+class BatteryCar(Drivable):
     pass
 
 
-def deliver_all(partners: list[Deliverer]) -> list[str]:
-    return [partner.deliver() for partner in partners]  # safe for every child
+def drive_all(cars: list[Drivable]) -> list[str]:
+    return [car.drive() for car in cars]  # safe for every child
 
 
 def demo_liskov() -> None:
     try:
-        BadDrone().call()
+        BadElectricCar().refuel()
     except RuntimeError as error:
         print(f"RuntimeError: {error}")
-    print(deliver_all([Human(), Drone()]))
+    print(drive_all([FuelCar(), BatteryCar()]))
 
 
 # =============================================================================
@@ -276,57 +276,57 @@ def demo_liskov() -> None:
 # =============================================================================
 """
 A child depends on how its parent works inside. Here add_all() calls add(),
-and the child counts in both, so every item is counted twice.
+and the child counts in both, so every car is counted twice.
 
 Nothing is wrong in either class alone. With composition, the counting class
-would hold a Basket and use only its public methods.
+would hold a Garage and use only its public methods.
 """
 
 
-class Basket:
+class Garage:
     def __init__(self) -> None:
-        self.items: list[str] = []
+        self.cars: list[str] = []
 
-    def add(self, item: str) -> None:
-        self.items.append(item)
+    def add(self, car: str) -> None:
+        self.cars.append(car)
 
-    def add_all(self, items: list[str]) -> None:
-        for item in items:
-            self.add(item)  # an inside detail the child must know about
+    def add_all(self, cars: list[str]) -> None:
+        for car in cars:
+            self.add(car)  # an inside detail the child must know about
 
 
-class CountingBasket(Basket):
-    """Broken: counts each item of add_all twice."""
+class CountingGarage(Garage):
+    """Broken: counts each car of add_all twice."""
 
     def __init__(self) -> None:
         super().__init__()
         self.count = 0
 
-    def add(self, item: str) -> None:
+    def add(self, car: str) -> None:
         self.count += 1
-        super().add(item)
+        super().add(car)
 
-    def add_all(self, items: list[str]) -> None:
-        self.count += len(items)
-        super().add_all(items)
+    def add_all(self, cars: list[str]) -> None:
+        self.count += len(cars)
+        super().add_all(cars)
 
 
 class SafeCounter:
-    """Composition: does not depend on how Basket works inside."""
+    """Composition: does not depend on how Garage works inside."""
 
-    def __init__(self, basket: Basket) -> None:
-        self._basket = basket
+    def __init__(self, garage: Garage) -> None:
+        self._garage = garage
         self.count = 0
 
-    def add_all(self, items: list[str]) -> None:
-        self.count += len(items)
-        self._basket.add_all(items)
+    def add_all(self, cars: list[str]) -> None:
+        self.count += len(cars)
+        self._garage.add_all(cars)
 
 
 def demo_fragile_base() -> None:
-    broken, safe = CountingBasket(), SafeCounter(Basket())
-    broken.add_all(["Dosa", "Idli"])
-    safe.add_all(["Dosa", "Idli"])
+    broken, safe = CountingGarage(), SafeCounter(Garage())
+    broken.add_all(["Corolla", "Defender"])
+    safe.add_all(["Corolla", "Defender"])
     print(broken.count, safe.count)  # 4 2
 
 
@@ -345,8 +345,8 @@ KEY POINTS
 
 SYNTAX TO REMEMBER
     FullStep.__mro__
-    class RatedPartner(Mixin, Parent): ...
-    class Cycle(Vehicle, kind="cycle"): ...
+    class RatedCar(Mixin, Parent): ...
+    class Hatchback(BodyType, kind="hatchback"): ...
 """
 
 

@@ -1,14 +1,14 @@
 import pytest
 from inheritance_advanced import (
-    Basket, CountingBasket, Cycle, Drone, FullStep, Human, Log, NightBikeRider, Payment,
-    RatedPartner, RegistryMeta, SafeCounter, Step, Vehicle, deliver_all,
+    BatteryCar, BodyType, CountingGarage, FuelCar, FullStep, Garage, Hatchback, Log, LuxurySuv,
+    RatedCar, Report, RegistryMeta, SafeCounter, Step, drive_all,
 )
 
 
 def test_each_level_extends_the_one_above() -> None:
-    rider = NightBikeRider("Asha", "MH12")
-    assert (rider.name, rider.licence) == ("Asha", "MH12")
-    assert rider.pay(10) == 1000
+    car = LuxurySuv("Defender", 7)
+    assert (car.model, car.seats) == ("Defender", 7)
+    assert car.rent(10) == 30000
 
 
 def test_diamond_runs_each_class_once() -> None:
@@ -22,30 +22,30 @@ def test_inconsistent_order_is_rejected() -> None:
 
 
 def test_mixins_add_abilities() -> None:
-    partner = RatedPartner("Ravi")
-    partner.rate(5)
-    assert partner.to_dict() == {"name": "Ravi", "ratings": [5]}
+    car = RatedCar("Corolla")
+    car.rate(5)
+    assert car.to_dict() == {"model": "Corolla", "ratings": [5]}
 
 
 def test_registry() -> None:
-    assert isinstance(Vehicle.create("cycle"), Cycle)
+    assert isinstance(BodyType.create("hatchback"), Hatchback)
     with pytest.raises(ValueError, match="Unknown"):
-        Vehicle.create("rocket")
+        BodyType.create("rocket")
     with pytest.raises(ValueError, match="already"):
-        type("OtherCycle", (Vehicle,), {}, kind="cycle")
+        type("OtherHatchback", (BodyType,), {}, kind="hatchback")
 
 
 def test_metaclass_registers_only_children() -> None:
-    assert type(Payment) is RegistryMeta
-    assert RegistryMeta.names == ["UpiPayment"]
+    assert type(Report) is RegistryMeta
+    assert RegistryMeta.names == ["FuelReport"]
 
 
-def test_every_deliverer_can_deliver() -> None:
-    assert deliver_all([Human(), Drone()]) == ["Delivered", "Delivered"]
+def test_every_car_can_drive() -> None:
+    assert drive_all([FuelCar(), BatteryCar()]) == ["Driving", "Driving"]
 
 
 def test_fragile_base_and_composition_fix() -> None:
-    broken, safe = CountingBasket(), SafeCounter(Basket())
-    broken.add_all(["Dosa", "Idli"])
-    safe.add_all(["Dosa", "Idli"])
+    broken, safe = CountingGarage(), SafeCounter(Garage())
+    broken.add_all(["Corolla", "Defender"])
+    safe.add_all(["Corolla", "Defender"])
     assert (broken.count, safe.count) == (4, 2)

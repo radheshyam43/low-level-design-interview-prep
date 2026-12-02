@@ -3,16 +3,15 @@ from enum import Enum
 from typing import Protocol
 
 
-class OrderStatus(Enum):
-    PLACED = "placed"
-    PREPARING = "preparing"
-    DELIVERED = "delivered"
+class CarStatus(Enum):
+    AVAILABLE = "available"
+    RENTED = "rented"
+    IN_SERVICE = "in service"
 
 
 @dataclass(frozen=True)
-class Item:
-    name: str
-    price: int
+class Plate:
+    number: str
 
 
 class Notifier(Protocol):
@@ -20,14 +19,15 @@ class Notifier(Protocol):
 
 
 @dataclass
-class Order:
-    customer: str
-    items: list[Item] = field(default_factory=list)
-    status: OrderStatus = OrderStatus.PLACED
+class RentalCar:
+    model: str
+    plate: Plate
+    trips: list[int] = field(default_factory=list)
+    status: CarStatus = CarStatus.AVAILABLE
 
-    def move_to(self, status: OrderStatus, notifier: Notifier) -> None:
+    def move_to(self, status: CarStatus, notifier: Notifier) -> None:
         self.status = status
-        notifier.send(f"{self.customer}, your order is {status.value}")
+        notifier.send(f"{self.model} {self.plate.number} is now {status.value}")
 
 
 class PrintNotifier:  # no inheritance needed: it has send()
@@ -36,7 +36,7 @@ class PrintNotifier:  # no inheritance needed: it has send()
 
 
 if __name__ == "__main__":
-    print(Item("Dosa", 80) == Item("Dosa", 80))
-    order = Order("Asha", [Item("Dosa", 80)])
-    order.move_to(OrderStatus.DELIVERED, PrintNotifier())
-    print(order)
+    print(Plate("KA01AB1234") == Plate("KA01AB1234"))
+    car = RentalCar("Corolla", Plate("KA01AB1234"), [120])
+    car.move_to(CarStatus.RENTED, PrintNotifier())
+    print(car)

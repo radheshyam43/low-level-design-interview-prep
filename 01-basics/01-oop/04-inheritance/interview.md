@@ -2,45 +2,46 @@
 
 Try each task in `code/` before opening the answer.
 
-## 1. Add an `ElectricRider` that takes 2 minutes per km and has a battery level.
+## 1. Add a `HybridCar`: petrol range plus a small battery that adds a fixed number of km.
 
 <details><summary>Expected approach</summary>
 
 ```python
-class ElectricRider(DeliveryPartner):
-    def __init__(self, name: str, battery: int) -> None:
-        super().__init__(name)
-        self.battery = battery
+class HybridCar(Car):
+    def __init__(self, brand: str, model: str, battery_km: int) -> None:
+        super().__init__(brand, model)
+        self.battery_km = battery_km
 
-    def delivery_time(self, km: int) -> int:
-        return km * 2
+    def range_km(self, percent_full: int) -> int:
+        return super().range_km(percent_full) + self.battery_km
 ```
 
 </details>
 <details><summary>Follow-up questions</summary>
 
-- **What if you forget `super().__init__(name)`?** `self.name` is never set, so `login` raises `AttributeError`.
-- **Why not call `super().delivery_time` here?** The new time is not based on the parent's.
+- **What if you forget `super().__init__(brand, model)`?** `self.brand` is never set, so `describe` raises `AttributeError`.
+- **Why call `super().range_km` here, but not in `ElectricCar`?** A hybrid builds on the petrol range. An electric car's range has nothing to do with it.
 
 </details>
 
-## 2. A rider switches from a cycle to a bike mid-shift. Redesign it.
+## 2. A rental car gets an engine swap: petrol to electric. Redesign it.
 
 <details><summary>Expected approach</summary>
 
-An object should not have to change its class. Give the rider a vehicle:
+An object should not have to change its class, and creating a new car would lose its km and history. Give the car an engine:
 
 ```python
-class DeliveryPartner:
-    def __init__(self, name: str, vehicle: Vehicle) -> None:
-        self.name = name
-        self.vehicle = vehicle
+class Car:
+    def __init__(self, brand: str, model: str, engine: Engine) -> None:
+        self.brand = brand
+        self.model = model
+        self.engine = engine
 
-    def delivery_time(self, km: int) -> int:
-        return km * self.vehicle.minutes_per_km
+    def range_km(self, percent_full: int) -> int:
+        return percent_full * self.engine.km_per_percent
 ```
 
-Switching is now `rider.vehicle = bike`. This is composition.
+Swapping is now `car.engine = electric_motor`. This is composition.
 
 </details>
 <details><summary>Follow-up questions</summary>
@@ -50,11 +51,11 @@ Switching is now `rider.vehicle = bike`. This is composition.
 
 </details>
 
-## 3. A `DroneRider` cannot log in with a phone, so someone raises an error in `login`. What is wrong?
+## 3. `Car` has `refuel(litres)`. An electric car cannot refuel, so someone raises an error in `ElectricCar.refuel`. What is wrong?
 
 <details><summary>Expected approach</summary>
 
-It breaks Liskov substitution. Code that works with any `DeliveryPartner` would now fail for a drone. Move `login` to a class that only human partners inherit, such as `HumanPartner`, and keep `delivery_time` in the shared parent.
+It breaks Liskov substitution. Code that works with any `Car` would now fail for an electric car. Move `refuel` to a class that only fuel cars inherit, such as `FuelCar`, and keep `drive` in the shared parent.
 
 </details>
 <details><summary>Follow-up questions</summary>

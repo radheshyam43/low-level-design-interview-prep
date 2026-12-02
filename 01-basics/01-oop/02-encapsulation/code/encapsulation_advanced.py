@@ -12,7 +12,7 @@ Key concepts:
 3. Descriptors      - write a rule once, reuse it on many fields
 4. Read-only views  - show data without giving it away
 5. Thread safety    - keep the rules true when many threads run
-6. Two objects      - move money between wallets without a deadlock
+6. Two objects      - move money between fuel cards without a deadlock
 
 How to run:
     python encapsulation_advanced.py
@@ -39,33 +39,33 @@ its parent's attribute by accident.
 """
 
 
-class Coupon:
+class KeyFob:
     """Parent class with a mangled attribute."""
 
     def __init__(self) -> None:
-        self.__code = "SAVE50"  # stored as _Coupon__code
+        self.__code = "KEY-1234"  # stored as _KeyFob__code
 
     def parent_code(self) -> str:
-        return self.__code  # always reads _Coupon__code
+        return self.__code  # always reads _KeyFob__code
 
 
-class GiftCoupon(Coupon):
+class SmartKeyFob(KeyFob):
     """The child uses the same name, but the two do not clash."""
 
     def __init__(self) -> None:
         super().__init__()
-        self.__code = "GIFT"  # stored as _GiftCoupon__code
+        self.__code = "SMART-99"  # stored as _SmartKeyFob__code
 
 
 def demo_access_levels() -> None:
-    coupon = GiftCoupon()
-    print(vars(coupon))  # both values exist, under different names
-    print(coupon.parent_code())  # SAVE50: the parent's value is safe
+    fob = SmartKeyFob()
+    print(vars(fob))  # both values exist, under different names
+    print(fob.parent_code())  # KEY-1234: the parent's value is safe
     try:
-        coupon.__code  # no attribute has this exact name
+        fob.__code  # no attribute has this exact name
     except AttributeError as error:
         print(f"AttributeError: {error}")
-    print(coupon._Coupon__code)  # it can still be reached, so it is not private
+    print(fob._KeyFob__code)  # it can still be reached, so it is not private
 
 
 # =============================================================================
@@ -82,37 +82,37 @@ stop matching. Calculate it instead.
 """
 
 
-class Bill:
-    """subtotal is checked. tax and total are calculated, never stored."""
+class RentalBill:
+    """rent is checked. tax and total are calculated, never stored."""
 
     TAX_PERCENT = 5
 
-    def __init__(self, subtotal: int) -> None:
-        self.subtotal = subtotal  # goes through the setter, so it is checked too
+    def __init__(self, rent: int) -> None:
+        self.rent = rent  # goes through the setter, so it is checked too
 
     @property
-    def subtotal(self) -> int:
-        return self._subtotal
+    def rent(self) -> int:
+        return self._rent
 
-    @subtotal.setter
-    def subtotal(self, value: int) -> None:
+    @rent.setter
+    def rent(self, value: int) -> None:
         if value < 0:
-            raise ValueError("subtotal cannot be negative")
-        self._subtotal = value
+            raise ValueError("rent cannot be negative")
+        self._rent = value
 
     @property
     def tax(self) -> int:
-        return self._subtotal * self.TAX_PERCENT // 100
+        return self._rent * self.TAX_PERCENT // 100
 
     @property
     def total(self) -> int:
-        return self._subtotal + self.tax
+        return self._rent + self.tax
 
 
 def demo_properties() -> None:
-    bill = Bill(200)
+    bill = RentalBill(200)
     print(bill.total)  # 210
-    bill.subtotal = 400
+    bill.rent = 400
     print(bill.total)  # 420: it can never be out of date
     try:
         bill.total = 1  # no setter, so this fails
@@ -144,11 +144,11 @@ class Positive:
     """A field that accepts only values above zero."""
 
     def __set_name__(self, owner: type, name: str) -> None:
-        self._name = "_" + name  # price is stored in obj._price
+        self._name = "_" + name  # seats is stored in obj._seats
 
     def __get__(self, obj: object, owner: type | None = None):
         if obj is None:
-            return self  # read from the class (Dish.price), not from an object
+            return self  # read from the class (CarSpec.seats), not from an object
         return getattr(obj, self._name)
 
     def __set__(self, obj: object, value: int) -> None:
@@ -157,15 +157,15 @@ class Positive:
         setattr(obj, self._name, value)
 
 
-class Dish:
+class CarSpec:
     """Two fields, one shared rule."""
 
-    price = Positive()
-    servings = Positive()
+    seats = Positive()
+    tank_litres = Positive()
 
-    def __init__(self, price: int, servings: int) -> None:
-        self.price = price
-        self.servings = servings
+    def __init__(self, seats: int, tank_litres: int) -> None:
+        self.seats = seats
+        self.tank_litres = tank_litres
 
 
 class SimpleProperty:
@@ -183,34 +183,36 @@ class SimpleProperty:
         raise AttributeError("read-only")
 
 
-class SimpleBill:
-    def __init__(self, subtotal: int) -> None:
-        self._subtotal = subtotal
+class SimpleRentalBill:
+    def __init__(self, rent: int) -> None:
+        self._rent = rent
 
     @SimpleProperty
     def total(self) -> int:
-        return self._subtotal + 5
+        return self._rent + 5
 
 
 def demo_descriptors() -> None:
-    bill = SimpleBill(200)
+    bill = SimpleRentalBill(200)
     print(bill.total)  # 205: our __get__ called the method
     try:
         bill.total = 1
     except AttributeError as error:
         print(f"AttributeError: {error}")
-    dish = Dish(price=80, servings=1)
-    print(dish.price, dish.servings)
+    spec = CarSpec(seats=5, tank_litres=40)
+    print(spec.seats, spec.tank_litres)
     try:
-        dish.servings = 0
+        spec.tank_litres = 0
     except ValueError as error:
         print(f"ValueError: {error}")
 
 
 # =============================================================================
-# 4, 5 and 6. A COMPLETE WALLET
+# 4, 5 and 6. A COMPLETE FUEL CARD
 # =============================================================================
 """
+The rental company gives each driver a prepaid fuel card, paid at the pump.
+
 4. READ-ONLY VIEW
    Returning self._history would give callers our real list, and they could
    clear it. We return a copy as a tuple.
@@ -227,19 +229,19 @@ def demo_descriptors() -> None:
 """
 
 
-class Wallet:
-    """A thread-safe wallet with a daily spending limit."""
+class FuelCard:
+    """A thread-safe prepaid fuel card with a daily spending limit."""
 
     daily_limit = Positive()  # reuses the descriptor from section 3
-    _ids = count(1)  # shared by all wallets: 1, 2, 3, ...
+    _ids = count(1)  # shared by all cards: 1, 2, 3, ...
 
     def __init__(self, daily_limit: int = 1000) -> None:
-        self._id = next(Wallet._ids)
+        self._id = next(FuelCard._ids)
         self.daily_limit = daily_limit
         self._balance = 0
         self._spent_today = 0  # resetting it each day is left as an exercise
         self._history: list[int] = []
-        self._lock = threading.Lock()  # one lock per wallet
+        self._lock = threading.Lock()  # one lock per card
 
     @property
     def id(self) -> int:
@@ -257,7 +259,7 @@ class Wallet:
         with self._lock:
             return tuple(self._history)
 
-    def add_money(self, amount: int) -> None:
+    def top_up(self, amount: int) -> None:
         with self._lock:
             self._deposit(amount)
 
@@ -266,12 +268,12 @@ class Wallet:
         with self._lock:
             self._withdraw(amount)
 
-    def transfer_to(self, other: "Wallet", amount: int) -> None:
-        """Move money to another wallet, or change nothing at all."""
+    def transfer_to(self, other: "FuelCard", amount: int) -> None:
+        """Move money to another card, or change nothing at all."""
         if other is self:
-            raise ValueError("Cannot transfer to the same wallet")  # would lock twice
+            raise ValueError("Cannot transfer to the same card")  # would lock twice
 
-        first, second = sorted((self, other), key=lambda wallet: wallet.id)
+        first, second = sorted((self, other), key=lambda card: card.id)
         with first._lock, second._lock:  # same order, whichever way money moves
             self._withdraw(amount)  # every check happens here, before any change
             other._deposit(amount)
@@ -300,22 +302,22 @@ class Wallet:
 
 
 def demo_read_only_view() -> None:
-    wallet = Wallet()
-    wallet.add_money(500)
-    print(wallet.history)
+    card = FuelCard()
+    card.top_up(500)
+    print(card.history)
     try:
-        wallet.history.append(999)  # a tuple has no append
+        card.history.append(999)  # a tuple has no append
     except AttributeError as error:
         print(f"AttributeError: {error}")
 
 
 def demo_thread_safety() -> None:
-    wallet = Wallet(daily_limit=5000)
-    wallet.add_money(1000)
+    card = FuelCard(daily_limit=5000)
+    card.top_up(1000)
 
     def spend() -> None:
         try:
-            wallet.pay(100)
+            card.pay(100)
         except ValueError:
             pass  # not enough balance: expected for most threads
 
@@ -324,12 +326,12 @@ def demo_thread_safety() -> None:
         thread.start()
     for thread in threads:
         thread.join()
-    print(wallet.balance)  # 0: exactly 10 payments passed, never a negative balance
+    print(card.balance)  # 0: exactly 10 payments passed, never a negative balance
 
 
 def demo_transfer() -> None:
-    asha, ravi = Wallet(daily_limit=300), Wallet()
-    asha.add_money(500)
+    asha, ravi = FuelCard(daily_limit=300), FuelCard()
+    asha.top_up(500)
     asha.transfer_to(ravi, 200)
     print(asha.balance, ravi.balance)
     try:

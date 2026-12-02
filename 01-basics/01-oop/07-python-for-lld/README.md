@@ -2,57 +2,57 @@
 
 **Video:** coming soon
 
-**Story:** a kitchen moves faster with the right tools. Python has three that keep designs short and safe: `dataclass`, `Enum` and `Protocol`.
+**Story:** a mechanic works faster with the right tools. Python has three that keep designs short and safe: `dataclass`, `Enum` and `Protocol`.
 
 ```mermaid
 classDiagram
-    class Order {
-        +customer
-        +items
+    class RentalCar {
+        +model
+        +plate
+        +trips
         +status
         +move_to(status, notifier)
     }
-    class OrderStatus {
+    class CarStatus {
         <<enumeration>>
-        PLACED
-        PREPARING
-        DELIVERED
+        AVAILABLE
+        RENTED
+        IN_SERVICE
     }
     class Notifier {
         <<protocol>>
         +send(message)
     }
-    Order *-- Item
-    Order --> OrderStatus
-    Order ..> Notifier
+    RentalCar *-- Plate
+    RentalCar --> CarStatus
+    RentalCar ..> Notifier
     Notifier <|.. PrintNotifier
 ```
 
 ## The problem
 
-In [before_python_for_lld.py](code/before_python_for_lld.py), two equal items do not compare as equal, and the status `"deliverd"` is accepted without any error.
+In [before_python_for_lld.py](code/before_python_for_lld.py), two equal number plates do not compare as equal, and the status `"rentd"` is accepted without any error.
 
 ## The idea and code
 
 ```python
-class OrderStatus(Enum):
-    PLACED = "placed"
-    DELIVERED = "delivered"
+class CarStatus(Enum):
+    AVAILABLE = "available"
+    RENTED = "rented"
 
 
 @dataclass(frozen=True)
-class Item:
-    name: str
-    price: int
+class Plate:
+    number: str
 
 
 class Notifier(Protocol):
     def send(self, message: str) -> None: ...
 ```
 
-- **`Enum`** gives a fixed set of names. A typo such as `OrderStatus.DELIVERD` fails at once.
+- **`Enum`** gives a fixed set of names. A typo such as `CarStatus.RENTD` fails at once.
 - **`@dataclass`** writes `__init__`, `__repr__` and `__eq__` for you. `frozen=True` stops fields being reassigned.
-- **`field(default_factory=list)`** gives each object its own list.
+- **`field(default_factory=list)`** gives each car its own `trips` list.
 - **`Protocol`** describes what an object must be able to do, with no inheritance needed.
 - Type hints are not checked when the code runs. A tool such as mypy checks them.
 
@@ -75,7 +75,7 @@ A class with many rules and little data is clearer as a normal class. A dataclas
 
 - Using a plain string for a fixed set of states.
 - Thinking `frozen=True` also freezes a list inside the object.
-- Writing `items: list = []` in a dataclass, which raises `ValueError`.
+- Writing `trips: list = []` in a dataclass, which raises `ValueError`.
 
 ## Summary
 
