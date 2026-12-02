@@ -4,10 +4,12 @@ Try each task in `code/` before opening the answer.
 
 ## 1. Add a `HybridCar`: petrol range plus a small battery that adds a fixed number of km.
 
+Hint: a hybrid is a kind of petrol car here, so it can be a child of `PetrolCar`.
+
 <details><summary>Expected approach</summary>
 
 ```python
-class HybridCar(Car):
+class HybridCar(PetrolCar):
     def __init__(self, brand: str, model: str, battery_km: int) -> None:
         super().__init__(brand, model)
         self.battery_km = battery_km

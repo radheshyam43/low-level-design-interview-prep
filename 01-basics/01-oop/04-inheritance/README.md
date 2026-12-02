@@ -2,18 +2,19 @@
 
 **Video:** coming soon
 
-**Story:** the rental company has petrol cars and electric cars. Both have a brand and a model, and both describe themselves the same way. Only their range differs.
+**Story:** the rental company has petrol cars and electric cars. Both have a brand and a model, and both describe themselves the same way. Only their range differs: one comes from a tank, the other from a battery.
 
 ```mermaid
 classDiagram
     class Car {
+        <<abstract>>
         +brand
         +model
         +describe()
-        +range_km(percent_full)
+        +range_km(percent_full)*
     }
     class PetrolCar {
-        inherits everything
+        +range_km(percent_full)
     }
     Car <|-- PetrolCar
     Car <|-- ElectricCar
@@ -38,9 +39,10 @@ class ElectricCar(Car):
         return percent_full * 4
 ```
 
-- The common code moves to the parent, `Car`.
-- `PetrolCar` changes nothing and inherits everything.
-- `ElectricCar` **overrides** two methods. In `describe`, `super()` calls the parent's version first and adds to it. In `range_km`, it replaces the parent's version completely. The input means the same for every car (how full, in percent), so callers never need to know the car type.
+- The common code moves to the parent, `Car`: the brand, the model and `describe`.
+- `Car` holds only what every car shares. The range is different for each kind, so `range_km` is abstract, as in [Abstraction](../03-abstraction/README.md): `Car` cannot be created on its own, and a new `DieselCar` cannot silently get the petrol range.
+- `PetrolCar` reuses `__init__` and `describe`, and writes its own `range_km`.
+- `ElectricCar` **overrides** two methods. In `describe`, `super()` calls the parent's version first and adds to it. In `range_km`, it writes its own version. The input means the same for every car (how full, in percent; the code assumes 0 to 100), so callers never need to know the car type.
 
 **Use it only for "is a".** An electric car *is a* car. A car *has an* engine, so that is composition.
 
@@ -62,6 +64,7 @@ Do not inherit only to reuse code. If "is a" sounds wrong, use composition.
 ## Common mistakes
 
 - Making a child class per brand, such as `Toyota(Car)` and `LandRover(Car)`, when only the data differs. Brand is an attribute. Add a child class only when the behaviour differs.
+- Putting one kind's behaviour in the parent as a default, such as the petrol range in `Car`. Every new kind then gets it silently, even when it is wrong.
 - Saying a car *is an* engine.
 - Overriding `__init__` without calling `super().__init__()`.
 - Building deep family trees that are hard to follow.
@@ -69,7 +72,7 @@ Do not inherit only to reuse code. If "is a" sounds wrong, use composition.
 ## Summary
 
 1. Common code goes in the parent.
-2. Children reuse it, and override only what differs.
+2. Children reuse it, and override only what differs. Behaviour that differs for every kind is abstract in the parent.
 3. Use it only for "is a".
 
 ## Go deeper

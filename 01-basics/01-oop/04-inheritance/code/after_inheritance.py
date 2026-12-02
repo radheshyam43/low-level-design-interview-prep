@@ -1,4 +1,7 @@
-class Car:
+from abc import ABC, abstractmethod
+
+
+class Car(ABC):
     def __init__(self, brand: str, model: str) -> None:
         self.brand = brand
         self.model = model
@@ -6,13 +9,14 @@ class Car:
     def describe(self) -> str:
         return f"{self.brand} {self.model} is ready to rent"
 
+    @abstractmethod
     def range_km(self, percent_full: int) -> int:
-        """percent_full: how full the tank or battery is, 0 to 100, for every car."""
-        return percent_full * 6  # a full tank goes 600 km
+        """percent_full: how full the tank or battery is (we assume 0 to 100)."""
 
 
 class PetrolCar(Car):
-    pass
+    def range_km(self, percent_full: int) -> int:
+        return percent_full * 6  # a full tank goes 600 km
 
 
 class ElectricCar(Car):
