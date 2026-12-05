@@ -7,7 +7,12 @@
 ```mermaid
 classDiagram
     class Car {
+        <<abstract>>
         +model
+        +rent_cost(days)*
+        +label()*
+    }
+    class Hatchback {
         +rent_cost(days)
         +label()
     }
@@ -19,6 +24,7 @@ classDiagram
         +rent_cost(days)
         +label()
     }
+    Car <|-- Hatchback
     Car <|-- Suv
     Car <|-- ElectricCar
 ```
@@ -37,6 +43,7 @@ def cheapest(cars: list[Car], days: int) -> Car:
 ```
 
 - Polymorphism means **one call, many behaviours**: `car.rent_cost(days)` runs the method of the actual object.
+- `Car` is abstract: it only promises `rent_cost` and `label`, and every kind of car writes its own. No kind's price hides in the parent as a default.
 - `cheapest` never asks which kind of car it has. For 2 days the Swift wins; for 10 days the electric car does, because its charging fee is paid once.
 - A new kind of car is a new class. `cheapest` stays the same.
 - Python does not need a common parent for this. Any object with the right method works, which is called **duck typing**.

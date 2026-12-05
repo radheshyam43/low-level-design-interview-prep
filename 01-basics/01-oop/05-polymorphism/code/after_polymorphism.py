@@ -1,7 +1,20 @@
-class Car:
+from abc import ABC, abstractmethod
+
+
+class Car(ABC):
     def __init__(self, model: str) -> None:
         self.model = model
 
+    @abstractmethod
+    def rent_cost(self, days: int) -> int:
+        """The total rent for this many days."""
+
+    @abstractmethod
+    def label(self) -> str:
+        """A short price line to show the customer."""
+
+
+class Hatchback(Car):
     def rent_cost(self, days: int) -> int:
         return days * 1000
 
@@ -32,7 +45,7 @@ def cheapest(cars: list[Car], days: int) -> Car:
 
 
 if __name__ == "__main__":
-    cars = [Car("Swift"), Suv("Defender"), ElectricCar("Nexon EV")]
+    cars = [Hatchback("Swift"), Suv("Defender"), ElectricCar("Nexon EV")]
     for days in [2, 10]:
         car = cheapest(cars, days)
         print(days, "days:", car.label(), "->", car.rent_cost(days))
