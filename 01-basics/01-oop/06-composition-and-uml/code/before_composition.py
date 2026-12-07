@@ -17,5 +17,6 @@ class ElectricCar(Car):
 if __name__ == "__main__":
     corolla = PetrolCar("Corolla")
     corolla.km = 45_000
-    corolla = ElectricCar("Corolla")  # converting to electric means a new object
+    # converting to electric means a new object
+    corolla = ElectricCar("Corolla")
     print(corolla.km)  # its 45,000 km are lost

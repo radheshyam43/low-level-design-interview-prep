@@ -1,10 +1,8 @@
-from dataclasses import dataclass
-
-
-@dataclass(frozen=True)
 class Engine:
-    kind: str
-    km_per_percent: int  # km for each percent of a full tank or battery
+    def __init__(self, kind: str, km_per_percent: int) -> None:
+        self.kind = kind
+        # km for each percent of a full tank or battery
+        self.km_per_percent = km_per_percent
 
 
 class Car:

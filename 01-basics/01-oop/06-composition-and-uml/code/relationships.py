@@ -34,4 +34,6 @@ class Garage:
 
 if __name__ == "__main__":
     car = Car("Corolla", Customer("Asha"))
-    print(car.owner.name, car.service_report(ServiceCenter()))
+    print("Owner:", car.owner.name)
+    for line in car.service_report(ServiceCenter()):
+        print(line)
