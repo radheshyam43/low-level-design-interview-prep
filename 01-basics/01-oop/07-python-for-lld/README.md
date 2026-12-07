@@ -23,7 +23,7 @@ classDiagram
         <<protocol>>
         +send(message)
     }
-    RentalCar *-- Plate
+    RentalCar o-- Plate
     RentalCar --> CarStatus
     RentalCar ..> Notifier
     Notifier <|.. PrintNotifier

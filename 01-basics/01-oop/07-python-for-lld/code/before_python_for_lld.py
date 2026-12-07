@@ -10,7 +10,8 @@ class RentalCar:
 
 
 if __name__ == "__main__":
-    print(Plate("KA01AB1234") == Plate("KA01AB1234"))  # same values, still not equal
+    # same values, still not equal
+    print(Plate("KA01AB1234") == Plate("KA01AB1234"))
     car = RentalCar("Corolla")
     car.status = "rentd"  # typo: nobody notices
     print(car.status == "rented")

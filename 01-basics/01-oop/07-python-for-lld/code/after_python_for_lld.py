@@ -22,6 +22,7 @@ class Notifier(Protocol):
 class RentalCar:
     model: str
     plate: Plate
+    # km of each trip
     trips: list[int] = field(default_factory=list)
     status: CarStatus = CarStatus.AVAILABLE
 
