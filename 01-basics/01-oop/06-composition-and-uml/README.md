@@ -1,6 +1,6 @@
 # Composition and UML
 
-**Video:** coming soon
+**Video:** [Composition and UML in Python](https://youtu.be/X_52sqV2W-4) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** the rental company converts its old petrol Corolla to electric. It is still the same car, with the same 45,000 km on it. Only its engine changed.
 
