@@ -1,6 +1,6 @@
 # Class and Object
 
-**Video:** coming soon
+**Video:** [Class and Object in Python](https://youtu.be/ZkvhnQMQzeI) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** a car rental company has many cars. Every car follows the same design: a brand, a model and a km reading. But each real car is different: Asha's Toyota Corolla has driven 150 km, Ravi's Land Rover Defender only 40. The design is the **class**. Each real car is an **object**.
 

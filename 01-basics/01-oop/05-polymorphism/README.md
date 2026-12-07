@@ -1,6 +1,6 @@
 # Polymorphism
 
-**Video:** coming soon
+**Video:** [Polymorphism in Python](https://youtu.be/pPV3Z1trOiQ) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** a customer wants the cheapest car for their trip. The app asks every car the same question: "how much for this many days?" Each kind of car works out its own answer.
 

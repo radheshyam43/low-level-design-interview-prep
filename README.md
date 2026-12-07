@@ -2,7 +2,7 @@
 
 Learn low level design through short videos, everyday stories and Python code you can run. Each topic has notes, before/after code, tests and interview questions with answers.
 
-**Videos:** coming soon.
+**Videos:** [Watch the OOP playlist on Bits & Vectors](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU).
 
 ## Start here
 
@@ -31,11 +31,11 @@ Each basics module also gets a qa.md with 10 basic, 10 medium and 10 advanced qu
 
 | # | Topic | Video | Notes | Questions |
 |---|---|---|---|---|
-| 1 | Class and object | Soon | [Notes](01-basics/01-oop/01-class-and-object/README.md) | [Practice](01-basics/01-oop/01-class-and-object/interview.md) |
-| 2 | Encapsulation | Soon | [Notes](01-basics/01-oop/02-encapsulation/README.md) | [Practice](01-basics/01-oop/02-encapsulation/interview.md) |
-| 3 | Abstraction | Soon | [Notes](01-basics/01-oop/03-abstraction/README.md) | [Practice](01-basics/01-oop/03-abstraction/interview.md) |
-| 4 | Inheritance | Soon | [Notes](01-basics/01-oop/04-inheritance/README.md) | [Practice](01-basics/01-oop/04-inheritance/interview.md) |
-| 5 | Polymorphism | Soon | [Notes](01-basics/01-oop/05-polymorphism/README.md) | [Practice](01-basics/01-oop/05-polymorphism/interview.md) |
+| 1 | Class and object | [Watch](https://youtu.be/ZkvhnQMQzeI) | [Notes](01-basics/01-oop/01-class-and-object/README.md) | [Practice](01-basics/01-oop/01-class-and-object/interview.md) |
+| 2 | Encapsulation | [Watch](https://youtu.be/nwxQtgUPL_Q) | [Notes](01-basics/01-oop/02-encapsulation/README.md) | [Practice](01-basics/01-oop/02-encapsulation/interview.md) |
+| 3 | Abstraction | [Watch](https://youtu.be/Me70nB7QUnI) | [Notes](01-basics/01-oop/03-abstraction/README.md) | [Practice](01-basics/01-oop/03-abstraction/interview.md) |
+| 4 | Inheritance | [Watch](https://youtu.be/1GWh55IP0wU) | [Notes](01-basics/01-oop/04-inheritance/README.md) | [Practice](01-basics/01-oop/04-inheritance/interview.md) |
+| 5 | Polymorphism | [Watch](https://youtu.be/pPV3Z1trOiQ) | [Notes](01-basics/01-oop/05-polymorphism/README.md) | [Practice](01-basics/01-oop/05-polymorphism/interview.md) |
 | 6 | Composition and UML | Soon | [Notes](01-basics/01-oop/06-composition-and-uml/README.md) | [Practice](01-basics/01-oop/06-composition-and-uml/interview.md) |
 | 7 | Python for LLD | Soon | [Notes](01-basics/01-oop/07-python-for-lld/README.md) | [Practice](01-basics/01-oop/07-python-for-lld/interview.md) |
 

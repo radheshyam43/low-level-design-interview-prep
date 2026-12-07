@@ -1,6 +1,6 @@
 # Abstraction
 
-**Video:** coming soon
+**Video:** [Abstraction in Python](https://youtu.be/Me70nB7QUnI) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** you press the **Start** button. You do not need to know if a petrol engine or an electric motor is inside, or how it checks fuel or battery. You only need to know that it can start.
 

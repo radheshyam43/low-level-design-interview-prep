@@ -1,6 +1,6 @@
 # Inheritance
 
-**Video:** coming soon
+**Video:** [Inheritance in Python](https://youtu.be/1GWh55IP0wU) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** the rental company has petrol cars and electric cars. Both have a brand and a model, and both describe themselves the same way. Only their range differs: one comes from a tank, the other from a battery.
 

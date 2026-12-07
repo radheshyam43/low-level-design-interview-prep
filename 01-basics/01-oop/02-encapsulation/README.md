@@ -1,6 +1,6 @@
 # Encapsulation
 
-**Video:** coming soon
+**Video:** [Encapsulation in Python](https://youtu.be/nwxQtgUPL_Q) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** a car has two meters. The trip meter can be reset by the driver at any time. The odometer must never go back, because rolling it back before selling a car is fraud. You cannot open the dashboard and type in a new number: the only way to change the odometer is to drive.
 
