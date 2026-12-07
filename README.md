@@ -37,7 +37,7 @@ Each basics module also gets a qa.md with 10 basic, 10 medium and 10 advanced qu
 | 4 | Inheritance | [Watch](https://youtu.be/1GWh55IP0wU) | [Notes](01-basics/01-oop/04-inheritance/README.md) | [Practice](01-basics/01-oop/04-inheritance/interview.md) |
 | 5 | Polymorphism | [Watch](https://youtu.be/pPV3Z1trOiQ) | [Notes](01-basics/01-oop/05-polymorphism/README.md) | [Practice](01-basics/01-oop/05-polymorphism/interview.md) |
 | 6 | Composition and UML | [Watch](https://youtu.be/X_52sqV2W-4) | [Notes](01-basics/01-oop/06-composition-and-uml/README.md) | [Practice](01-basics/01-oop/06-composition-and-uml/interview.md) |
-| 7 | Python for LLD | Soon | [Notes](01-basics/01-oop/07-python-for-lld/README.md) | [Practice](01-basics/01-oop/07-python-for-lld/interview.md) |
+| 7 | Python for LLD | [Watch](https://youtu.be/U8qOc5vPYs8) | [Notes](01-basics/01-oop/07-python-for-lld/README.md) | [Practice](01-basics/01-oop/07-python-for-lld/interview.md) |
 
 Test yourself on all seven: [questions and answers](01-basics/01-oop/qa.md).
 

@@ -1,6 +1,6 @@
 # Python for LLD
 
-**Video:** coming soon
+**Video:** [Python for LLD](https://youtu.be/U8qOc5vPYs8) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** a mechanic works faster with the right tools. Python has three that keep designs short and safe: `dataclass`, `Enum` and `Protocol`.
 
