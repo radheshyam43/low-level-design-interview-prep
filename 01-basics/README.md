@@ -3,9 +3,9 @@
 | # | Topic | Status |
 |---|---|---|
 | 1 | [Object-oriented programming](01-oop/README.md) | Done |
-| 2 | [SOLID principles](02-solid/README.md) | Planned |
-| 3 | [Design patterns](03-design-patterns/README.md) | Planned |
-| 4 | [Concurrency](04-concurrency/README.md) | Planned |
+| 2 | [SOLID principles](02-solid/README.md) | Done |
+| 3 | [Design patterns](03-design-patterns/README.md) | Done |
+| 4 | [Concurrency](04-concurrency/README.md) | Done |
 
 ## Setup
 

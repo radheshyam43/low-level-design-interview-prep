@@ -2,7 +2,7 @@
 
 Learn low level design through short videos, everyday stories and Python code you can run. Each topic has notes, before/after code, tests and interview questions with answers.
 
-**Videos:** [Watch the OOP playlist on Bits & Vectors](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU).
+**Videos:** the OOP videos are ready: [watch the playlist on Bits & Vectors](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU). Videos on SOLID, design patterns and concurrency come next; their notes and code are already here.
 
 ## Start here
 
@@ -41,13 +41,52 @@ Each basics module also gets a qa.md with 10 basic, 10 medium and 10 advanced qu
 
 Test yourself on all seven: [questions and answers](01-basics/01-oop/qa.md).
 
-### Coming next
+### SOLID principles
 
-| Section | Topics |
-|---|---|
-| [SOLID](01-basics/02-solid/README.md) | One short video per principle |
-| [Design patterns](01-basics/03-design-patterns/README.md) | Creational, structural, behavioral |
-| [Concurrency](01-basics/04-concurrency/README.md) | Race conditions, locks, producer-consumer |
+| # | Topic | Video | Notes | Questions |
+|---|---|---|---|---|
+| 1 | Single responsibility | Soon | [Notes](01-basics/02-solid/01-single-responsibility/README.md) | [Practice](01-basics/02-solid/01-single-responsibility/interview.md) |
+| 2 | Open/closed | Soon | [Notes](01-basics/02-solid/02-open-closed/README.md) | [Practice](01-basics/02-solid/02-open-closed/interview.md) |
+| 3 | Liskov substitution | Soon | [Notes](01-basics/02-solid/03-liskov-substitution/README.md) | [Practice](01-basics/02-solid/03-liskov-substitution/interview.md) |
+| 4 | Interface segregation | Soon | [Notes](01-basics/02-solid/04-interface-segregation/README.md) | [Practice](01-basics/02-solid/04-interface-segregation/interview.md) |
+| 5 | Dependency inversion | Soon | [Notes](01-basics/02-solid/05-dependency-inversion/README.md) | [Practice](01-basics/02-solid/05-dependency-inversion/interview.md) |
+
+Test yourself on all five: [questions and answers](01-basics/02-solid/qa.md).
+
+### Design patterns
+
+| # | Topic | Group | Video | Notes | Questions |
+|---|---|---|---|---|---|
+| 1 | Singleton | Creational | Soon | [Notes](01-basics/03-design-patterns/01-singleton/README.md) | [Practice](01-basics/03-design-patterns/01-singleton/interview.md) |
+| 2 | Factory | Creational | Soon | [Notes](01-basics/03-design-patterns/02-factory/README.md) | [Practice](01-basics/03-design-patterns/02-factory/interview.md) |
+| 3 | Abstract factory | Creational | Soon | [Notes](01-basics/03-design-patterns/03-abstract-factory/README.md) | [Practice](01-basics/03-design-patterns/03-abstract-factory/interview.md) |
+| 4 | Builder | Creational | Soon | [Notes](01-basics/03-design-patterns/04-builder/README.md) | [Practice](01-basics/03-design-patterns/04-builder/interview.md) |
+| 5 | Prototype | Creational | Soon | [Notes](01-basics/03-design-patterns/05-prototype/README.md) | [Practice](01-basics/03-design-patterns/05-prototype/interview.md) |
+| 6 | Adapter | Structural | Soon | [Notes](01-basics/03-design-patterns/06-adapter/README.md) | [Practice](01-basics/03-design-patterns/06-adapter/interview.md) |
+| 7 | Decorator | Structural | Soon | [Notes](01-basics/03-design-patterns/07-decorator/README.md) | [Practice](01-basics/03-design-patterns/07-decorator/interview.md) |
+| 8 | Facade | Structural | Soon | [Notes](01-basics/03-design-patterns/08-facade/README.md) | [Practice](01-basics/03-design-patterns/08-facade/interview.md) |
+| 9 | Proxy | Structural | Soon | [Notes](01-basics/03-design-patterns/09-proxy/README.md) | [Practice](01-basics/03-design-patterns/09-proxy/interview.md) |
+| 10 | Composite | Structural | Soon | [Notes](01-basics/03-design-patterns/10-composite/README.md) | [Practice](01-basics/03-design-patterns/10-composite/interview.md) |
+| 11 | Bridge | Structural | Soon | [Notes](01-basics/03-design-patterns/11-bridge/README.md) | [Practice](01-basics/03-design-patterns/11-bridge/interview.md) |
+| 12 | Strategy | Behavioral | Soon | [Notes](01-basics/03-design-patterns/12-strategy/README.md) | [Practice](01-basics/03-design-patterns/12-strategy/interview.md) |
+| 13 | Observer | Behavioral | Soon | [Notes](01-basics/03-design-patterns/13-observer/README.md) | [Practice](01-basics/03-design-patterns/13-observer/interview.md) |
+| 14 | State | Behavioral | Soon | [Notes](01-basics/03-design-patterns/14-state/README.md) | [Practice](01-basics/03-design-patterns/14-state/interview.md) |
+| 15 | Command | Behavioral | Soon | [Notes](01-basics/03-design-patterns/15-command/README.md) | [Practice](01-basics/03-design-patterns/15-command/interview.md) |
+| 16 | Chain of responsibility | Behavioral | Soon | [Notes](01-basics/03-design-patterns/16-chain-of-responsibility/README.md) | [Practice](01-basics/03-design-patterns/16-chain-of-responsibility/interview.md) |
+| 17 | Template method | Behavioral | Soon | [Notes](01-basics/03-design-patterns/17-template-method/README.md) | [Practice](01-basics/03-design-patterns/17-template-method/interview.md) |
+| 18 | Iterator | Behavioral | Soon | [Notes](01-basics/03-design-patterns/18-iterator/README.md) | [Practice](01-basics/03-design-patterns/18-iterator/interview.md) |
+
+Not sure which pattern fits? See [the overview](01-basics/03-design-patterns/README.md). Test yourself on all 18: [questions and answers](01-basics/03-design-patterns/qa.md).
+
+### Concurrency
+
+| # | Topic | Video | Notes | Questions |
+|---|---|---|---|---|
+| 1 | Race conditions and locks | Soon | [Notes](01-basics/04-concurrency/01-race-conditions-and-locks/README.md) | [Practice](01-basics/04-concurrency/01-race-conditions-and-locks/interview.md) |
+| 2 | Deadlocks and lock ordering | Soon | [Notes](01-basics/04-concurrency/02-deadlocks-and-lock-ordering/README.md) | [Practice](01-basics/04-concurrency/02-deadlocks-and-lock-ordering/interview.md) |
+| 3 | Producer-consumer and resource locking | Soon | [Notes](01-basics/04-concurrency/03-producer-consumer-and-resource-locking/README.md) | [Practice](01-basics/04-concurrency/03-producer-consumer-and-resource-locking/interview.md) |
+
+Test yourself on all three: [questions and answers](01-basics/04-concurrency/qa.md).
 
 ## Real-world designs
 
