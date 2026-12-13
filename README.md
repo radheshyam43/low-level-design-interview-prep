@@ -2,7 +2,7 @@
 
 Learn low level design through short videos, everyday stories and Python code you can run. Each topic has notes, before/after code, tests and interview questions with answers.
 
-**Videos:** the OOP videos are ready: [watch the playlist on Bits & Vectors](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU). Videos on SOLID, design patterns and concurrency come next; their notes and code are already here.
+**Videos:** the OOP videos and the first SOLID video are ready: [watch the playlist on Bits & Vectors](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU). The rest of SOLID, design patterns and concurrency come next; their notes and code are already here.
 
 ## Start here
 
@@ -45,7 +45,7 @@ Test yourself on all seven: [questions and answers](01-basics/01-oop/qa.md).
 
 | # | Topic | Video | Notes | Questions |
 |---|---|---|---|---|
-| 1 | Single responsibility | Soon | [Notes](01-basics/02-solid/01-single-responsibility/README.md) | [Practice](01-basics/02-solid/01-single-responsibility/interview.md) |
+| 1 | Single responsibility | [Watch](https://youtu.be/Ky2GS0LCuR8) | [Notes](01-basics/02-solid/01-single-responsibility/README.md) | [Practice](01-basics/02-solid/01-single-responsibility/interview.md) |
 | 2 | Open/closed | Soon | [Notes](01-basics/02-solid/02-open-closed/README.md) | [Practice](01-basics/02-solid/02-open-closed/interview.md) |
 | 3 | Liskov substitution | Soon | [Notes](01-basics/02-solid/03-liskov-substitution/README.md) | [Practice](01-basics/02-solid/03-liskov-substitution/interview.md) |
 | 4 | Interface segregation | Soon | [Notes](01-basics/02-solid/04-interface-segregation/README.md) | [Practice](01-basics/02-solid/04-interface-segregation/interview.md) |

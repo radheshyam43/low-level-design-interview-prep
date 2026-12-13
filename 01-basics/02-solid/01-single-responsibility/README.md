@@ -1,6 +1,6 @@
 # Single Responsibility
 
-**Video:** coming soon
+**Video:** [Single Responsibility in Python](https://youtu.be/Ky2GS0LCuR8) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** one person at Asha's rental counter sets the price, writes the bill and texts it to the customer. Asha asks for a new bill layout, and the customer, whose bill says 1100, is then charged 2200. The layout and the price should never have been in the same hands.
 
