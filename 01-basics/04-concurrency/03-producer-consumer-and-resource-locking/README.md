@@ -1,6 +1,6 @@
 # Producer-Consumer and Resource Locking
 
-**Video:** coming soon
+**Video:** [Producer-Consumer in Python](https://youtu.be/dX00O1qX4OQ) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** cars come back all day, and two workers wash them. The list of dirty cars is on a board. Both workers read the first line, "Corolla", and both wash the Corolla. Then each one crosses out a line. The Defender is crossed out too, but nobody washed it.
 

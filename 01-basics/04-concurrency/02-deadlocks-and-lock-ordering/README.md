@@ -1,6 +1,6 @@
 # Deadlocks and Lock Ordering
 
-**Video:** coming soon
+**Video:** [Deadlocks and Lock Ordering in Python](https://youtu.be/1BQlQoiroTs) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** Asha moves a car from Pune to Mumbai. At the same moment, Ravi moves one from Mumbai to Pune. Asha locks Pune and waits for Mumbai. Ravi locks Mumbai and waits for Pune. Neither will ever let go. There is no error, and the app simply stops.
 

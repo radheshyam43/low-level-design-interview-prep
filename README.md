@@ -2,7 +2,7 @@
 
 Learn low level design through short videos, everyday stories and Python code you can run. Each topic has notes, before/after code, tests and interview questions with answers.
 
-**Videos:** the OOP and SOLID videos are ready: [watch the playlist on Bits & Vectors](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU). Concurrency comes next, and then design patterns; their notes and code are already here.
+**Videos:** the OOP, SOLID and concurrency videos are ready: [watch the playlist on Bits & Vectors](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU). Design patterns come next; their notes and code are already here.
 
 ## Start here
 
@@ -57,9 +57,9 @@ Test yourself on all five: [questions and answers](01-basics/02-solid/qa.md).
 
 | # | Topic | Video | Notes | Questions |
 |---|---|---|---|---|
-| 1 | Race conditions and locks | Soon | [Notes](01-basics/04-concurrency/01-race-conditions-and-locks/README.md) | [Practice](01-basics/04-concurrency/01-race-conditions-and-locks/interview.md) |
-| 2 | Deadlocks and lock ordering | Soon | [Notes](01-basics/04-concurrency/02-deadlocks-and-lock-ordering/README.md) | [Practice](01-basics/04-concurrency/02-deadlocks-and-lock-ordering/interview.md) |
-| 3 | Producer-consumer and resource locking | Soon | [Notes](01-basics/04-concurrency/03-producer-consumer-and-resource-locking/README.md) | [Practice](01-basics/04-concurrency/03-producer-consumer-and-resource-locking/interview.md) |
+| 1 | Race conditions and locks | [Watch](https://youtu.be/D1yp6gmws5M) | [Notes](01-basics/04-concurrency/01-race-conditions-and-locks/README.md) | [Practice](01-basics/04-concurrency/01-race-conditions-and-locks/interview.md) |
+| 2 | Deadlocks and lock ordering | [Watch](https://youtu.be/1BQlQoiroTs) | [Notes](01-basics/04-concurrency/02-deadlocks-and-lock-ordering/README.md) | [Practice](01-basics/04-concurrency/02-deadlocks-and-lock-ordering/interview.md) |
+| 3 | Producer-consumer and resource locking | [Watch](https://youtu.be/dX00O1qX4OQ) | [Notes](01-basics/04-concurrency/03-producer-consumer-and-resource-locking/README.md) | [Practice](01-basics/04-concurrency/03-producer-consumer-and-resource-locking/interview.md) |
 
 Test yourself on all three: [questions and answers](01-basics/04-concurrency/qa.md).
 

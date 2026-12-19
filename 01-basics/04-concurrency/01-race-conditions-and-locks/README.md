@@ -1,6 +1,6 @@
 # Race Conditions and Locks
 
-**Video:** coming soon
+**Video:** [Race Conditions and Locks in Python](https://youtu.be/D1yp6gmws5M) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** one Defender is left. Asha and Ravi press "book" at the same moment. The app checks for Asha: the car is free. It checks for Ravi: the car is still free. Both pay, and both are told "booked". There is one car.
 
