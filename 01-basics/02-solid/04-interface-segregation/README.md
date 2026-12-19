@@ -1,6 +1,6 @@
 # Interface Segregation
 
-**Video:** coming soon
+**Video:** [Interface Segregation in Python](https://youtu.be/cOM208emGGc) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** Asha writes one job description for all her staff: rent out cars, and repair them. The person at the front desk has to sign it too, although they have never repaired a car. One day a broken Corolla is sent to them, because the paper says they can do it.
 

@@ -1,6 +1,6 @@
 # Dependency Inversion
 
-**Video:** coming soon
+**Video:** [Dependency Inversion in Python](https://youtu.be/KYUy-3j2DuM) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** Asha's booking app sends an SMS for every booking. One morning the SMS service is down, and no booking can be confirmed. WhatsApp works fine, but SMS is built into the booking code, so switching means editing that code in a hurry.
 

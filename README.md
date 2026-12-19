@@ -2,7 +2,7 @@
 
 Learn low level design through short videos, everyday stories and Python code you can run. Each topic has notes, before/after code, tests and interview questions with answers.
 
-**Videos:** the OOP videos and the first SOLID video are ready: [watch the playlist on Bits & Vectors](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU). The rest of SOLID, design patterns and concurrency come next; their notes and code are already here.
+**Videos:** the OOP and SOLID videos are ready: [watch the playlist on Bits & Vectors](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU). Design patterns and concurrency come next; their notes and code are already here.
 
 ## Start here
 
@@ -46,10 +46,10 @@ Test yourself on all seven: [questions and answers](01-basics/01-oop/qa.md).
 | # | Topic | Video | Notes | Questions |
 |---|---|---|---|---|
 | 1 | Single responsibility | [Watch](https://youtu.be/Ky2GS0LCuR8) | [Notes](01-basics/02-solid/01-single-responsibility/README.md) | [Practice](01-basics/02-solid/01-single-responsibility/interview.md) |
-| 2 | Open/closed | Soon | [Notes](01-basics/02-solid/02-open-closed/README.md) | [Practice](01-basics/02-solid/02-open-closed/interview.md) |
-| 3 | Liskov substitution | Soon | [Notes](01-basics/02-solid/03-liskov-substitution/README.md) | [Practice](01-basics/02-solid/03-liskov-substitution/interview.md) |
-| 4 | Interface segregation | Soon | [Notes](01-basics/02-solid/04-interface-segregation/README.md) | [Practice](01-basics/02-solid/04-interface-segregation/interview.md) |
-| 5 | Dependency inversion | Soon | [Notes](01-basics/02-solid/05-dependency-inversion/README.md) | [Practice](01-basics/02-solid/05-dependency-inversion/interview.md) |
+| 2 | Open/closed | [Watch](https://youtu.be/1UDcUfNDdQs) | [Notes](01-basics/02-solid/02-open-closed/README.md) | [Practice](01-basics/02-solid/02-open-closed/interview.md) |
+| 3 | Liskov substitution | [Watch](https://youtu.be/S9PiiECaCBo) | [Notes](01-basics/02-solid/03-liskov-substitution/README.md) | [Practice](01-basics/02-solid/03-liskov-substitution/interview.md) |
+| 4 | Interface segregation | [Watch](https://youtu.be/cOM208emGGc) | [Notes](01-basics/02-solid/04-interface-segregation/README.md) | [Practice](01-basics/02-solid/04-interface-segregation/interview.md) |
+| 5 | Dependency inversion | [Watch](https://youtu.be/KYUy-3j2DuM) | [Notes](01-basics/02-solid/05-dependency-inversion/README.md) | [Practice](01-basics/02-solid/05-dependency-inversion/interview.md) |
 
 Test yourself on all five: [questions and answers](01-basics/02-solid/qa.md).
 

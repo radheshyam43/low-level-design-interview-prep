@@ -1,6 +1,6 @@
 # Open/Closed
 
-**Video:** coming soon
+**Video:** [Open/Closed in Python](https://youtu.be/1UDcUfNDdQs) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** Asha's rental company adds a new offer every month. Each time, someone edits the same pricing code. This month they announced a student discount and forgot the edit, so students paid the full price and nobody saw an error.
 

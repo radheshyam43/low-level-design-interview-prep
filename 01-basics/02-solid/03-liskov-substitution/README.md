@@ -1,6 +1,6 @@
 # Liskov Substitution
 
-**Video:** coming soon
+**Video:** [Liskov Substitution in Python](https://youtu.be/S9PiiECaCBo) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** every evening, Ravi gets the fleet ready by refuelling each car. One day the company buys an electric car. The code reaches it, crashes, and the Defender behind it never gets fuel. The electric car is a car, but it cannot do what the code expects from every car.
 
