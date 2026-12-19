@@ -27,7 +27,7 @@ In [before_deadlocks_and_lock_ordering.py](code/before_deadlocks_and_lock_orderi
 
 ```python
 def move(car: str, source: Branch, target: Branch) -> None:
-    if source is target:
+    if source.id == target.id:
         raise ValueError("Choose two different branches")
     first, second = sorted([source, target], key=lambda branch: branch.id)
     with first.lock, second.lock:
@@ -38,7 +38,7 @@ def move(car: str, source: Branch, target: Branch) -> None:
 - **`sorted(..., key=id)`** gives both threads the same order, whatever the direction of the move.
 - **Both start with the same lock.** One gets it, and the other waits without holding anything.
 - **The order must be fixed and unique.** A database id is a good key. A name that can change is not.
-- **The same branch twice** is refused, because a normal `Lock` would wait for itself.
+- **The same id twice** is refused. The same branch would wait for its own lock, and two branches with one id would have no fixed order.
 
 ## Run it
 

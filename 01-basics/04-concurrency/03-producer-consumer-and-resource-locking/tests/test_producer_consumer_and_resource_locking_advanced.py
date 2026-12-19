@@ -34,6 +34,21 @@ def test_one_worker_survives_every_error() -> None:
     assert done == ["Corolla"]
 
 
+def test_close_finishes_the_waiting_cars_and_stops_the_workers() -> None:
+    done: Queue[str] = Queue()
+    workshop = Workshop(done.put, workers=2)
+    cars = [f"car {n}" for n in range(10)]
+    for car in cars:
+        workshop.add(car)
+    workshop.close()
+    assert sorted(done.get_nowait() for _ in cars) == cars
+    assert not any(thread.is_alive() for thread in workshop._threads)
+    workshop.close()  # closing twice is fine
+    assert workshop.wait() == []
+    with pytest.raises(RuntimeError):
+        workshop.add("Defender")
+
+
 def test_small_queue_loses_nothing() -> None:
     queue, received, lock = SmallQueue(limit=2), [], threading.Lock()
 

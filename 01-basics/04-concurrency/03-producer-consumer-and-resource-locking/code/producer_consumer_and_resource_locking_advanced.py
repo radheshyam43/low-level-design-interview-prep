@@ -67,23 +67,35 @@ The worker catches the error for one item, records it, and takes the next one.
 task_done() is in "finally", because queue.join() waits until every item has
 been marked as done.
 
-These workers are daemon threads, and run until the program ends.
+close() stops the workers: one None for each of them, as in the lesson. The None
+values go to the end of the queue, so cars that are already waiting are washed
+first. After close(), add() says no, because nobody would wash the car.
+
+The threads are also daemon threads. If you forget close(), they do not keep the
+program open.
 """
 
 
 class Workshop:
     def __init__(self, work: Callable[[str], None], workers: int) -> None:
         self._work = work
-        self._jobs: Queue[str] = Queue()
+        self._jobs: Queue[str | None] = Queue()
         self._lock = threading.Lock()
         self._errors: list[str] = []
-        for _ in range(workers):
-            threading.Thread(target=self._run, daemon=True).start()
+        self._closed = False
+        self._threads = [
+            threading.Thread(target=self._run, daemon=True)
+            for _ in range(workers)
+        ]
+        for thread in self._threads:
+            thread.start()
 
     def _run(self) -> None:
         while True:
             car = self._jobs.get()
             try:
+                if car is None:
+                    return  # "finally" still runs
                 self._work(car)
             except Exception as error:
                 with self._lock:
@@ -92,12 +104,24 @@ class Workshop:
                 self._jobs.task_done()
 
     def add(self, car: str) -> None:
-        self._jobs.put(car)
+        with self._lock:  # no car may slip in behind the None values
+            if self._closed:
+                raise RuntimeError("the workshop is closed")
+            self._jobs.put(car)
 
     def wait(self) -> list[str]:
         self._jobs.join()
         with self._lock:
             return sorted(self._errors)
+
+    def close(self) -> None:
+        with self._lock:
+            if not self._closed:
+                self._closed = True
+                for _ in self._threads:
+                    self._jobs.put(None)
+        for thread in self._threads:
+            thread.join()
 
 
 def demo_errors() -> None:
@@ -109,6 +133,7 @@ def demo_errors() -> None:
     for car in ["Corolla", "Swift", "Defender"]:
         workshop.add(car)
     print(workshop.wait())
+    workshop.close()
 
 
 # =============================================================================
@@ -125,7 +150,7 @@ never "if".
 Two conditions share one lock, so that a put wakes a reader, and a get wakes a
 writer.
 
-To stop the readers, put one stop value for each of them, as in the lesson.
+To stop the readers, put one None for each of them, as in the lesson.
 """
 
 
@@ -133,21 +158,21 @@ class SmallQueue:
     def __init__(self, limit: int) -> None:
         if limit < 1:
             raise ValueError("limit must be at least 1")  # put() would wait forever
-        self._items: deque[str] = deque()
+        self._items: deque[str | None] = deque()
         self._limit = limit
         lock = threading.Lock()
         self._not_empty = threading.Condition(lock)
         self._not_full = threading.Condition(lock)
 
-    def put(self, item: str) -> None:
+    def put(self, item: str | None) -> None:
         with self._not_full:
             self._not_full.wait_for(lambda: len(self._items) < self._limit)
             self._items.append(item)
             self._not_empty.notify()
 
-    def get(self) -> str:
+    def get(self) -> str | None:
         with self._not_empty:
-            self._not_empty.wait_for(lambda: self._items)
+            self._not_empty.wait_for(lambda: len(self._items) > 0)
             item = self._items.popleft()
             self._not_full.notify()
             return item
@@ -306,7 +331,7 @@ KEY POINTS
 
 SYNTAX TO REMEMBER
     Queue(maxsize=100)
-    condition.wait_for(lambda: self._items)
+    condition.wait_for(lambda: len(self._items) > 0)
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(check_fuel, cars))

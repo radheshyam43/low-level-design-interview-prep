@@ -4,8 +4,8 @@
 |---|---|---|
 | 1 | [Object-oriented programming](01-oop/README.md) | Done |
 | 2 | [SOLID principles](02-solid/README.md) | Done |
-| 3 | [Design patterns](03-design-patterns/README.md) | Done |
-| 4 | [Concurrency](04-concurrency/README.md) | Done |
+| 3 | [Concurrency](04-concurrency/README.md) | Done |
+| 4 | [Design patterns](03-design-patterns/README.md) | Done |
 
 ## Setup
 

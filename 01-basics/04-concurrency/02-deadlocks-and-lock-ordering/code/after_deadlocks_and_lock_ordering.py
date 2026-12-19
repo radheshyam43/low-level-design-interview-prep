@@ -14,7 +14,7 @@ def prepare_papers() -> None:
 
 
 def move(car: str, source: Branch, target: Branch) -> None:
-    if source is target:
+    if source.id == target.id:
         raise ValueError("Choose two different branches")
     prepare_papers()  # slow work comes before the locks
     first, second = sorted([source, target], key=lambda branch: branch.id)

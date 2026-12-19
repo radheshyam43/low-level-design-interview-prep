@@ -41,6 +41,14 @@ def test_the_same_branch_is_refused() -> None:
         after.move("Corolla", pune, pune)
 
 
+def test_two_branches_with_one_id_are_refused() -> None:
+    # without a unique id, the two directions could lock in opposite order
+    pune, mumbai = after.Branch(1, ["Corolla"]), after.Branch(1, ["Swift"])
+    with pytest.raises(ValueError):
+        after.move("Corolla", pune, mumbai)
+    assert (pune.cars, mumbai.cars) == (["Corolla"], ["Swift"])
+
+
 def test_an_unknown_car_leaves_the_locks_open(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(after, "prepare_papers", lambda: None)
     pune, mumbai = after.Branch(1, []), after.Branch(2, [])
