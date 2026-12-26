@@ -1,6 +1,6 @@
 # Singleton
 
-**Video:** coming soon
+**Video:** [Singleton in Python](https://youtu.be/KboaaaRSpkI) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** the rental company keeps its settings, such as the tax rate, in one notice on the office wall. One day someone makes a copy for the billing room. The tax rate changes on the wall, but the copy still shows the old one, and every bill is wrong.
 

@@ -1,6 +1,6 @@
 # Composite
 
-**Video:** coming soon
+**Video:** [Composite in Python](https://youtu.be/2LWupTZY_bE) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** Asha's company has regions, regions have branches, and branches have cars. She asks one question: "How many cars do we have?" The code was written for branches and cars. When regions arrive, it counts wrongly and says nothing.
 

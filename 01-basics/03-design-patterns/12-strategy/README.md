@@ -1,6 +1,6 @@
 # Strategy
 
-**Video:** coming soon
+**Video:** [Strategy in Python](https://youtu.be/oMntewoybRw) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** a customer can pay per day or per kilometre. The price is worked out twice: once for the quote, and once for the final bill. The per-km plan is added to the quote, but not to the bill. The customer is promised 600, and is charged 1500.
 

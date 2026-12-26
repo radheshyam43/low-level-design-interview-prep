@@ -1,6 +1,6 @@
 # Observer
 
-**Video:** coming soon
+**Video:** [Observer in Python](https://youtu.be/r0Blnw8MNto) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** when a car comes back, the office screen shows it as free. Then the company adds a website. The car must tell the website too, but nobody edits the car's code. The website shows the car as rented for days, and customers go elsewhere.
 

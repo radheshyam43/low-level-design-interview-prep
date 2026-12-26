@@ -1,6 +1,6 @@
 # Bridge
 
-**Video:** coming soon
+**Video:** [Bridge in Python](https://youtu.be/4ocJhzdiUS0) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** the company sends two kinds of messages, reminders and receipts, by SMS and by WhatsApp. That is four classes. Then email arrives, and someone must write each message again. They write the reminder, forget the receipt, and email customers never get one.
 

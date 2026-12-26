@@ -1,6 +1,6 @@
 # Builder
 
-**Video:** coming soon
+**Video:** [Builder in Python](https://youtu.be/9sP10nmstUw) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** a customer calls: "a Corolla for 3 days, with GPS". The desk fills in a form with five yes/no boxes that have no labels. One tick lands in the wrong box, and the customer gets a child seat.
 

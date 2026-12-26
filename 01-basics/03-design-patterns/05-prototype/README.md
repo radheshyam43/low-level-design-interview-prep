@@ -1,6 +1,6 @@
 # Prototype
 
-**Video:** coming soon
+**Video:** [Prototype in Python](https://youtu.be/iyjLTM4MzGg) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** Asha has a standard holiday package: a Corolla, 3 days, GPS. For each customer, the desk copies it and makes small changes. One customer adds a child seat, and suddenly every new package has a child seat. The copy was not a real copy.
 

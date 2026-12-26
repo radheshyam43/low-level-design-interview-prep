@@ -1,6 +1,6 @@
 # Abstract Factory
 
-**Video:** coming soon
+**Video:** [Abstract Factory in Python](https://youtu.be/SUZz1i8jz2k) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** with every car, the customer gets a card to pay for energy: a fuel card for a petrol car, a charging card for an electric one. One busy morning, Ravi hands out an electric car with a fuel card. Both are fine alone, but together they are useless.
 

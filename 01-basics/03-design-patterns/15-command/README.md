@@ -1,6 +1,6 @@
 # Command
 
-**Video:** coming soon
+**Video:** [Command in Python](https://youtu.be/I5lVzlnI0u0) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** Ravi changes the Corolla's price from 500 to 50 by mistake. He wants to press "undo", but the app has no idea what the old price was. Nobody wrote it down.
 

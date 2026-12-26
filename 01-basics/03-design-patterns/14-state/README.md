@@ -1,6 +1,6 @@
 # State
 
-**Video:** coming soon
+**Video:** [State in Python](https://youtu.be/EYFk9x3k21Q) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** a booking moves through steps: booked, picked up, returned. A customer picks up the Defender, drives away, and then presses "cancel" in the app. The app gives the full money back, while the car is already on the highway.
 

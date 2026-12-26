@@ -1,6 +1,6 @@
 # Iterator
 
-**Video:** coming soon
+**Video:** [Iterator in Python](https://youtu.be/MzRQLky5HzI) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** the fleet was a list, and two reports read it by position: first car, second car. Then the company switches to a dict, to find a car by its number plate. The fleet works better, and both reports crash.
 

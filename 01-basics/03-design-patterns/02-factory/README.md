@@ -1,6 +1,6 @@
 # Factory
 
-**Video:** coming soon
+**Video:** [Factory in Python](https://youtu.be/ktWWq1GElN0) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** a customer asks for "an electric car". The front desk, the website and the pricing team each keep their own list of what that means. Asha adds electric cars and updates one list. The website still says it does not know them.
 

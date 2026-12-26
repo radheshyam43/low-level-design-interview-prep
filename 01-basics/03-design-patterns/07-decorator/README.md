@@ -1,6 +1,6 @@
 # Decorator
 
-**Video:** coming soon
+**Video:** [Decorator in Python](https://youtu.be/7j4phm_PqB8) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** every rental can have extras: GPS, a child seat, a roof box. Ravi makes one class per combination. Three extras already need seven classes, and then a family asks for two child seats.
 

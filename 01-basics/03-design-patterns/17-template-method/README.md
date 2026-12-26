@@ -1,6 +1,6 @@
 # Template Method
 
-**Video:** coming soon
+**Video:** [Template Method in Python](https://youtu.be/DE2UZef8cBA) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** the workshop services petrol and electric cars. The steps are nearly the same: inspect, do the main work, test drive. The electric version was copied from the petrol one, and one step was lost. Electric cars go back to customers without a test drive.
 

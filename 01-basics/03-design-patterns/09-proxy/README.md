@@ -1,6 +1,6 @@
 # Proxy
 
-**Video:** coming soon
+**Video:** [Proxy in Python](https://youtu.be/s2iP4YPXDwM) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** the website lists 200 cars, and each car has a large photo. The page loads every photo at once, although the customer opens only one. It is slow, and almost all of the work is wasted.
 

@@ -1,6 +1,6 @@
 # Adapter
 
-**Video:** coming soon
+**Video:** [Adapter in Python](https://youtu.be/62T_R2tor0M) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** Asha's desk works in rupees. The new payment company works in paise: 100 paise make one rupee. The desk sends "1500", the company reads 1500 paise, and the customer pays 15 rupees for a 1500 rupee rental. Nobody sees an error.
 

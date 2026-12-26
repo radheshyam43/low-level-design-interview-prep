@@ -1,6 +1,6 @@
 # Chain of Responsibility
 
-**Video:** coming soon
+**Video:** [Chain of Responsibility in Python](https://youtu.be/l5b96WL8UDU) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
 **Story:** a customer asks for a discount. The desk may give up to 10%, the manager up to 25%, and the owner up to 50%. Today the manager is on holiday. The app still sends every 20% request to the manager, and the customer waits for an answer that never comes.
 

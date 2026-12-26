@@ -2,7 +2,7 @@
 
 Learn low level design through short videos, everyday stories and Python code you can run. Each topic has notes, before/after code, tests and interview questions with answers.
 
-**Videos:** the OOP, SOLID and concurrency videos are ready: [watch the playlist on Bits & Vectors](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU). Design patterns come next; their notes and code are already here.
+**Videos:** all 33 Basics videos (OOP, SOLID, concurrency and design patterns) are ready: [watch the playlist on Bits & Vectors](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU). Real-world designs come next; their outlines are below.
 
 ## Start here
 
@@ -67,24 +67,24 @@ Test yourself on all three: [questions and answers](01-basics/04-concurrency/qa.
 
 | # | Topic | Group | Video | Notes | Questions |
 |---|---|---|---|---|---|
-| 1 | Singleton | Creational | Soon | [Notes](01-basics/03-design-patterns/01-singleton/README.md) | [Practice](01-basics/03-design-patterns/01-singleton/interview.md) |
-| 2 | Factory | Creational | Soon | [Notes](01-basics/03-design-patterns/02-factory/README.md) | [Practice](01-basics/03-design-patterns/02-factory/interview.md) |
-| 3 | Abstract factory | Creational | Soon | [Notes](01-basics/03-design-patterns/03-abstract-factory/README.md) | [Practice](01-basics/03-design-patterns/03-abstract-factory/interview.md) |
-| 4 | Builder | Creational | Soon | [Notes](01-basics/03-design-patterns/04-builder/README.md) | [Practice](01-basics/03-design-patterns/04-builder/interview.md) |
-| 5 | Prototype | Creational | Soon | [Notes](01-basics/03-design-patterns/05-prototype/README.md) | [Practice](01-basics/03-design-patterns/05-prototype/interview.md) |
-| 6 | Adapter | Structural | Soon | [Notes](01-basics/03-design-patterns/06-adapter/README.md) | [Practice](01-basics/03-design-patterns/06-adapter/interview.md) |
-| 7 | Decorator | Structural | Soon | [Notes](01-basics/03-design-patterns/07-decorator/README.md) | [Practice](01-basics/03-design-patterns/07-decorator/interview.md) |
-| 8 | Facade | Structural | Soon | [Notes](01-basics/03-design-patterns/08-facade/README.md) | [Practice](01-basics/03-design-patterns/08-facade/interview.md) |
-| 9 | Proxy | Structural | Soon | [Notes](01-basics/03-design-patterns/09-proxy/README.md) | [Practice](01-basics/03-design-patterns/09-proxy/interview.md) |
-| 10 | Composite | Structural | Soon | [Notes](01-basics/03-design-patterns/10-composite/README.md) | [Practice](01-basics/03-design-patterns/10-composite/interview.md) |
-| 11 | Bridge | Structural | Soon | [Notes](01-basics/03-design-patterns/11-bridge/README.md) | [Practice](01-basics/03-design-patterns/11-bridge/interview.md) |
-| 12 | Strategy | Behavioral | Soon | [Notes](01-basics/03-design-patterns/12-strategy/README.md) | [Practice](01-basics/03-design-patterns/12-strategy/interview.md) |
-| 13 | Observer | Behavioral | Soon | [Notes](01-basics/03-design-patterns/13-observer/README.md) | [Practice](01-basics/03-design-patterns/13-observer/interview.md) |
-| 14 | State | Behavioral | Soon | [Notes](01-basics/03-design-patterns/14-state/README.md) | [Practice](01-basics/03-design-patterns/14-state/interview.md) |
-| 15 | Command | Behavioral | Soon | [Notes](01-basics/03-design-patterns/15-command/README.md) | [Practice](01-basics/03-design-patterns/15-command/interview.md) |
-| 16 | Chain of responsibility | Behavioral | Soon | [Notes](01-basics/03-design-patterns/16-chain-of-responsibility/README.md) | [Practice](01-basics/03-design-patterns/16-chain-of-responsibility/interview.md) |
-| 17 | Template method | Behavioral | Soon | [Notes](01-basics/03-design-patterns/17-template-method/README.md) | [Practice](01-basics/03-design-patterns/17-template-method/interview.md) |
-| 18 | Iterator | Behavioral | Soon | [Notes](01-basics/03-design-patterns/18-iterator/README.md) | [Practice](01-basics/03-design-patterns/18-iterator/interview.md) |
+| 1 | Singleton | Creational | [Watch](https://youtu.be/KboaaaRSpkI) | [Notes](01-basics/03-design-patterns/01-singleton/README.md) | [Practice](01-basics/03-design-patterns/01-singleton/interview.md) |
+| 2 | Factory | Creational | [Watch](https://youtu.be/ktWWq1GElN0) | [Notes](01-basics/03-design-patterns/02-factory/README.md) | [Practice](01-basics/03-design-patterns/02-factory/interview.md) |
+| 3 | Abstract factory | Creational | [Watch](https://youtu.be/SUZz1i8jz2k) | [Notes](01-basics/03-design-patterns/03-abstract-factory/README.md) | [Practice](01-basics/03-design-patterns/03-abstract-factory/interview.md) |
+| 4 | Builder | Creational | [Watch](https://youtu.be/9sP10nmstUw) | [Notes](01-basics/03-design-patterns/04-builder/README.md) | [Practice](01-basics/03-design-patterns/04-builder/interview.md) |
+| 5 | Prototype | Creational | [Watch](https://youtu.be/iyjLTM4MzGg) | [Notes](01-basics/03-design-patterns/05-prototype/README.md) | [Practice](01-basics/03-design-patterns/05-prototype/interview.md) |
+| 6 | Adapter | Structural | [Watch](https://youtu.be/62T_R2tor0M) | [Notes](01-basics/03-design-patterns/06-adapter/README.md) | [Practice](01-basics/03-design-patterns/06-adapter/interview.md) |
+| 7 | Decorator | Structural | [Watch](https://youtu.be/7j4phm_PqB8) | [Notes](01-basics/03-design-patterns/07-decorator/README.md) | [Practice](01-basics/03-design-patterns/07-decorator/interview.md) |
+| 8 | Facade | Structural | [Watch](https://youtu.be/Nu7wkKgq8og) | [Notes](01-basics/03-design-patterns/08-facade/README.md) | [Practice](01-basics/03-design-patterns/08-facade/interview.md) |
+| 9 | Proxy | Structural | [Watch](https://youtu.be/s2iP4YPXDwM) | [Notes](01-basics/03-design-patterns/09-proxy/README.md) | [Practice](01-basics/03-design-patterns/09-proxy/interview.md) |
+| 10 | Composite | Structural | [Watch](https://youtu.be/2LWupTZY_bE) | [Notes](01-basics/03-design-patterns/10-composite/README.md) | [Practice](01-basics/03-design-patterns/10-composite/interview.md) |
+| 11 | Bridge | Structural | [Watch](https://youtu.be/4ocJhzdiUS0) | [Notes](01-basics/03-design-patterns/11-bridge/README.md) | [Practice](01-basics/03-design-patterns/11-bridge/interview.md) |
+| 12 | Strategy | Behavioral | [Watch](https://youtu.be/oMntewoybRw) | [Notes](01-basics/03-design-patterns/12-strategy/README.md) | [Practice](01-basics/03-design-patterns/12-strategy/interview.md) |
+| 13 | Observer | Behavioral | [Watch](https://youtu.be/r0Blnw8MNto) | [Notes](01-basics/03-design-patterns/13-observer/README.md) | [Practice](01-basics/03-design-patterns/13-observer/interview.md) |
+| 14 | State | Behavioral | [Watch](https://youtu.be/EYFk9x3k21Q) | [Notes](01-basics/03-design-patterns/14-state/README.md) | [Practice](01-basics/03-design-patterns/14-state/interview.md) |
+| 15 | Command | Behavioral | [Watch](https://youtu.be/I5lVzlnI0u0) | [Notes](01-basics/03-design-patterns/15-command/README.md) | [Practice](01-basics/03-design-patterns/15-command/interview.md) |
+| 16 | Chain of responsibility | Behavioral | [Watch](https://youtu.be/l5b96WL8UDU) | [Notes](01-basics/03-design-patterns/16-chain-of-responsibility/README.md) | [Practice](01-basics/03-design-patterns/16-chain-of-responsibility/interview.md) |
+| 17 | Template method | Behavioral | [Watch](https://youtu.be/DE2UZef8cBA) | [Notes](01-basics/03-design-patterns/17-template-method/README.md) | [Practice](01-basics/03-design-patterns/17-template-method/interview.md) |
+| 18 | Iterator | Behavioral | [Watch](https://youtu.be/MzRQLky5HzI) | [Notes](01-basics/03-design-patterns/18-iterator/README.md) | [Practice](01-basics/03-design-patterns/18-iterator/interview.md) |
 
 Not sure which pattern fits? See [the overview](01-basics/03-design-patterns/README.md). Test yourself on all 18: [questions and answers](01-basics/03-design-patterns/qa.md).
 
