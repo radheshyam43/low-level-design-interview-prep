@@ -2,7 +2,7 @@
 
 **Video:** [Facade in Python](https://youtu.be/Nu7wkKgq8og) ([playlist](https://www.youtube.com/playlist?list=PLU7a3bCCTKDU))
 
-**Story:** when a car comes back, four things must happen: check the fuel, look for damage, make the bill, return the deposit. The front desk does all four. The new mobile app was written in a hurry and forgets the damage check, so a customer with a broken mirror gets the full deposit back.
+**Story:** when a car comes back, three things must happen: check the fuel, look for damage, return the deposit. The front desk does all three. The new mobile app was written in a hurry and forgets the damage check, so a customer with a broken mirror gets the full deposit back.
 
 ```mermaid
 classDiagram
